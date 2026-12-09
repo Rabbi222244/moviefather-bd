@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MovieFather BD — Movies & Web Series</title>
+  <title>MovieFather BD</title>
   <style>
     :root {
       --bg: #0b0d10;
@@ -16,894 +16,291 @@
       --emerald: #22c55e;
       --emerald-dark: #143624;
       --amber: #f59e0b;
-      --amber-soft: #2e2618;
-      --danger: #ef4444;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding-bottom: 76px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      padding-bottom: 78px;
       overflow-x: hidden;
     }
-
-    /* Header */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(11, 13, 16, 0.94);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 13, 16, 0.95);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: -0.3px;
-    }
-    .brand-badge {
-      background: linear-gradient(135deg, var(--emerald), #10b981);
-      color: #051b0e;
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 900;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
+    .brand-badge { background: var(--emerald); color: #052e16; padding: 3px 7px; border-radius: 6px; font-size: 12px; font-weight: 900; }
     .search-box {
-      flex: 1;
-      max-width: 240px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 12px;
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
+      flex: 1; max-width: 220px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 7px 12px; color: var(--text); font-size: 13px; outline: none;
     }
-
-    /* Notice Bar */
     .notice-bar {
-      background: rgba(245, 158, 11, 0.12);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
-      color: #fcd34d;
-      font-size: 12px;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      background: rgba(245, 158, 11, 0.12); border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+      color: #fcd34d; font-size: 12px; padding: 8px 14px;
     }
-
-    /* Hero Banner */
     .hero {
-      position: relative;
-      margin: 12px 14px;
-      border-radius: 14px;
-      overflow: hidden;
-      height: 195px;
-      background: #181c24;
-      border: 1px solid var(--border);
+      position: relative; margin: 12px 14px; border-radius: 14px; overflow: hidden;
+      height: 190px; background: #181c24; border: 1px solid var(--border);
     }
-    .hero img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.65;
-    }
+    .hero img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; display: block; }
     .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, #0b0d10 10%, rgba(11,13,16,0.25) 70%, transparent);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, #0b0d10 10%, rgba(11,13,16,0.2) 75%, transparent);
+      padding: 14px; display: flex; flex-direction: column; justify-content: flex-end;
     }
-    .hero-tag {
-      display: inline-block;
-      width: fit-content;
-      background: var(--emerald);
-      color: #052e16;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-bottom: 6px;
-    }
-    .hero-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .hero-tag { width: fit-content; background: var(--emerald); color: #052e16; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+    .hero-title { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
     .hero-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-    .hero-btn {
-      width: fit-content;
-      background: var(--text);
-      color: #0b0d10;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Filter Chips */
-    .chips {
-      display: flex;
-      gap: 8px;
-      padding: 4px 14px 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .hero-btn { width: fit-content; background: #fff; color: #0b0d10; border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .chips { display: flex; gap: 8px; padding: 4px 14px 12px; overflow-x: auto; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--emerald);
-      color: #052e16;
-      border-color: var(--emerald);
-      font-weight: 700;
-    }
+    .chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .chip.active { background: var(--emerald); color: #052e16; border-color: var(--emerald); font-weight: 700; }
+    .section-head { padding: 4px 14px 10px; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .poster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px 16px; }
+    .card { cursor: pointer; }
+    .poster-wrap { position: relative; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); }
+    .poster-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lang-badge { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.78); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+    .type-badge { position: absolute; bottom: 5px; left: 5px; background: rgba(34,197,94,0.92); color: #052e16; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 3px; }
+    .card-title { font-size: 12px; font-weight: 600; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* 3-Column Poster Grid */
-    .section-head {
-      padding: 4px 14px 10px;
-      font-size: 15px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .poster-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 0 14px 16px;
-    }
-    .card {
-      cursor: pointer;
-      position: relative;
-    }
-    .poster-wrap {
-      position: relative;
-      aspect-ratio: 2 / 3;
-      border-radius: 8px;
-      overflow: hidden;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-    .poster-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .lang-badge {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      background: rgba(0, 0, 0, 0.78);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    .type-badge {
-      position: absolute;
-      bottom: 5px;
-      left: 5px;
-      background: rgba(34, 197, 94, 0.9);
-      color: #052e16;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 3px;
-    }
-    .card-title {
-      font-size: 12px;
-      font-weight: 600;
-      margin-top: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: var(--text);
-    }
-
-    /* Detail View (Matches User Screenshots) */
-    .detail-view {
-      display: none;
-      background: var(--bg);
-      min-height: calc(100vh - 70px);
-      padding-bottom: 90px;
-    }
+    .detail-view { display: none; min-height: calc(100vh - 70px); padding-bottom: 90px; }
     .detail-view.active { display: block; }
-    .player-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-    }
-    .player-box img, .player-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .player-top-bar {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent);
-      z-index: 5;
-    }
-    .back-btn {
-      background: rgba(0,0,0,0.55);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .player-controls-mock {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      padding: 8px 12px;
-      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-    }
-    .progress-line {
-      flex: 1;
-      height: 3px;
-      background: rgba(255,255,255,0.3);
-      border-radius: 2px;
-      position: relative;
-    }
-    .progress-fill {
-      width: 18%;
-      height: 100%;
-      background: #fff;
-    }
-
+    .player-box { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .player-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .back-btn { position: absolute; top: 10px; left: 12px; background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; }
     .detail-body { padding: 14px; }
-    .detail-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .detail-title { font-size: 19px; font-weight: 800; }
-    .info-link { font-size: 12px; color: var(--muted); cursor: pointer; }
-    .meta-line {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .star { color: #facc15; font-weight: 700; }
-
-    /* Action Pills */
-    .action-row {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 14px;
-      scrollbar-width: none;
-    }
+    .detail-title { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+    .meta-line { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .action-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; scrollbar-width: none; }
     .action-row::-webkit-scrollbar { display: none; }
-    .act-pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .act-pill.saved { border-color: var(--emerald); color: var(--emerald); }
-
-    /* Resources Section */
-    .res-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .res-title { font-size: 15px; font-weight: 700; }
-    .res-sub { font-size: 11px; color: var(--muted); }
-    .lang-select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      outline: none;
-    }
-
-    /* Season Selector Tabs (সিজন 1, সিজন 2) */
-    .season-tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
+    .act-pill { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .season-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
     .season-tabs::-webkit-scrollbar { display: none; }
-    .season-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .season-btn.active {
-      background: var(--emerald-dark);
-      border-color: var(--emerald);
-      color: #86efac;
-    }
+    .season-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+    .season-btn.active { background: var(--emerald-dark); border-color: var(--emerald); color: #86efac; }
+    .ep-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }
+    .ep-box { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .ep-box.active { background: var(--emerald-dark); border-color: var(--emerald); color: #6ee7b7; }
+    .ep-box.all-btn { background: var(--surface-3); color: #fff; }
+    .movie-single-bar { width: 100%; background: #2b2419; border: 1px solid #493b25; color: #fde68a; padding: 13px 16px; border-radius: 10px; text-align: center; font-size: 14px; font-weight: 700; margin-bottom: 16px; cursor: pointer; }
 
-    /* Episode Grid (All, 01, 02, 03...) */
-    .ep-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .ep-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      height: 40px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .ep-box.active {
-      background: var(--emerald-dark);
-      border-color: var(--emerald);
-      color: #6ee7b7;
-    }
-    .ep-box.all-btn {
-      background: var(--surface-3);
-      color: #fff;
-    }
-
-    /* Movie Single Resource Bar (Matches Movie Screenshot) */
-    .movie-single-bar {
-      width: 100%;
-      background: #2b2419;
-      border: 1px solid #493b25;
-      color: #fde68a;
-      padding: 13px 16px;
-      border-radius: 10px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      cursor: pointer;
-    }
-
-    /* Sub Tabs: For you / Comments */
-    .sub-tabs {
-      display: flex;
-      gap: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .sub-tab {
-      padding: 8px 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      position: relative;
-    }
-    .sub-tab.active { color: #fff; }
-    .sub-tab.active::after {
-      content: "";
-      position: absolute;
-      bottom: -1px; left: 0; right: 0;
-      height: 2px;
-      background: #fff;
-    }
-
-    /* Floating Center Download Pill */
-    .floating-dl {
-      position: fixed;
-      bottom: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 45;
-      padding: 11px 28px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.65);
-      display: none;
-      align-items: center;
-      gap: 8px;
-    }
+    .floating-dl { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); z-index: 45; padding: 10px 26px; border-radius: 999px; font-size: 13px; font-weight: 800; border: none; cursor: pointer; display: none; }
     .floating-dl.series-style { background: #34d399; color: #052e16; }
     .floating-dl.movie-style { background: #fde68a; color: #291d08; }
 
-    /* Bottom Navigation Bar (হোম, ডাউনলোডস, মি) */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 64px;
-      background: #101318;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 999;
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
+      background: #101318; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; align-items: center; z-index: 999;
     }
-    .nav-item {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      position: relative;
-      height: 100%;
-    }
+    .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; height: 100%; position: relative; }
     .nav-item.active { color: var(--emerald); font-weight: 800; }
-    .nav-icon { font-size: 18px; }
-    .nav-badge {
-      position: absolute;
-      top: 8px;
-      right: 28%;
-      background: var(--emerald);
-      color: #052e16;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 999px;
-    }
+    .nav-badge { position: absolute; top: 8px; right: 28%; background: var(--emerald); color: #052e16; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px; display: none; }
 
-    /* Tab Pages (Downloads & Me) */
     .tab-page { display: none; padding: 14px; }
     .tab-page.active { display: block; }
-    .panel-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .input-field, .select-field {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-    .btn-primary {
-      background: var(--emerald);
-      color: #052e16;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      width: 100%;
-    }
-    .btn-secondary {
-      background: var(--surface-3);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .input-field, .select-field { width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 10px; outline: none; }
+    .btn-primary { background: var(--emerald); color: #052e16; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; width: 100%; }
+    .btn-secondary { background: var(--surface-3); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* Comments */
-    .comment-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 10px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      font-size: 12px;
-    }
-    .comment-user { font-weight: 700; color: var(--emerald); margin-bottom: 3px; }
-
-    /* Modal */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.82);
-      z-index: 1000;
-      padding: 16px;
-      overflow-y: auto;
-    }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; padding: 16px; overflow-y: auto; }
     .modal-backdrop.active { display: block; }
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      max-width: 480px;
-      margin: 20px auto;
-    }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; max-width: 480px; margin: 20px auto; }
   </style>
 </head>
 <body>
 
-  <!-- Top Header -->
   <header class="topbar" id="mainHeader">
-    <div class="brand">
-      <span class="brand-badge">MF</span>
-      <span>MovieFather BD</span>
-    </div>
-    <input type="text" id="searchInput" class="search-box" placeholder="মুভি বা সিরিজ খুঁজুন..." oninput="renderHome()" />
+    <div class="brand"><span class="brand-badge">MF</span><span>MovieFather BD</span></div>
+    <input type="text" id="searchInput" class="search-box" placeholder="খুঁজুন..." oninput="renderHome()" />
   </header>
 
-  <!-- Notice Bar -->
-  <div class="notice-bar" id="noticeBar">
-    <span>📢</span>
-    <span id="noticeText">স্বাগতম MovieFather BD-তে! নতুন মুভি ও ওয়েব সিরিজ ডাউনলোড করুন।</span>
-  </div>
+  <div class="notice-bar" id="noticeText">স্বাগতম MovieFather BD-তে! নতুন মুভি ও ওয়েব সিরিজ ডাউনলোড করুন।</div>
 
-  <!-- HOME TAB -->
-  <main id="homePage" class="tab-page active" style="padding: 0;">
-    <div class="hero" id="heroBanner">
-      <img id="heroImg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80" alt="Hero" />
+  <main id="homePage" class="tab-page active" style="padding:0;">
+    <div class="hero">
+      <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80" alt="Hero" />
       <div class="hero-overlay">
         <span class="hero-tag">FEATURED</span>
-        <div class="hero-title" id="heroTitle">Farzi [Hindi]</div>
-        <div class="hero-sub" id="heroSub">2023 • Crime • Multi-Season Web Series</div>
+        <div class="hero-title">Farzi [Hindi]</div>
+        <div class="hero-sub">2023 • Crime • Season 1 & 2</div>
         <button class="hero-btn" onclick="openFeatured()">▶ এখনই দেখুন / ডাউনলোড</button>
       </div>
     </div>
 
-    <div class="chips" id="categoryChips">
+    <div class="chips">
       <button class="chip active" onclick="setCategory('All', this)">সবগুলো</button>
       <button class="chip" onclick="setCategory('Movie', this)">মুভি</button>
       <button class="chip" onclick="setCategory('Web Series', this)">ওয়েব সিরিজ</button>
-      <button class="chip" onclick="setCategory('Hindi', this)">Hindi Dub</button>
-      <button class="chip" onclick="setCategory('Bangla', this)">Bangla</button>
+      <button class="chip" onclick="setCategory('Hindi', this)">Hindi</button>
     </div>
 
     <div class="section-head">
-      <span id="catalogHeading">জনপ্রিয় ক্যাটালগ</span>
-      <span style="font-size:12px; color:var(--muted);" id="catalogCount"></span>
+      <span>জনপ্রিয় ক্যাটালগ</span>
+      <span id="catalogCount" style="font-size:12px; color:var(--muted);"></span>
     </div>
     <div class="poster-grid" id="catalogGrid"></div>
   </main>
 
-  <!-- DETAIL VIEW (Movie & Web Series) -->
   <section id="detailView" class="detail-view">
     <div class="player-box">
-      <div class="player-top-bar">
-        <button class="back-btn" onclick="closeDetail()">‹</button>
-        <div style="display:flex; gap:10px; font-size:12px;">
-          <span style="background:rgba(0,0,0,0.6); padding:4px 8px; border-radius:6px;">📺 TV</span>
-          <span style="background:rgba(0,0,0,0.6); padding:4px 8px; border-radius:6px;">❓ Help</span>
-        </div>
-      </div>
+      <button class="back-btn" onclick="closeDetail()">‹</button>
       <img id="detailBackdrop" src="" alt="Preview" />
-      <div class="player-controls-mock">
-        <span>▶</span>
-        <div class="progress-line"><div class="progress-fill"></div></div>
-        <span id="detailDuration">00:02 / 1:00:24</span>
-      </div>
     </div>
-
     <div class="detail-body">
-      <div class="detail-title-row">
-        <h2 class="detail-title" id="detailTitle">Title</h2>
-        <span class="info-link" onclick="toggleSynopsis()">Info ›</span>
-      </div>
+      <h2 class="detail-title" id="detailTitle">Title</h2>
       <div class="meta-line" id="detailMeta"></div>
-      <p id="detailSynopsis" style="display:none; font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.5;"></p>
-
-      <!-- Action Pills -->
       <div class="action-row">
         <button class="act-pill" id="wishlistBtn" onclick="toggleWishlist()">➕ Add to list</button>
-        <button class="act-pill" onclick="shareItem()">↗ Share</button>
         <button class="act-pill" onclick="triggerPrimaryDownload()">⬇ Download</button>
         <button class="act-pill" onclick="switchTab('downloads')">📥 View downloads</button>
       </div>
-
-      <!-- Resources Section -->
-      <div class="res-header">
-        <span class="res-title">Resources</span>
-        <span class="res-sub" id="uploaderText">Uploaded by MovieFather BD ⓘ</span>
-      </div>
-
-      <select class="lang-select" id="audioLangSelect">
-        <option value="Hindi dub">Hindi dub</option>
-        <option value="Bangla dub">Bangla dub</option>
-        <option value="Original Audio">Original Audio</option>
-      </select>
-
-      <!-- Dynamic Area: Movie Single Bar OR Web Series Season 1/2 + Episode Grid -->
+      <div style="font-size:15px; font-weight:700; margin-bottom:10px;">Resources</div>
       <div id="resourceContainer"></div>
-
-      <!-- Sub Tabs: For you / Comments -->
-      <div class="sub-tabs">
-        <div class="sub-tab active" id="tabForYouBtn" onclick="switchDetailSubTab('foryou')">For you</div>
-        <div class="sub-tab" id="tabCommentsBtn" onclick="switchDetailSubTab('comments')">Comments (<span id="commentCount">0</span>)</div>
-      </div>
-
-      <div id="forYouPanel">
-        <div class="poster-grid" style="padding:0;" id="relatedGrid"></div>
-      </div>
-
-      <div id="commentsPanel" style="display:none;">
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <input type="text" id="commentInput" class="input-field" style="margin-bottom:0;" placeholder="আপনার মতামত লিখুন..." />
-          <button class="btn-primary" style="width:auto; padding:0 16px;" onclick="addComment()">পোস্ট</button>
-        </div>
-        <div id="commentsList"></div>
-      </div>
+      <div class="poster-grid" style="padding:0;" id="relatedGrid"></div>
     </div>
   </section>
 
-  <!-- Floating Download Button -->
   <button id="floatingDownloadBtn" class="floating-dl" onclick="triggerPrimaryDownload()">⬇ Download</button>
 
-  <!-- DOWNLOADS TAB -->
   <section id="downloadsPage" class="tab-page">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2 style="font-size:18px;">ডাউনলোড তালিকা</h2>
+      <h2>ডাউনলোড তালিকা</h2>
       <button class="btn-secondary" onclick="clearDownloads()">সব মুছুন</button>
     </div>
     <div id="downloadsList"></div>
   </section>
 
-  <!-- ME TAB -->
   <section id="mePage" class="tab-page">
     <div class="panel-card" style="display:flex; justify-content:space-between; align-items:center;">
       <div>
         <div style="font-size:16px; font-weight:800;">MovieFather BD ইউজার</div>
-        <div style="font-size:12px; color:var(--muted);">ক্লাউড সিঙ্ক সক্রিয়</div>
+        <div style="font-size:12px; color:var(--muted);">অ্যাডমিন ও উইশলিস্ট</div>
       </div>
       <button class="btn-secondary" onclick="openAdminModal()">👑 Admin</button>
     </div>
-
     <div class="panel-card">
       <div style="font-size:14px; font-weight:700; margin-bottom:8px;">📌 আমার উইশলিস্ট (<span id="wishCount">0</span>)</div>
-      <div id="wishlistContainer" style="font-size:12px; color:var(--muted);">কোনো মুভি বা সিরিজ সেভ করা নেই।</div>
-    </div>
-
-    <div class="panel-card">
-      <div style="font-size:14px; font-weight:700; margin-bottom:8px;">🎬 নতুন মুভি / সিরিজ রিকোয়েস্ট করুন</div>
-      <input type="text" id="reqTitleInput" class="input-field" placeholder="মুভি বা ওয়েব সিরিজের নাম লিখুন..." />
-      <button class="btn-primary" onclick="submitRequest()">রিকোয়েস্ট পাঠান</button>
+      <div id="wishlistContainer" style="font-size:12px; color:var(--muted);">কোনো আইটেম সেভ করা নেই।</div>
     </div>
   </section>
 
-  <!-- Bottom Navigation Bar (হোম, ডাউনলোডস, মি) -->
   <nav class="bottom-nav">
     <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
-      <span class="nav-icon">🏠</span>
-      <span>হোম</span>
+      <span>🏠</span><span>হোম</span>
     </div>
     <div class="nav-item" id="nav-downloads" onclick="switchTab('downloads')">
-      <span class="nav-icon">📥</span>
-      <span>ডাউনলোডস</span>
-      <span class="nav-badge" id="dlBadge" style="display:none;">0</span>
+      <span>📥</span><span>ডাউনলোডস</span>
+      <span class="nav-badge" id="dlBadge">0</span>
     </div>
     <div class="nav-item" id="nav-me" onclick="switchTab('me')">
-      <span class="nav-icon">👤</span>
-      <span>মি</span>
+      <span>👤</span><span>মি</span>
     </div>
   </nav>
 
-  <!-- ADMIN MODAL -->
   <div id="adminModal" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="font-size:16px; font-weight:800;">👑 MovieFather BD — Admin</h3>
+        <h3>👑 Admin Panel</h3>
         <button class="btn-secondary" onclick="closeAdminModal()">✕</button>
       </div>
-
       <div id="adminLoginBox">
-        <input type="password" id="adminPassInput" class="input-field" placeholder="অ্যাডমিন পাসওয়ার্ড দিন (admin123)" />
-        <button class="btn-primary" onclick="loginAdmin()">লগইন করুন</button>
+        <input type="password" id="adminPassInput" class="input-field" placeholder="পাসওয়ার্ড দিন (admin123)" />
+        <button class="btn-primary" onclick="loginAdmin()">লগইন</button>
       </div>
-
       <div id="adminDashboard" style="display:none;">
         <div style="display:flex; gap:6px; margin-bottom:12px;">
           <button class="btn-secondary" style="flex:1;" onclick="syncFromFirebase()">🔄 Sync Now</button>
           <button class="btn-primary" style="flex:1;" onclick="pushToFirebase()">☁️ Push to Cloud</button>
         </div>
-
-        <h4 style="font-size:13px; margin-bottom:8px; color:var(--emerald);">নতুন মুভি বা ওয়েব সিরিজ যোগ করুন</h4>
         <select id="admType" class="select-field" onchange="toggleAdminSeasonFields()">
           <option value="Movie">Movie (মুভি)</option>
           <option value="Web Series">Web Series (ওয়েব সিরিজ)</option>
         </select>
-        <input type="text" id="admTitle" class="input-field" placeholder="টাইটেল (যেমন: Farzi [Hindi])" />
+        <input type="text" id="admTitle" class="input-field" placeholder="টাইটেল" />
         <input type="text" id="admPoster" class="input-field" placeholder="পোস্টার ছবির URL" />
-        <input type="text" id="admYear" class="input-field" placeholder="সাল ও দেশ (যেমন: 2023 | India | Crime)" />
-        <input type="text" id="admRating" class="input-field" placeholder="রেটিং (যেমন: 8.3)" />
-
-        <!-- Movie Link Field -->
         <div id="admMovieFields">
-          <input type="text" id="admMovieUrl" class="input-field" placeholder="মুভির ডিরেক্ট ডাউনলোড লিংক" />
+          <input type="text" id="admMovieUrl" class="input-field" placeholder="মুভির ডাউনলোড লিংক" />
           <input type="text" id="admMovieSize" class="input-field" placeholder="ফাইল সাইজ (যেমন: 4.6 GB)" />
         </div>
-
-        <!-- Web Series Season & Episode Fields -->
         <div id="admSeriesFields" style="display:none;">
-          <input type="number" id="admSeasonNum" class="input-field" value="1" min="1" placeholder="সিজন নম্বর (যেমন: 1 বা 2)" />
-          <textarea id="admEpisodesJson" class="input-field" rows="4" placeholder="প্রতি লাইনে এপিসোড লিংক দিন (যেমন: https://link.com/ep1.mp4 | 850 MB)"></textarea>
+          <input type="number" id="admSeasonNum" class="input-field" value="1" min="1" placeholder="সিজন নম্বর (1 বা 2)" />
+          <textarea id="admEpisodesJson" class="input-field" rows="3" placeholder="প্রতি লাইনে লিংক | সাইজ দিন"></textarea>
         </div>
-
         <button class="btn-primary" onclick="saveNewContent()">ক্যাটালগে যোগ করুন</button>
-
-        <hr style="border-color:var(--border); margin:14px 0;" />
-        <h4 style="font-size:13px; margin-bottom:8px; color:var(--amber);">নোটিশ বার আপডেট</h4>
-        <input type="text" id="admNoticeInput" class="input-field" placeholder="নতুন নোটিশ লিখুন..." />
-        <button class="btn-secondary" style="width:100%;" onclick="updateNotice()">নোটিশ সেভ করুন</button>
       </div>
     </div>
   </div>
 
   <script>
     const FIREBASE_DB_URL = "https://moviefather-bd-default-rtdb.firebaseio.com";
-    let ADMIN_PASS = localStorage.getItem("mf_admin_pass") || "admin123";
+    const ADMIN_PASS = "admin123";
 
-    // Default Catalog with Movie & Multi-Season Web Series Examples
     const defaultCatalog = [
       {
         id: "farzi-hindi",
         title: "Farzi [Hindi]",
         type: "Web Series",
         lang: "Hindi",
-        year: "2023 | India | Crime",
+        year: "2023 • Crime",
         rating: "8.3",
-        uploader: "binod etc.",
         poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80",
         backdrop: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80",
-        synopsis: "একজন প্রতিভাবান শিল্পী জাল টাকার জগতে জড়িয়ে পড়ার পর এক চতুর টাস্কফোর্স অফিসারের মুখোমুখি হয়।",
         seasons: {
           "সিজন 1": [
-            { ep: "01", title: "Episode 01", size: "850 MB", url: "https://example.com/farzi-s1-ep1.mp4" },
-            { ep: "02", title: "Episode 02", size: "820 MB", url: "https://example.com/farzi-s1-ep2.mp4" },
-            { ep: "03", title: "Episode 03", size: "910 MB", url: "https://example.com/farzi-s1-ep3.mp4" },
-            { ep: "04", title: "Episode 04", size: "880 MB", url: "https://example.com/farzi-s1-ep4.mp4" },
-            { ep: "05", title: "Episode 05", size: "870 MB", url: "https://example.com/farzi-s1-ep5.mp4" },
-            { ep: "06", title: "Episode 06", size: "940 MB", url: "https://example.com/farzi-s1-ep6.mp4" }
+            { ep: "01", size: "850 MB", url: "https://example.com/s1e1.mp4" },
+            { ep: "02", size: "820 MB", url: "https://example.com/s1e2.mp4" },
+            { ep: "03", size: "910 MB", url: "https://example.com/s1e3.mp4" },
+            { ep: "04", size: "880 MB", url: "https://example.com/s1e4.mp4" },
+            { ep: "05", size: "870 MB", url: "https://example.com/s1e5.mp4" },
+            { ep: "06", size: "940 MB", url: "https://example.com/s1e6.mp4" }
           ],
           "সিজন 2": [
-            { ep: "01", title: "S02 Episode 01", size: "920 MB", url: "https://example.com/farzi-s2-ep1.mp4" },
-            { ep: "02", title: "S02 Episode 02", size: "900 MB", url: "https://example.com/farzi-s2-ep2.mp4" }
+            { ep: "01", size: "920 MB", url: "https://example.com/s2e1.mp4" },
+            { ep: "02", size: "900 MB", url: "https://example.com/s2e2.mp4" }
           ]
-        },
-        comments: [
-          { user: "রাব্বি", text: "অসাধারণ ওয়েব সিরিজ! সব এপিসোড এক ক্লিকে ডাউনলোড করলাম।" }
-        ]
+        }
       },
       {
         id: "scene-hindi",
         title: "Scene [Hindi]",
         type: "Movie",
         lang: "Hindi",
-        year: "2026 | India | Action",
+        year: "2026 • Action",
         rating: "8.1",
-        uploader: "Ceranora",
         poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500&q=80",
         backdrop: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=80",
-        synopsis: "অ্যাকশন ও সাসপেন্সে ভরা ২০২৬ সালের আলোচিত হিন্দি ডাবড মুভি।",
-        downloadUrl: "https://example.com/scene-hindi-1080p.mp4",
-        fileSize: "4.6 GB",
-        comments: [
-          { user: "সোহেল", text: "প্রিন্ট আর সাউন্ড কোয়ালিটি একদম ক্লিয়ার।" }
-        ]
-      },
-      {
-        id: "panchayat-hindi",
-        title: "Panchayat [Hindi]",
-        type: "Web Series",
-        lang: "Hindi",
-        year: "2024 | India | Comedy",
-        rating: "8.9",
-        uploader: "MovieFather BD",
-        poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80",
-        backdrop: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=900&q=80",
-        synopsis: "ফুলেরা গ্রামের পঞ্চায়েত অফিসের মজার ও আবেগঘন গল্প।",
-        seasons: {
-          "সিজন 1": [
-            { ep: "01", title: "Episode 01", size: "650 MB", url: "https://example.com/panchayat-s1-ep1.mp4" },
-            { ep: "02", title: "Episode 02", size: "640 MB", url: "https://example.com/panchayat-s1-ep2.mp4" },
-            { ep: "03", title: "Episode 03", size: "670 MB", url: "https://example.com/panchayat-s1-ep3.mp4" }
-          ],
-          "সিজন 2": [
-            { ep: "01", title: "S02 Episode 01", size: "710 MB", url: "https://example.com/panchayat-s2-ep1.mp4" },
-            { ep: "02", title: "S02 Episode 02", size: "720 MB", url: "https://example.com/panchayat-s2-ep2.mp4" }
-          ],
-          "সিজন 3": [
-            { ep: "01", title: "S03 Episode 01", size: "750 MB", url: "https://example.com/panchayat-s3-ep1.mp4" }
-          ]
-        },
-        comments: []
+        downloadUrl: "https://example.com/scene-1080p.mp4",
+        fileSize: "4.6 GB"
       }
     ];
 
-    let catalog = JSON.parse(localStorage.getItem("mf_catalog")) || defaultCatalog;
-    let downloads = JSON.parse(localStorage.getItem("mf_downloads")) || [];
-    let wishlist = JSON.parse(localStorage.getItem("mf_wishlist")) || [];
+    let catalog = JSON.parse(localStorage.getItem("mf_catalog_v2")) || defaultCatalog;
+    let downloads = JSON.parse(localStorage.getItem("mf_downloads_v2")) || [];
+    let wishlist = JSON.parse(localStorage.getItem("mf_wishlist_v2")) || [];
     let currentCategory = "All";
     let currentItem = null;
     let currentSeason = "সিজন 1";
     let selectedEpisodeIndex = 0;
 
     function saveState() {
-      localStorage.setItem("mf_catalog", JSON.stringify(catalog));
-      localStorage.setItem("mf_downloads", JSON.stringify(downloads));
-      localStorage.setItem("mf_wishlist", JSON.stringify(wishlist));
+      localStorage.setItem("mf_catalog_v2", JSON.stringify(catalog));
+      localStorage.setItem("mf_downloads_v2", JSON.stringify(downloads));
+      localStorage.setItem("mf_wishlist_v2", JSON.stringify(wishlist));
       updateBadges();
     }
 
     function updateBadges() {
       const badge = document.getElementById("dlBadge");
-      if (downloads.length > 0) {
-        badge.style.display = "inline-block";
-        badge.innerText = downloads.length;
-      } else {
-        badge.style.display = "none";
-      }
+      badge.style.display = downloads.length > 0 ? "inline-block" : "none";
+      badge.innerText = downloads.length;
       document.getElementById("wishCount").innerText = wishlist.length;
     }
 
@@ -919,15 +316,14 @@
       const grid = document.getElementById("catalogGrid");
       const filtered = catalog.filter(item => {
         const matchCat = currentCategory === "All" || item.type === currentCategory || item.lang === currentCategory;
-        const matchQ = item.title.toLowerCase().includes(q) || (item.year && item.year.toLowerCase().includes(q));
+        const matchQ = item.title.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
-
-      document.getElementById("catalogCount").innerText = filtered.length + "টি কন্টেন্ট";
+      document.getElementById("catalogCount").innerText = filtered.length + "টি";
       grid.innerHTML = filtered.map(item => `
         <div class="card" onclick="openDetail('${item.id}')">
           <div class="poster-wrap">
-            <img src="${item.poster}" alt="${item.title}" loading="lazy" />
+            <img src="${item.poster}" alt="${item.title}" />
             <span class="lang-badge">${item.lang || 'Hindi'}</span>
             <span class="type-badge">${item.type === 'Web Series' ? 'SERIES' : 'MOVIE'}</span>
           </div>
@@ -951,5 +347,136 @@
 
       document.getElementById("detailBackdrop").src = currentItem.backdrop || currentItem.poster;
       document.getElementById("detailTitle").innerText = currentItem.title;
-      document.getElementById("detailSynopsis").innerText = currentItem.synopsis || "";
-      document.getElementById("uploaderText").innerText = "Uploaded by " + (currentItem.uploader || "MovieFather
+
+      const isSeries = currentItem.type === "Web Series";
+      const seasonKeys = isSeries && currentItem.seasons ? Object.keys(currentItem.seasons) : [];
+      document.getElementById("detailMeta").innerText = `★ ${currentItem.rating || '8.0'} • ${currentItem.year || '2026'}${isSeries ? ` • ${seasonKeys.length || 1} seasons` : ''}`;
+
+      const floatBtn = document.getElementById("floatingDownloadBtn");
+      floatBtn.style.display = "block";
+
+      if (isSeries) {
+        floatBtn.className = "floating-dl series-style";
+        floatBtn.innerText = "⬇ Download";
+        currentSeason = seasonKeys[0] || "সিজন 1";
+        selectedEpisodeIndex = 0;
+        renderSeriesResources();
+      } else {
+        floatBtn.className = "floating-dl movie-style";
+        floatBtn.innerText = `⬇ Download (${currentItem.fileSize || 'HD'})`;
+        document.getElementById("resourceContainer").innerHTML = `
+          <div class="movie-single-bar" onclick="triggerPrimaryDownload()">${currentItem.title}</div>
+        `;
+      }
+
+      const related = catalog.filter(x => x.id !== currentItem.id);
+      document.getElementById("relatedGrid").innerHTML = related.map(item => `
+        <div class="card" onclick="openDetail('${item.id}')">
+          <div class="poster-wrap">
+            <img src="${item.poster}" alt="${item.title}" />
+            <span class="lang-badge">${item.lang || 'Hindi'}</span>
+          </div>
+          <div class="card-title">${item.title}</div>
+        </div>
+      `).join("");
+      window.scrollTo(0, 0);
+    }
+
+    function renderSeriesResources() {
+      const seasons = currentItem.seasons || {};
+      const seasonKeys = Object.keys(seasons);
+      const episodes = seasons[currentSeason] || [];
+
+      const seasonHtml = seasonKeys.length > 0
+        ? `<div class="season-tabs">` + seasonKeys.map(s => `
+            <button class="season-btn ${s === currentSeason ? 'active' : ''}" onclick="selectSeason('${s}')">${s}</button>
+          `).join("") + `</div>`
+        : "";
+
+      const epHtml = `
+        <div class="ep-grid">
+          <div class="ep-box all-btn" onclick="downloadAllEpisodes()">All</div>
+          ${episodes.map((ep, idx) => `
+            <div class="ep-box ${idx === selectedEpisodeIndex ? 'active' : ''}" onclick="selectEpisode(${idx})">${ep.ep}</div>
+          `).join("")}
+        </div>
+      `;
+      document.getElementById("resourceContainer").innerHTML = seasonHtml + epHtml;
+    }
+
+    function selectSeason(s) {
+      currentSeason = s;
+      selectedEpisodeIndex = 0;
+      renderSeriesResources();
+    }
+
+    function selectEpisode(idx) {
+      selectedEpisodeIndex = idx;
+      renderSeriesResources();
+    }
+
+    function closeDetail() {
+      document.getElementById("detailView").classList.remove("active");
+      document.getElementById("floatingDownloadBtn").style.display = "none";
+      switchTab("home");
+    }
+
+    function triggerPrimaryDownload() {
+      if (!currentItem) return;
+      if (currentItem.type === "Web Series") {
+        const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
+        const ep = eps[selectedEpisodeIndex];
+        if (!ep) return;
+        addDownload(`${currentItem.title} — ${currentSeason} (Ep ${ep.ep})`, ep.size, ep.url);
+      } else {
+        addDownload(currentItem.title, currentItem.fileSize || "4.5 GB", currentItem.downloadUrl);
+      }
+    }
+
+    function downloadAllEpisodes() {
+      const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
+      eps.forEach(ep => {
+        downloads.unshift({ id: Date.now() + Math.random(), name: `${currentItem.title} — ${currentSeason} (Ep ${ep.ep})`, size: ep.size, url: ep.url });
+      });
+      saveState();
+      alert(`${currentSeason}-এর সব এপিসোড ডাউনলোড লিস্টে যুক্ত হয়েছে।`);
+    }
+
+    function addDownload(name, size, url) {
+      downloads.unshift({ id: Date.now(), name, size, url: url || "#" });
+      saveState();
+      alert(`ডাউনলোড লিস্টে যুক্ত হয়েছে: ${name}`);
+      if (url && !url.includes("example.com")) window.open(url, "_blank");
+    }
+
+    function renderDownloads() {
+      const list = document.getElementById("downloadsList");
+      list.innerHTML = downloads.length
+        ? downloads.map(d => `<div class="panel-card"><div style="font-weight:700;">${d.name}</div><div style="font-size:12px; color:var(--muted);">${d.size}</div></div>`).join("")
+        : `<div class="panel-card" style="color:var(--muted);">কোনো ডাউনলোড নেই।</div>`;
+    }
+
+    function clearDownloads() {
+      downloads = [];
+      saveState();
+      renderDownloads();
+    }
+
+    function toggleWishlist() {
+      if (!currentItem) return;
+      const idx = wishlist.indexOf(currentItem.id);
+      if (idx > -1) wishlist.splice(idx, 1);
+      else wishlist.push(currentItem.id);
+      saveState();
+      renderMePage();
+      alert("উইশলিস্ট আপডেট হয়েছে।");
+    }
+
+    function renderMePage() {
+      const box = document.getElementById("wishlistContainer");
+      const items = catalog.filter(c => wishlist.includes(c.id));
+      box.innerHTML = items.length ? items.map(i => `<div style="padding:6px 0; cursor:pointer;" onclick="openDetail('${i.id}')">▶ ${i.title}</div>`).join("") : "কোনো আইটেম সেভ করা নেই।";
+    }
+
+    function switchTab(tab) {
+      document.getElementById("detailView").classList.remove("active");
