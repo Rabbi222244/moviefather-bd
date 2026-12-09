@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MovieFather BD — Streaming & Download Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            surface: '#09090b',
+            card: '#121215',
+            panel: '#18181c',
+            accent: '#f59e0b',
+            emeraldBrand: '#10b981'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .poster-card { transition: transform 0.22s ease, border-color 0.22s ease; }
+    .poster-card:hover { transform: translateY(-3px); border-color: rgba(245, 158, 11, 0.55); }
+    .modal-backdrop { background: rgba(0, 0, 0, 0.84); backdrop-filter: blur(8px); }
+    .glass-pill { background: rgba(24, 24, 28, 0.92); backdrop-filter: blur(10px); }
+    .progress-stripes {
+      background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.14) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.14) 50%,
+        rgba(255, 255, 255, 0.14) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-zinc-100 min-h-screen pb-28">
+
+  <!-- Top App Header -->
+  <header class="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur-md border-b border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-zinc-950 font-extrabold shadow-lg shadow-amber-500/20">
+          <i class="fa-solid fa-clapperboard"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold tracking-tight text-sm sm:text-base text-white">MovieFather BD</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30">PRO</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-zinc-400">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="syncStatusText">Live Sync Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="openRequestModal()" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-medium text-zinc-200 flex items-center gap-1.5" title="Request Movie or Series">
+          <i class="fa-solid fa-plus-circle text-amber-400"></i>
+          <span class="hidden sm:inline">Request</span>
+        </button>
+
+        <button onclick="openDownloadsDrawer()" class="relative px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-xs font-medium text-zinc-200 flex items-center gap-1.5">
+          <i class="fa-solid fa-cloud-arrow-down text-emerald-400"></i>
+          <span class="hidden sm:inline">Downloads</span>
+          <span id="headerDlBadge" class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">0</span>
+        </button>
+
+        <button onclick="openAdminGate()" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-semibold text-amber-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-crown"></i>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Notice Ticker -->
+    <div id="noticeBar" class="bg-amber-500/10 border-t border-amber-500/20 px-3.5 py-1.5 text-xs text-amber-200 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <i class="fa-solid fa-bullhorn text-amber-400 shrink-0"></i>
+        <span id="noticeText" class="truncate">Welcome to MovieFather BD! Select any movie or web series for in-app streaming, batch episode downloads, and 4K/4-5GB links.</span>
+      </div>
+      <button onclick="document.getElementById('noticeBar').classList.add('hidden')" class="text-amber-300/70 hover:text-white text-xs shrink-0">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-3.5 pt-4 space-y-6">
+
+    <!-- Detail / Player View (Shown when a Movie or Series is opened) -->
+    <section id="detailView" class="hidden space-y-5">
+      <div class="flex items-center justify-between">
+        <button onclick="closeDetailView()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left text-amber-400"></i>
+          <span>Back to Catalog</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="copyCurrentStreamLink()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-link text-sky-400"></i>
+            <span>Copy Link</span>
+          </button>
+          <button onclick="openInExternalApp()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-up-right-from-square text-purple-400"></i>
+            <span>External App</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Video Player Box -->
+      <div class="rounded-2xl overflow-hidden bg-black border border-zinc-800 shadow-2xl relative">
+        <div id="playerContainer" class="aspect-video w-full bg-black relative flex items-center justify-center">
+          <video id="nativePlayer" class="w-full h-full object-contain hidden" controls playsinline preload="metadata"></video>
+          <iframe id="embedPlayer" class="w-full h-full hidden border-0" allowfullscreen allow="autoplay; fullscreen; encrypted-media"></iframe>
+
+          <!-- Poster / Play Overlay -->
+          <div id="playerPosterOverlay" class="absolute inset-0 flex flex-col items-center justify-center bg-cover bg-center" style="background-image: linear-gradient(to top, rgba(9,9,11,0.95), rgba(9,9,11,0.45));">
+            <img id="detailBackdropImg" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35 -z-10" />
+            <button onclick="startPlayback()" class="w-16 h-16 rounded-full bg-amber-500 hover:bg-amber-400 text-zinc-950 flex items-center justify-center text-2xl shadow-xl shadow-amber-500/30 transition transform hover:scale-105">
+              <i class="fa-solid fa-play ml-1"></i>
+            </button>
+            <p id="nowPlayingLabel" class="mt-3 px-3 py-1 rounded-full bg-zinc-950/80 border border-zinc-700/70 text-xs font-medium text-zinc-200">
+              Tap Play to Stream In-App
+            </p>
+          </div>
+        </div>
+
+        <!-- Auto-Next Episode Bar -->
+        <div id="autoNextBar" class="hidden bg-zinc-900/95 border-t border-zinc-800 px-4 py-2.5 flex items-center justify-between gap-3">
+          <div class="text-xs">
+            <span class="text-zinc-400">Next Episode Ready:</span>
+            <span id="nextEpisodeTitle" class="font-semibold text-amber-300 ml-1"></span>
+          </div>
+          <button onclick="playNextEpisode()" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-forward-step"></i>
+            <span>Play Next</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title, Info & Metadata Strip (Matches Reference Layout) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 id="detailTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight"></h1>
+            <button onclick="toggleInfoPanel()" class="text-xs font-semibold text-zinc-400 hover:text-amber-400 flex items-center gap-1">
+              <span>Info</span>
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </button>
+          </div>
+          <span id="detailLangBadgeTop" class="px-2.5 py-1 rounded-md text-xs font-bold bg-zinc-800 text-amber-300 border border-zinc-700"></span>
+        </div>
+
+        <div id="detailMetaLine" class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-zinc-400"></div>
+
+        <!-- Collapsible Synopsis / Info Box -->
+        <div id="detailInfoBox" class="hidden p-3.5 rounded-xl bg-card border border-zinc-800 text-xs sm:text-sm text-zinc-300 leading-relaxed space-y-2">
+          <p id="detailPlot"></p>
+          <div id="detailExtraMeta" class="text-[11px] text-zinc-400 flex flex-wrap gap-3 pt-1 border-t border-zinc-800/80"></div>
+        </div>
+
+        <!-- Action Buttons Row: Add to list, Share, Download, View downloads -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button id="btnAddToList" onclick="toggleWatchlistCurrent()" class="px-3.5 py-2 rounded-xl bg-card hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 shrink-0">
+            <i id="watchlistIcon" class="fa-solid fa-plus text-amber-400"></i>
+            <span id="watchlistLabel">Add to list</span>
+          </button>
+
+          <button onclick="shareCurrentItem()" class="px-3.5 py-2 rounded-xl bg-card hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-arrow-up-from-bracket text-sky-400"></i>
+            <span>Share</span>
+          </button>
+
+          <button onclick="openQualityModalCurrent()" class="px-3.5 py-2 rounded-xl bg-card hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-download text-emerald-400"></i>
+            <span>Download</span>
+          </button>
+
+          <button onclick="openDownloadsDrawer()" class="px-3.5 py-2 rounded-xl bg-card hover:bg-zinc-800 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center gap-2 shrink-0">
+            <i class="fa-solid fa-folder-arrow-down text-amber-400"></i>
+            <span>View downloads</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Resources Section: Language Filter, Season Dropdown, Download All, Episode Selector -->
+      <div class="p-4 rounded-2xl bg-card border border-zinc-800/90 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-white">Resources</h2>
+            <span id="uploaderCredit" class="text-[11px] text-zinc-400"></span>
+          </div>
+
+          <!-- Download All Button (For Series / Multi-Episode items) -->
+          <button id="btnDownloadAll" onclick="triggerDownloadAllEpisodes()" class="hidden px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 transition">
+            <i class="fa-solid fa-layer-group"></i>
+            <span id="downloadAllLabel">Download All</span>
+          </button>
+        </div>
+
+        <!-- Dropdown Filters: Language & Season -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative">
+            <select id="resourceLangSelect" onchange="onResourceFilterChange()" class="appearance-none bg-panel border border-zinc-700/80 rounded-xl pl-3 pr-8 py-2 text-xs font-semibold text-zinc-100 focus:outline-none focus:border-amber-500">
+            </select>
+            <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+
+          <div id="seasonSelectWrap" class="relative hidden">
+            <select id="resourceSeasonSelect" onchange="onResourceFilterChange()" class="appearance-none bg-panel border border-zinc-700/80 rounded-xl pl-3 pr-8 py-2 text-xs font-semibold text-zinc-100 focus:outline-none focus:border-amber-500">
+            </select>
+            <i class="fa-solid fa-chevron-down text-[10px] text-zinc-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          </div>
+        </div>
+
+        <!-- Episode / Part Selector Pills (All, 01, 02...) -->
+        <div id="episodeChipsContainer" class="flex flex-wrap items-center gap-2"></div>
+
+        <!-- Active Source Bar -->
+        <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-zinc-800/70">
+          <div id="activeEpisodeBar" class="flex-1 px-3.5 py-2.5 rounded-xl bg-panel border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center justify-between">
+            <span id="activeSourceTitle">Select a resource to play</span>
+            <span id="activeSourceSize" class="text-[11px] text-amber-400 font-bold"></span>
+          </div>
+          <button onclick="downloadActiveEpisode()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 shrink-0">
+            <i class="fa-solid fa-download"></i>
+            <span>Save Episode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabs: For you | Comments (Matches Reference Screenshots) -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-6 border-b border-zinc-800">
+          <button id="tabBtnForYou" onclick="switchDetailTab('foryou')" class="pb-2.5 text-sm font-bold text-white border-b-2 border-white transition">
+            For you
+          </button>
+          <button id="tabBtnComments" onclick="switchDetailTab('comments')" class="pb-2.5 text-sm font-semibold text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent transition flex items-center gap-1.5">
+            <span>Comments</span>
+            <span id="commentCountBadge" class="text-xs text-zinc-400">(0)</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+          </button>
+        </div>
+
+        <!-- For You Grid -->
+        <div id="forYouPanel" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3"></div>
+
+        <!-- Comments Panel -->
+        <div id="commentsPanel" class="hidden space-y-4">
+          <form onsubmit="submitComment(event)" class="p-3.5 rounded-2xl bg-card border border-zinc-800 space-y-2.5">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="commentAuthorInput" type="text" placeholder="Your name (optional)" class="sm:w-48 bg-panel border border-zinc-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500" />
+              <input id="commentTextInput" type="text" required placeholder="Write a comment about this movie or series..." class="flex-1 bg-panel border border-zinc-700/80 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold shrink-0">
+                Post
+              </button>
+            </div>
+          </form>
+          <div id="commentsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog View -->
+    <section id="catalogView" class="space-y-6">
+
+      <!-- Hero Banner -->
+      <div id="heroBanner" class="relative rounded-2xl overflow-hidden border border-zinc-800 bg-card min-h-[210px] sm:min-h-[270px] flex items-end">
+        <img id="heroImg" src="" alt="" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+        <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-transparent"></div>
+        <div class="relative z-10 p-4 sm:p-6 max-w-2xl space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500 text-zinc-950 text-[10px] font-extrabold uppercase">Featured</span>
+            <span id="heroLangTag" class="px-2 py-0.5 rounded bg-zinc-900/90 border border-zinc-700 text-[10px] font-semibold text-amber-300"></span>
+          </div>
+          <h2 id="heroTitle" class="text-xl sm:text-3xl font-extrabold text-white leading-tight"></h2>
+          <p id="heroDesc" class="text-xs sm:text-sm text-zinc-300 line-clamp-2"></p>
+          <div class="flex items-center gap-2.5 pt-1">
+            <button id="heroWatchBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs sm:text-sm font-extrabold flex items-center gap-2">
+              <i class="fa-solid fa-play"></i>
+              <span>Watch Now</span>
+            </button>
+            <button id="heroDlBtn" class="px-3.5 py-2 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700 text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+              <i class="fa-solid fa-download text-emerald-400"></i>
+              <span>Download</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Category & Language Filter Strip -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass text-zinc-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" oninput="renderCatalog()" placeholder="Search movies, web series, Hindi dub, Bengali, Korean..." class="w-full bg-card border border-zinc-800 rounded-xl pl-9 pr-9 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500" />
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden text-zinc-400 hover:text-white text-xs absolute right-3 top-1/2 -translate-y-1/2">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <select id="languageFilterSelect" onchange="renderCatalog()" class="bg-card border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-zinc-200 focus:outline-none focus:border-amber-500">
+            <option value="ALL">All Languages</option>
+            <option value="Hindi">Hindi / Hindi Dub</option>
+            <option value="Bengali">Bengali</option>
+            <option value="English">English</option>
+            <option value="Korean">Korean</option>
+            <option value="Tamil/Telugu">South / Tamil / Telugu</option>
+          </select>
+        </div>
+
+        <!-- Type / Genre Pills -->
+        <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Continue Watching Section -->
+      <div id="continueWatchingSection" class="hidden space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
+            <span>Continue Watching</span>
+          </h3>
+        </div>
+        <div id="continueWatchingRow" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3"></div>
+      </div>
+
+      <!-- Main Movies & Series Grid -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 id="catalogHeading" class="text-base sm:text-lg font-extrabold text-white">Trending Movies & Series</h3>
+          <span id="catalogCountLabel" class="text-xs text-zinc-400"></span>
+        </div>
+        <div id="catalogGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Bottom Download Bar (Matches Reference Screenshots) -->
+  <div id="floatingDownloadBar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30">
+    <button onclick="quickFloatingDownload()" class="px-5 py-2.5 rounded-full bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-extrabold text-sm shadow-xl shadow-emerald-500/25 flex items-center gap-2 transition transform active:scale-95">
+      <i class="fa-solid fa-circle-down"></i>
+      <span id="floatingDlText">Download</span>
+    </button>
+  </div>
+
+  <!-- Quality & Batch Download Modal -->
+  <div id="qualityModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-2xl bg-card border border-zinc-700/80 p-4 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div>
+          <h3 id="qmTitle" class="text-sm sm:text-base font-bold text-white">Select Download Quality</h3>
+          <p id="qmSubtitle" class="text-xs text-zinc-400"></p>
+        </div>
+        <button onclick="closeQualityModal()" class="w-8 h-8 rounded-lg bg-zinc-800 text-zinc-300 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="qmOptionsList" class="space-y-2 max-h-72 overflow-y-auto no-scrollbar"></div>
+
+      <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1 border-t border-zinc-800">
+        <span><i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i>Direct Link + In-App Queue</span>
+        <button onclick="closeQualityModal(); openDownloadsDrawer();" class="text-amber-400 font-semibold hover:underline">Open Manager</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Downloads & Batch Queue Manager Modal -->
+  <div id="downloadsModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-lg rounded-2xl bg-card border border-zinc-700/80 p-4 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-down text-emerald-400 text-lg"></i>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-white">Downloads & Batch Queue</h3>
+            <p id="dlQueueSummary" class="text-[11px] text-zinc-400">Manage active, paused, and completed files</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="clearCompletedDownloads()" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-300">
+            Clear Done
+          </button>
+          <button onclick="closeDownloadsDrawer()" class="w-8 h-8 rounded-lg bg-zinc-800 text-zinc-300 hover:text-white flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="downloadsListContainer" class="flex-1 overflow-y-auto space-y-2.5 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Movie / Series Request Modal -->
+  <div id="requestModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-2xl bg-card border border-zinc-700/80 p-4 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+        <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-film text-amber-400"></i>
+          <span>Request Movie or Web Series</span>
+        </h3>
+        <button onclick="closeRequestModal()" class="w-8 h-8 rounded-lg bg-zinc-800 text-zinc-300 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="submitContentRequest(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs text-zinc-400 mb-1">Movie / Series Name *</label>
+          <input id="reqTitleInput" type="text" required placeholder="e.g., Mirzapur Season 3 or Dark Hindi" class="w-full bg-panel border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Preferred Language</label>
+            <input id="reqLangInput" type="text" placeholder="Hindi Dub / Bengali / Eng" class="w-full bg-panel border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Quality / Size</label>
+            <input id="reqQualityInput" type="text" placeholder="1080p / 4K (4-5GB)" class="w-full bg-panel border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-extrabold">
+          Send Request to Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Password Gate Modal -->
+  <div id="adminGateModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-3">
+    <div class="w-full max-w-sm rounded-2xl bg-card border border-zinc-700/80 p-5 space-y-4 shadow-2xl">
+      <div class="text-center space-y-1">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto text-xl">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h3 class="text-base font-extrabold text-white">MovieFather BD — Admin</h3>
+        <p class="text-xs text-zinc-400">Enter admin password to manage movies, series & settings</p>
+      </div>
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
+        <input id="adminPasswordInput" type="password" required placeholder="Password (default: admin123)" class="w-full bg-panel border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500" />
+        <div class="flex gap-2">
+          <button type="button" onclick="closeAdminGate()" class="flex-1 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-zinc-950">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full Admin Panel Modal -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden modal-backdrop flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-4xl rounded-2xl bg-card border border-zinc-700/80 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+
+      <!-- Admin Header -->
+      <div class="px-4 py-3 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
+            <i class="fa-solid fa-crown"></i>
+          </span>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">MovieFather BD — Admin Panel</h2>
+            <p class="text-[11px] text-zinc-400">Live Firebase Sync: https://moviefather-bd-default-rtdb.firebaseio.com/</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-xs font-bold text-rose-300">
+            Logout
+          </button>
+          <button onclick="closeAdminPanel()" class="w-8 h-8 rounded-lg bg-zinc-800 text-zinc-300 hover:text-white flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tabs -->
+      <div class="px-4 pt-2.5 bg-zinc-950/60 border-b border-zinc-800 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button id="admTabCatalog" onclick="switchAdminTab('catalog')" class="px-3.5 py-2 rounded-t-xl text-xs font-bold bg-card text-amber-400 border-t border-x border-zinc-800">
+          Movies & Series
+        </button>
+        <button id="admTabHero" onclick="switchAdminTab('hero')" class="px-3.5 py-2 rounded-t-xl text-xs font-semibold text-zinc-400 hover:text-white">
+          Hero Banner & Notice
+        </button>
+        <button id="admTabSettings" onclick="switchAdminTab('settings')" class="px-3.5 py-2 rounded-t-xl text-xs font-semibold text-zinc-400 hover:text-white">
+          Global Settings & TMDB
+        </button>
+        <button id="admTabRequests" onclick="switchAdminTab('requests')" class="px-3.5 py-2 rounded-t-xl text-xs font-semibold text-zinc-400 hover:text-white">
+          User Requests (<span id="admReqCount">0</span>)
+        </button>
+      </div>
+
+      <!-- Admin Body -->
+      <div class="p-4 overflow-y-auto space-y-5 flex-1">
+
+        <!-- Tab 1: Movies & Series Form + List -->
+        <div id="admSectionCatalog" class="space-y-5">
+          <form onsubmit="saveMediaItem(event)" class="p-4 rounded-2xl bg-panel border border-zinc-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 id="mediaFormHeading" class="text-sm font-bold text-white">Add New Movie or Web Series</h3>
+              <button type="button" onclick="resetMediaForm()" class="text-xs text-amber-400 hover:underline">Reset Form</button>
+            </div>
+            <input id="editMediaId" type="hidden" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="mTitle" type="text" required placeholder="Title (e.g., Asur or Scene)" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+              <select id="mType" onchange="toggleSeriesFieldsAdmin()" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white">
+                <option value="Movie">Movie</option>
+                <option value="Series">Web Series</option>
+              </select>
+              <input id="mLanguage" type="text" value="Hindi dub" placeholder="Language (Hindi dub, Bengali, English)" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <input id="mYear" type="text" value="2026" placeholder="Year" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="mCountry" type="text" value="India" placeholder="Country" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="mGenre" type="text" value="Action" placeholder="Genre" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="mRating" type="text" value="8.5" placeholder="Rating (e.g. 8.5)" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input id="mPoster" type="url" required placeholder="Poster Image URL (https://...)" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="mStreamUrl" type="text" required placeholder="Stream / Video URL (.mp4, .m3u8, or iframe URL)" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="mDownloadUrl" type="text" placeholder="Direct Download URL (Supports 4-5GB links)" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="mFileSize" type="text" value="4.6 GB" placeholder="File Size (e.g. 1.4 GB / 4.8 GB)" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="mUploader" type="text" value="MovieFather BD" placeholder="Uploaded By label" class="bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+
+            <!-- Series Episodes JSON / Quick Generator -->
+            <div id="seriesEpisodesBox" class="hidden space-y-2 p-3 rounded-xl bg-card border border-zinc-800">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-semibold text-amber-300">Episodes List (JSON array: season, episode, title, url, size)</label>
+                <button type="button" onclick="fillSampleEpisodes()" class="text-[11px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-200 hover:bg-zinc-700">
+                  Fill 4 Sample Episodes
+                </button>
+              </div>
+              <textarea id="mEpisodesJson" rows="3" placeholder='[{"season":1,"episode":"01","title":"Episode 01","url":"https://...mp4","size":"850 MB"}]' class="w-full bg-panel border border-zinc-700 rounded-xl p-2.5 text-[11px] font-mono text-emerald-300"></textarea>
+            </div>
+
+            <textarea id="mPlot" rows="2" placeholder="Short description / plot..." class="w-full bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold">
+              <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i>Publish & Sync Live
+            </button>
+          </form>
+
+          <!-- Existing Items List -->
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Published Catalog</h4>
+            <div id="adminMediaList" class="divide-y divide-zinc-800 rounded-2xl border border-zinc-800 bg-panel overflow-hidden"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Hero Banner & Notice -->
+        <div id="admSectionHero" class="hidden space-y-4">
+          <form onsubmit="saveHeroAndNotice(event)" class="p-4 rounded-2xl bg-panel border border-zinc-800 space-y-3">
+            <h3 class="text-sm font-bold text-white">Hero Banner & Top Notice</h3>
+            <input id="heroTitleInput" type="text" required placeholder="Hero Title" class="w-full bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="heroImgInput" type="url" required placeholder="Hero Banner Image URL" class="w-full bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <textarea id="heroDescInput" rows="2" required placeholder="Hero Description" class="w-full bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+            <input id="noticeInput" type="text" required placeholder="Top Announcement / Notice Bar Text" class="w-full bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-extrabold">
+              Save Hero & Notice
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Global Settings & Firebase -->
+        <div id="admSectionSettings" class="hidden space-y-4">
+          <div class="p-4 rounded-2xl bg-panel border border-emerald-500/30 space-y-3">
+            <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-fire"></i>
+              <span>Firebase Realtime Database</span>
+            </div>
+            <div class="px-3.5 py-2.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-xs font-bold text-emerald-300">
+              Connected & Live Sync Active (moviefather-bd)
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Pre-Configured Realtime Database URL:</label>
+              <input id="firebaseUrlDisplay" type="text" readonly value="https://moviefather-bd-default-rtdb.firebaseio.com/" class="w-full bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-zinc-300 font-mono" />
+            </div>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button onclick="syncFromFirebase(true)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate"></i>
+                <span>Sync Now</span>
+              </button>
+              <button onclick="pushCatalogToFirebase()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold flex items-center gap-1.5">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>Push Catalog to Cloud</span>
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="saveGlobalSettings(event)" class="p-4 rounded-2xl bg-panel border border-zinc-800 space-y-3">
+            <h3 class="text-xs font-bold text-white uppercase tracking-wider">TMDB API Key & Admin Security</h3>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">TMDB API Key (Optional for Auto-Fill):</label>
+              <input id="tmdbKeyInput" type="text" placeholder="Enter TMDB v3 API Key..." class="w-full bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1">Change Admin Password:</label>
+              <input id="newAdminPassInput" type="password" placeholder="New password (min 4 chars)" class="w-full bg-card border border-zinc-700 rounded-xl px-3 py-2 text-xs text-white" />
+            </div>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-extrabold">
+              Save Settings
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab 4: User Requests -->
+        <div id="admSectionRequests" class="hidden space-y-2.5">
+          <div id="adminRequestsList" class="space-y-2"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-16 right-3.5 z-[60] space-y-2 max-w-xs"></div>
+
+  <script>
+    const FIREBASE_DB_URL = "https://moviefather-bd-default-rtdb.firebaseio.com";
+    const STORAGE_KEY = "moviefather_bd_state_v2";
+
+    const DEFAULT_CATALOG = [
+      {
+        id: "scene-hindi-2026",
+        title: "Scene [Hindi]",
+        type: "Movie",
+        language: "Hindi dub",
+        badgeLang: "Hindi",
+        year: "2026",
+        country: "India",
+        genre: "Action",
+        rating: "8.1",
+        fileSize: "4.6 GB",
+        uploader: "Ceranora",
+        poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&q=80",
+        backdrop: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&q=80",
+        streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        plot: "High-octane action thriller with Hindi dub audio track, multi-quality streaming, and direct 4K/4-5GB download support.",
+        episodes: []
+      },
+      {
+        id: "asur-s1-hindi",
+        title: "Asur: Welcome to Your Dark Side [Hindi]",
+        type: "Series",
+        language: "Hindi dub",
+        badgeLang: "Hindi",
+        year: "2020",
+        country: "India",
+        genre: "Crime",
+        rating: "8.5",
+        fileSize: "3.8 GB",
+        uploader: "jameskofy etc.",
+        poster: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&q=80",
+        backdrop: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1200&q=80",
+        streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+        downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+        plot: "A forensic expert turned teacher returns to his roots and confronts a dark conspiracy tied to mythology and modern crime.",
+        episodes: [
+          { season: 1, episode: "01", title: "Episode 01 — The Beginning", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", size: "780 MB" },
+          { season: 1, episode: "02", title: "Episode 02 — Shadows of Varanasi", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", size: "820 MB" },
+          { season: 1, episode: "03", title: "Episode 03 — Hidden Truth", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4", size: "790 MB" },
+          { season: 1, episode: "04", title: "Episode 04 — The Reckoning", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4", size: "850 MB" }
+        ]
+      },
+      {
+        id: "dark-english-2017",
+        title: "Dark [English]",
+        type: "Series",
+        language: "English",
+        badgeLang: "English",
+        year: "2017",
+        country: "Germany",
+        genre: "Sci-Fi",
+        rating: "8.8",
+        fileSize: "4.9 GB",
+        uploader: "MovieFather BD",
+        poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80",
+        backdrop: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&q=80",
+        streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+        downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+        plot: "A missing child sets four families on a frantic hunt for answers as they unearth a mind-bending mystery spanning three generations.",
+        episodes: [
+          { season: 1, episode: "01", title: "Episode 01 — Secrets", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4", size: "950 MB" },
+          { season: 1, episode: "02", title: "Episode 02 — Lies", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4", size: "980 MB" }
+        ]
+      },
+      {
+        id: "criminal-justice-bengali",
+        title: "Criminal Justice [Bengali]",
+        type: "Series",
+        language: "Bengali",
+        badgeLang: "Bengali",
+        year: "2024",
+        country: "Bangladesh",
+        genre: "Thriller",
+        rating: "8.3",
+        fileSize: "2.4 GB",
+        uploader: "MovieFather BD",
+        poster: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&q=80",
+        backdrop: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&q=80",
+        streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+        downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+        plot: "A gripping courtroom and investigative drama following an unexpected night that turns an ordinary man's life upside down.",
+        episodes: [
+          { season: 1, episode: "01", title: "Episode 01 — The Night", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4", size: "620 MB" },
+          { season: 1, episode: "02", title: "Episode 02 — Custody", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4", size: "640 MB" }
+        ]
+      },
+      {
+        id: "raja-the-great-hindi",
+        title: "Raja the Great [Hindi]",
+        type: "Movie",
+        language: "Hindi dub",
+        badgeLang: "Hindi",
+        year: "2023",
+        country: "India",
+        genre: "Action",
+        rating: "7.9",
+        fileSize: "4.2 GB",
+        uploader: "Ceranora",
+        poster: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=600&q=80",
+        backdrop: "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=1200&q=80",
+        streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4",
+        downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4",
+        plot: "Sharp instincts and fearless action collide as a sharp-witted hero steps up to protect someone in danger.",
+        episodes: []
+      },
+      {
+        id: "aavesham-hindi",
+        title: "Aavesham [Hindi]",
+        type: "Movie",
+        language: "Hindi dub",
+        badgeLang: "Hindi",
+        year: "2024",
+        country: "India",
+        genre: "Comedy",
+        rating: "8.4",
+        fileSize: "4.7 GB",
+        uploader: "MovieFather BD",
+        poster: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&q=80",
+        backdrop: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1200&q=80",
+        streamUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4",
+        downloadUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4",
+        plot: "Three college students get tangled with a flamboyant local gangster while trying to settle a score in the city.",
+        episodes: []
+      }
+    ];
+
+    let state = loadLocalState();
+    let currentDetailItem = null;
+    let currentSeason = 1;
+    let currentEpisodeIndex = -1; // -1 means main item
+    let activeStreamUrl = "";
+    let activeDownloadUrl = "";
+    let activeCategory = "All";
+    let adminAuthenticated = false;
+    let hlsInstance = null;
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            catalog: Array.isArray(parsed.catalog) && parsed.catalog.length ? parsed.catalog : DEFAULT_CATALOG,
+            hero: parsed.hero || {
+              title: "Asur: Welcome to Your Dark Side — Hindi Dub",
+              desc: "Stream episodes in-app, batch-download full seasons with Download All, or grab 4K / 4-5GB movie packs.",
+              img: DEFAULT_CATALOG[1].backdrop,
+              itemId: DEFAULT_CATALOG[1].id
+            },
+            notice: parsed.notice || "MovieFather BD Live — In-app player, Download All batch queue, Continue Watching & Movie Request enabled.",
+            watchlist: Array.isArray(parsed.watchlist) ? parsed.watchlist : [],
+            continueWatching: Array.isArray(parsed.continueWatching) ? parsed.continueWatching : [],
+            comments: parsed.comments || {},
+            requests: Array.isArray(parsed.requests) ? parsed.requests : [],
+            downloads: Array.isArray(parsed.downloads) ? parsed.downloads : [],
+            settings: {
+              adminPass: parsed.settings?.adminPass || "admin123",
+              tmdbKey: parsed.settings?.tmdbKey || ""
+            }
+          };
+        }
+      } catch (e) {}
+
+      return {
+        catalog: DEFAULT_CATALOG,
+        hero: {
+          title: "Asur: Welcome to Your Dark Side — Hindi Dub",
+          desc: "Stream episodes in-app, batch-download full seasons with Download All, or grab 4K / 4-5GB movie packs.",
+          img: DEFAULT_CATALOG[1].backdrop,
+          itemId: DEFAULT_CATALOG[1].id
+        },
+        notice: "MovieFather BD Live — In-app player, Download All batch queue, Continue Watching & Movie Request enabled.",
+        watchlist: [],
+        continueWatching: [],
+        comments: {},
+        requests: [],
+        downloads: [],
+        settings: { adminPass: "admin123", tmdbKey: "" }
+      };
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg, type = "info") {
+      const wrap = document.getElementById("toastContainer");
+      const el = document.createElement("div");
+      const colorClass = type === "error"
+        ? "bg-rose-950/95 border-rose-500/50 text-rose-200"
+        : type === "success"
+        ? "bg-emerald-950/95 border-emerald-500/50 text-emerald-200"
+        : "bg-zinc-900/95 border-amber-500/40 text-zinc-100";
+      el.className = `px-3.5 py-2.5 rounded-xl border text-xs font-semibold shadow-xl flex items-center gap-2 ${colorClass}`;
+      el.innerHTML = `<i class="fa-solid ${type === "error" ? "fa-circle-exclamation" : type === "success" ? "fa-circle-check" : "fa-bolt"}"></i><span>${escapeHtml(msg)}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Firebase Realtime Database Sync
+    async function syncFromFirebase(showFeedback = false) {
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncStatusText");
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/.json`);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        if (data && typeof data === "object") {
+          if (Array.isArray(data.catalog) && data.catalog.length > 0) {
+            state.catalog = data.catalog;
+          }
+          if (data.hero && data.hero.title) {
+            state.hero = data.hero;
+          }
+          if (typeof data.notice === "string" && data.notice.trim()) {
+            state.notice = data.notice;
+          }
+          if (data.comments && typeof data.comments === "object") {
+            state.comments = { ...state.comments, ...data.comments };
+          }
+          if (Array.isArray(data.requests)) {
+            state.requests = data.requests;
+          }
+          saveLocalState();
+        }
+
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        text.textContent = "Live Sync Active";
+        renderAll();
+        if (showFeedback) showToast("Synced with Firebase Realtime Database!", "success");
+      } catch (err) {
+        dot.className = "w-2 h-2 rounded-full bg-amber-400";
+        text.textContent = "Local + Cloud Ready";
+        renderAll();
+        if (showFeedback) showToast("Loaded local catalog (check Firebase rules if cloud empty).", "info");
+      }
+    }
+
+    async function pushCatalogToFirebase() {
+      try {
+        const payload = {
+          catalog: state.catalog,
+          hero: state.hero,
+          notice: state.notice,
+          requests: state.requests,
+          updatedAt: new Date().toISOString()
+        };
+        const res = await fetch(`${FIREBASE_DB_URL}/.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Write failed");
+        showToast("Catalog pushed to Firebase Realtime Database!", "success");
+      } catch (e) {
+        showToast("Saved locally. Check Firebase Test/Read-Write rules for cloud write.", "error");
+      }
+    }
+
+    async function pushCommentToFirebase(itemId, commentObj) {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/comments/${encodeURIComponent(itemId)}.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(commentObj)
+        });
+      } catch (e) {}
+    }
+
+    async function pushRequestToFirebase(reqObj) {
+      try {
+        await fetch(`${FIREBASE_DB_URL}/requests.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(reqObj)
+        });
+      } catch (e) {}
+    }
+
+    // Rendering Functions
+    function renderAll() {
+      renderHeroAndNotice();
+      renderCategoryPills();
+      renderContinueWatching();
+      renderCatalog();
+      updateDownloadBadge();
+      if (currentDetailItem) {
+        renderForYouGrid();
+        renderCommentsList();
+      }
+    }
+
+    function renderHeroAndNotice() {
+      document.getElementById("noticeText").textContent = state.notice;
+      const hero = state.hero || DEFAULT_CATALOG[1];
+      const targetItem = state.catalog.find(x => x.id === hero.itemId) || state.catalog[0];
+
+      document.getElementById("heroTitle").textContent = hero.title || targetItem.title;
+      document.getElementById("heroDesc").textContent = hero.desc || targetItem.plot;
+      document.getElementById("heroImg").src = hero.img || targetItem.backdrop || targetItem.poster;
+      document.getElementById("heroLangTag").textContent = `${targetItem.language} • ${targetItem.fileSize || "HD"}`;
+
+      document.getElementById("heroWatchBtn").onclick = () => openDetailView(targetItem.id, true);
+      document.getElementById("heroDlBtn").onclick = () => {
+        currentDetailItem = targetItem;
+        openQualityModal(targetItem);
+      };
+    }
+
+    function renderCategoryPills() {
+      const cats = ["All", "Movie", "Series", "Action", "Crime", "Sci-Fi", "Thriller", "Comedy", "Watchlist"];
+      const wrap = document.getElementById("categoryPills");
+      wrap.innerHTML = cats.map(cat => {
+        const active = activeCategory === cat;
+        return `
+          <button onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${
+            active
+              ? "bg-amber-500 text-zinc-950 font-extrabold"
+              : "bg-card hover:bg-zinc-800 text-zinc-300 border border-zinc-800"
+          }">${cat}</button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderCatalog();
+    }
+
+    function renderContinueWatching() {
+      const sec = document.getElementById("continueWatchingSection");
+      const row = document.getElementById("continueWatchingRow");
+      if (!state.continueWatching || state.continueWatching.length === 0) {
+        sec.classList.add("hidden");
+        return;
+      }
+
+      sec.classList.remove("hidden");
+      row.innerHTML = state.continueWatching.slice(0, 5).map(entry => {
+        const item = state.catalog.find(m => m.id === entry.id);
+        if (!item) return "";
+        return `
+          <div onclick="openDetailView('${item.id}', true)" class="poster-card cursor-pointer rounded-xl overflow-hidden bg-card border border-zinc-800">
+            <div class="relative aspect-video bg-zinc-900">
+              <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
+              <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-bold text-amber-300">
+                ${escapeHtml(entry.subLabel || "Resume")}
+              </span>
+            </div>
+            <div class="p-2">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(item.title)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCatalog() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", !q);
+      const langFilter = document.getElementById("languageFilterSelect").value;
+
+      let list = [...state.catalog];
+
+      if (activeCategory === "Watchlist") {
+        list = list.filter(item => state.watchlist.includes(item.id));
+      } else if (activeCategory === "Movie" || activeCategory === "Series") {
+        list = list.filter(item => item.type === activeCategory);
+      } else if (activeCategory !== "All") {
+        list = list.filter(item => (item.genre || "").toLowerCase().includes(activeCategory.toLowerCase()));
+      }
+
+      if (langFilter !== "ALL") {
+        list = list.filter(item => {
+          const combined = `${item.language || ""} ${item.badgeLang || ""} ${item.title || ""}`.toLowerCase();
+          if (langFilter === "Tamil/Telugu") {
+            return combined.includes("tamil") || combined.includes("telugu") || combined.includes("south");
+          }
+          return combined.includes(langFilter.toLowerCase());
+        });
+      }
+
+      if (q) {
+        list = list.filter(item =>
+          `${item.title} ${item.language} ${item.genre} ${item.country} ${item.year}`.toLowerCase().includes(q)
+        );
+      }
+
+      document.getElementById("catalogHeading").textContent =
+        activeCategory === "All" ? "Trending Movies & Series" : `${activeCategory} Collection`;
+      document.getElementById("catalogCountLabel").textContent = `${list.length} titles`;
+
+      const grid = document.getElementById("catalogGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center rounded-2xl bg-card border border-zinc-800 space-y-2">
+            <i class="fa-solid fa-film text-2xl text-zinc-500"></i>
+            <p class="text-sm font-semibold text-zinc-300">No matching movies or series found</p>
+            <button onclick="openRequestModal()" class="px-4 py-1.5 rounded-xl bg-amber-500 text-zinc-950 text-xs font-bold">
+              Request This Title
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const cornerBadge = item.badgeLang || (item.language || "").split(" ")[0] || "HD";
+        const epTag = item.type === "Series" && item.episodes?.length
+          ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/90 text-zinc-950 text-[10px] font-extrabold">${item.episodes.length} Eps</span>`
+          : `<span class="px-1.5 py-0.5 rounded bg-zinc-900/90 text-zinc-200 text-[10px] font-semibold">${escapeHtml(item.fileSize || "HD")}</span>`;
+
+        return `
+          <div onclick="openDetailView('${item.id}', false)" class="poster-card cursor-pointer rounded-xl overflow-hidden bg-card border border-zinc-800/90 flex flex-col">
+            <div class="relative aspect-[2/3] bg-zinc-900 overflow-hidden">
+              <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover" />
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-sm text-[10px] font-bold text-white border border-white/15">
+                ${escapeHtml(cornerBadge)}
+              </span>
+              <div class="absolute bottom-2 left-2 right-2 flex items-center justify-between">
+                ${epTag}
+                <span class="px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-bold text-amber-400">
+                  <i class="fa-solid fa-star text-[9px]"></i> ${escapeHtml(item.rating || "8.0")}
+                </span>
+              </div>
+            </div>
+            <div class="p-2.5 flex-1 flex flex-col justify-between">
+              <h4 class="text-xs sm:text-sm font-bold text-white line-clamp-1">${escapeHtml(item.title)}</h4>
+              <p class="text-[11px] text-zinc-400 mt-0.5 truncate">${escapeHtml(item.year || "")} • ${escapeHtml(item.genre || item.type)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Detail View & Player Logic
+    function goHome() {
+      closeDetailView();
+      activeCategory = "All";
+      renderCategoryPills();
+      renderCatalog();
+    }
+
+    function openDetailView(itemId, autoStart = false) {
+      const item = state.catalog.find(m => m.id === itemId);
+      if (!item) return;
+
+      currentDetailItem = item;
+      currentSeason = 1;
+      currentEpisodeIndex = -1;
+
+      document.getElementById("catalogView").classList.add("hidden");
+      document.getElementById("detailView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("detailTitle").textContent = item.title;
+      document.getElementById("detailLangBadgeTop").textContent = item.badgeLang || item.language || "HD";
+      document.getElementById("detailMetaLine").innerHTML = `
+        <span class="text-amber-400 font-bold"><i class="fa-solid fa-star text-xs"></i> ${escapeHtml(item.rating || "8.2")}</span>
+        <span>|</span>
+        <span>${escapeHtml(item.year || "2026")}</span>
+        <span>|</span>
+        <span>${escapeHtml(item.country || "India")}</span>
+        <span>|</span>
+        <span>${escapeHtml(item.genre || item.type)}</span>
+        ${item.type === "Series" ? `<span>|</span><span>${item.episodes?.length || 1} episodes</span>` : ""}
+      `;
+
+      document.getElementById("detailPlot").textContent = item.plot || "High-definition streaming and direct download available on MovieFather BD.";
+      document.getElementById("detailExtraMeta").innerHTML = `
+        <span>Format: Multi-Quality / Direct Link</span>
+        <span>Size: ${escapeHtml(item.fileSize || "4.5 GB")}</span>
+        <span>Server: Firebase Live</span>
+      `;
+      document.getElementById("detailBackdropImg").src = item.backdrop || item.poster;
+      document.getElementById("uploaderCredit").textContent = `Uploaded by ${item.uploader || "MovieFather BD"}`;
+
+      resetPlayerToPoster(item.title);
+      setupResourceSelectors(item);
+      updateWatchlistButton();
+      switchDetailTab("foryou");
+      renderForYouGrid();
+      renderCommentsList();
+      recordContinueWatching(item, item.title);
+
+      if (autoStart) {
+        startPlayback();
+      }
+    }
+
+    function closeDetailView() {
+      stopPlayback();
+      currentDetailItem = null;
+      document.getElementById("detailView").classList.add("hidden");
+      document.getElementById("catalogView").classList.remove("hidden");
+    }
+
+    function toggleInfoPanel() {
+      document.getElementById("detailInfoBox").classList.toggle("hidden");
+    }
+
+    function setupResourceSelectors(item) {
+      const langSelect = document.getElementById("resourceLangSelect");
+      const seasonWrap = document.getElementById("seasonSelectWrap");
+      const seasonSelect = document.getElementById("resourceSeasonSelect");
+      const epChips = document.getElementById("episodeChipsContainer");
+      const dlAllBtn = document.getElementById("btnDownloadAll");
+
+      const primaryLang = item.language || "Hindi dub";
+      langSelect.innerHTML = `
+        <option value="${escapeHtml(primaryLang)}">${escapeHtml(primaryLang)}</option>
+        <option value="Original Audio">Original Audio</option>
+        <option value="Multi-Audio (BD/EN/HI)">Multi-Audio</option>
+      `;
+
+      const episodes = Array.isArray(item.episodes) ? item.episodes : [];
+      if (item.type === "Series" && episodes.length > 0) {
+        seasonWrap.classList.remove("hidden");
+        const seasons = [...new Set(episodes.map(e => Number(e.season) || 1))];
+        seasonSelect.innerHTML = seasons.map(s => `<option value="${s}">Season ${String(s).padStart(2, "0")}</option>`).join("");
+        currentSeason = seasons[0];
+
+        dlAllBtn.classList.remove("hidden");
+        document.getElementById("downloadAllLabel").textContent = `Download All (${episodes.length} Eps)`;
+      } else {
+        seasonWrap.classList.add("hidden");
+        dlAllBtn.classList.add("hidden");
+      }
+
+      renderEpisodeChips();
+      selectEpisodeSource(-1);
+    }
+
+    function onResourceFilterChange() {
+      const sSelect = document.getElementById("resourceSeasonSelect");
+      if (sSelect && sSelect.value) currentSeason = Number(sSelect.value);
+      renderEpisodeChips();
+      selectEpisodeSource(currentDetailItem?.type === "Series" && currentDetailItem.episodes?.length ? 0 : -1);
+    }
+
+    function renderEpisodeChips() {
+      const wrap = document.getElementById("episodeChipsContainer");
+      const item = currentDetailItem;
+      if (!item || item.type !== "Series" || !item.episodes?.length) {
+        wrap.innerHTML = "";
+        return;
+      }
+
+      const seasonEps = item.episodes.filter(e => (Number(e.season) || 1) === currentSeason);
+      let html = `
+        <button onclick="triggerDownloadAllEpisodes()" class="px-3.5 py-1.5 rounded-lg bg-panel hover:bg-zinc-800 border border-zinc-700/80 text-xs font-bold text-zinc-200">
+          All
+        </button>
+      `;
+
+      seasonEps.forEach((ep, idx) => {
+        const globalIdx = item.episodes.indexOf(ep);
+        const isSelected = currentEpisodeIndex === globalIdx;
+        const epNum = String(ep.episode || idx + 1).padStart(2, "0");
+        html += `
+          <button onclick="selectEpisodeSource(${globalIdx})" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${
+            isSelected
+              ? "bg-emerald-500 text-zinc-950 shadow-md shadow-emerald-500/20"
+              : "bg-panel hover:bg-zinc-800 text-zinc-300 border border-zinc-800"
+          }">${escapeHtml(epNum)}</button>
+        `;
+      });
+
+      wrap.innerHTML = html;
+    }
+
+    function selectEpisodeSource(epIdx) {
+      const item = currentDetailItem;
+      if (!item) return;
+
+      currentEpisodeIndex = epIdx;
+      renderEpisodeChips();
+
+      if (epIdx >= 0 && item.episodes && item.episodes[epIdx]) {
+        const ep = item.episodes[epIdx];
+        activeStreamUrl = ep.url || item.streamUrl;
+        activeDownloadUrl = ep.url || item.downloadUrl || item.streamUrl;
+        document.getElementById("activeSourceTitle").textContent = `${item.title} — ${ep.title || "Episode " + ep.episode}`;
+        document.getElementById("activeSourceSize").textContent = ep.size || item.fileSize || "850 MB";
+        document.getElementById("nowPlayingLabel").textContent = `${ep.title || "Episode " + ep.episode} (${ep.size || "HD"})`;
+      } else {
+        activeStreamUrl = item.streamUrl;
+        activeDownloadUrl = item.downloadUrl || item.streamUrl;
+        document.getElementById("activeSourceTitle").textContent = item.title;
+        document.getElementById("activeSourceSize").textContent = item.fileSize || "4.6 GB";
+        document.getElementById("nowPlayingLabel").textContent = `${item.title} (${item.fileSize || "HD"})`;
+      }
+
+      updateAutoNextBar();
+    }
+
+    function updateAutoNextBar() {
+      const bar = document.getElementById("autoNextBar");
+      const item = currentDetailItem;
+      if (!item || item.type !== "Series" || !item.episodes?.length) {
+        bar.classList.add("hidden");
+        return;
+      }
+
+      const nextIdx = currentEpisodeIndex + 1;
+      if (nextIdx >= 0 && nextIdx < item.episodes.length) {
+        bar.classList.remove("hidden");
+        document.getElementById("nextEpisodeTitle").textContent = item.episodes[nextIdx].title || `Episode ${nextIdx + 1}`;
+      } else {
+        bar.classList.add("hidden");
+      }
+    }
+
+    function playNextEpisode() {
+      const item = currentDetailItem;
+      if (!item || !item.episodes?.length) return;
+      const nextIdx = currentEpisodeIndex + 1;
+      if (nextIdx < item.episodes.length) {
+        selectEpisodeSource(nextIdx);
+        startPlayback();
+      }
+    }
+
+    function resetPlayerToPoster(labelText) {
+      stopPlayback();
+      document.getElementById("playerPosterOverlay").classList.remove("hidden");
+      document.getElementById("nowPlayingLabel").textContent = labelText || "Tap Play to Stream In-App";
+    }
+
+    function stopPlayback() {
+      const video = document.getElementById("nativePlayer");
+      const iframe = document.getElementById("embedPlayer");
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+      video.pause();
+      video.removeAttribute("src");
+      video.classList.add("hidden");
+      iframe.src = "";
+      iframe.classList.add("hidden");
+    }
+
+    function startPlayback() {
+      if (!currentDetailItem) return;
+      const url = (activeStreamUrl || currentDetailItem.streamUrl || "").trim();
+      if (!url) {
+        showToast("No stream URL configured for this item yet.", "error");
+        return;
+      }
+
+      document.getElementById("playerPosterOverlay").classList.add("hidden");
+      const video = document.getElementById("nativePlayer");
+      const iframe = document.getElementById("embedPlayer");
+
+      const isEmbed = url.includes("youtube.com/embed") || url.includes("player.") || url.includes("embed") || (!url.includes(".mp4") && !url.includes(".m3u8") && !url.includes(".webm") && !url.includes("googleapis.com/gtv-videos-bucket"));
+
+      if (isEmbed) {
+        video.classList.add("hidden");
+        iframe.classList.remove("hidden");
+        iframe.src = url;
+      } else {
+        iframe.classList.add("hidden");
+        video.classList.remove("hidden");
+
+        if (url.includes(".m3u8") && window.Hls && window.Hls.isSupported()) {
+          hlsInstance = new window.Hls();
+          hlsInstance.loadSource(url);
+          hlsInstance.attachMedia(video);
+          hlsInstance.on(window.Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+        } else {
+          video.src = url;
+          video.play().catch(() => {});
+        }
+
+        video.onended = () => {
+          const item = currentDetailItem;
+          if (item && item.type === "Series" && item.episodes && currentEpisodeIndex + 1 < item.episodes.length) {
+            playNextEpisode();
+          }
+        };
+      }
+
+      recordContinueWatching(
+        currentDetailItem,
+        currentEpisodeIndex >= 0 && currentDetailItem.episodes?.[currentEpisodeIndex]
+          ? currentDetailItem.episodes[currentEpisodeIndex].title
+          : currentDetailItem.title
+      );
+    }
+
+    function recordContinueWatching(item, subLabel) {
+      state.continueWatching = state.continueWatching.filter(x => x.id !== item.id);
+      state.continueWatching.unshift({ id: item.id, subLabel, ts: Date.now() });
+      state.continueWatching = state.continueWatching.slice(0, 10);
+      saveLocalState();
+      renderContinueWatching();
+    }
+
+    function copyCurrentStreamLink() {
+      const link = activeDownloadUrl || activeStreamUrl || currentDetailItem?.streamUrl || "";
+      if (!link) return showToast("No link available to copy.", "error");
+      navigator.clipboard?.writeText(link).then(() => showToast("Direct link copied to clipboard!", "success"));
+    }
+
+    function openInExternalApp() {
+      const link = activeDownloadUrl || activeStreamUrl || currentDetailItem?.streamUrl || "";
+      if (!link) return showToast("No link available.", "error");
+      window.open(link, "_blank", "noopener,noreferrer");
+    }
+
+    // Watchlist & Share
+    function toggleWatchlistCurrent() {
+      if (!currentDetailItem) return;
+      const id = currentDetailItem.id;
+      const idx = state.watchlist.indexOf(id);
+      if (idx >= 0) {
+        state.watchlist.splice(idx, 1);
+        showToast("Removed from Watchlist");
+      } else {
+        state.watchlist.push(id);
+        showToast("Added to Watchlist!", "success");
+      }
+      saveLocalState();
+      updateWatchlistButton();
+      if (activeCategory === "Watchlist") renderCatalog();
+    }
+
+    function updateWatchlistButton() {
+      if (!currentDetailItem) return;
+      const saved = state.watchlist.includes(currentDetailItem.id);
+      document.getElementById("watchlistIcon").className = saved ? "fa-solid fa-check text-emerald-400" : "fa-solid fa-plus text-amber-400";
+      document.getElementById("watchlistLabel").textContent = saved ? "In Watchlist" : "Add to list";
+    }
+
+    function shareCurrentItem() {
+      if (!currentDetailItem) return;
+      const text = `Watch ${currentDetailItem.title} on MovieFather BD!`;
+      if (navigator.share) {
+        navigator.share({ title: currentDetailItem.title, text, url: window.location.href }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(`${text} ${window.location.href}`);
+        showToast("Share link copied!", "success");
+      }
+    }
+
+    // Tabs: For You | Comments
+    function switchDetailTab(tab) {
+      const forYouBtn = document.getElementById("tabBtnForYou");
+      const commentsBtn = document.getElementById("tabBtnComments");
+      const forYouPanel = document.getElementById("forYouPanel");
+      const commentsPanel = document.getElementById("commentsPanel");
+
+      if (tab === "foryou") {
+        forYouBtn.className = "pb-2.5 text-sm font-bold text-white border-b-2 border-white transition";
+        commentsBtn.className = "pb-2.5 text-sm font-semibold text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent transition flex items-center gap-1.5";
+        forYouPanel.classList.remove("hidden");
+        commentsPanel.classList.add("hidden");
+      } else {
+        commentsBtn.className = "pb-2.5 text-sm font-bold text-white border-b-2 border-white transition flex items-center gap-1.5";
+        forYouBtn.className = "pb-2.5 text-sm font-semibold text-zinc-400 hover:text-zinc-200 border-b-2 border-transparent transition";
+        commentsPanel.classList.remove("hidden");
+        forYouPanel.classList.add("hidden");
+      }
+    }
+
+    function renderForYouGrid() {
+      const wrap = document.getElementById("forYouPanel");
+      if (!currentDetailItem) return;
+      const others = state.catalog.filter(x => x.id !== currentDetailItem.id);
+      wrap.innerHTML = others.map(item => {
+        const badge = item.badgeLang || (item.language || "").split(" ")[0] || "HD";
+        return `
+          <div onclick="openDetailView('${item.id}', false)" class="poster-card cursor-pointer rounded-xl overflow-hidden bg-card border border-zinc-800/90">
+            <div class="relative aspect-[2/3] bg-zinc-900">
+              <img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
+              <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-bold text-white border border-white/10">
+                ${escapeHtml(badge)}
+              </span>
+            </div>
+            <div class="p-2">
+              <div class="text-xs font-semibold text-zinc-200 truncate">${escapeHtml(item.title)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getItemComments(itemId) {
+      const raw = state.comments[itemId];
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw;
+      return Object.values(raw);
+    }
+
+    function renderCommentsList() {
+      if (!currentDetailItem) return;
+      const list = getItemComments(currentDetailItem.id);
+      document.getElementById("commentCountBadge").textContent = `(${list.length})`;
+      const wrap = document.getElementById("commentsList");
+
+      if (list.length === 0) {
+        wrap.innerHTML = `<p class="text-xs text-zinc-500 py-3">No comments yet. Be the first to share your thoughts.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = list.slice().reverse().map(c => `
+        <div class="p-3 rounded-xl bg-card border border-zinc-800/80 space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold text-amber-300">${escapeHtml(c.author || "Viewer")}</span>
+            <span class="text-zinc-500">${escapeHtml(c.time || "Just now")}</span>
+          </div>
+          <p class="text-xs text-zinc-200">${escapeHtml(c.text)}</p>
+        </div>
+      `).join("");
+    }
+
+    function submitComment(e) {
+      e.preventDefault();
+      if (!currentDetailItem) return;
+      const author = (document.getElementById("commentAuthorInput").value || "MovieFather Fan").trim();
+      const text = (document.getElementById("commentTextInput").value || "").trim();
+      if (!text) return;
+
+      const commentObj = {
+        author,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+
+      if (!Array.isArray(state.comments[currentDetailItem.id])) {
+        state.comments[currentDetailItem.id] = getItemComments(currentDetailItem.id);
+      }
+      state.comments[currentDetailItem.id].push(commentObj);
+      saveLocalState();
+      pushCommentToFirebase(currentDetailItem.id, commentObj);
+
+      document.getElementById("commentTextInput").value = "";
+      renderCommentsList();
+      showToast("Comment posted!", "success");
+    }
+
+    // Download Manager, Quality Modal & Download All Batch Queue
+    function quickFloatingDownload() {
+      if (currentDetailItem) {
+        openQualityModal(currentDetailItem);
+      } else {
+        const first = state.catalog[0];
+        if (first) openQualityModal(first);
+      }
+    }
+
+    function openQualityModalCurrent() {
+      if (!currentDetailItem) return;
+      openQualityModal(currentDetailItem);
+    }
+
+    function downloadActiveEpisode() {
+      if (!currentDetailItem) return;
+      const ep = currentEpisodeIndex >= 0 ? currentDetailItem.episodes?.[currentEpisodeIndex] : null;
+      const label = ep ? `${currentDetailItem.title} - ${ep.title || "Ep " + ep.episode}` : currentDetailItem.title;
+      const size = ep?.size || currentDetailItem.fileSize || "4.6 GB";
+      const url = activeDownloadUrl || currentDetailItem.downloadUrl || currentDetailItem.streamUrl;
+      enqueueDownloadTask({ title: label, quality: "HD / Direct", size, url });
+    }
+
+    function openQualityModal(item) {
+      const modal = document.getElementById("qualityModal");
+      document.getElementById("qmTitle").textContent = item.title;
+      document.getElementById("qmSubtitle").textContent = `${item.language || "HD"} • Select quality or batch download`;
+
+      const baseUrl = activeDownloadUrl || item.downloadUrl || item.streamUrl || "";
+      const qualities = [
+        { label: "480p SD (Mobile Data Saver)", size: "650 MB", url: baseUrl },
+        { label: "720p HD (Balanced)", size: "1.4 GB", url: baseUrl },
+        { label: "1080p Full HD (High Clarity)", size: "2.8 GB", url: baseUrl },
+        { label: "4K Ultra / BluRay Pack (4-5 GB)", size: item.fileSize || "4.8 GB", url: baseUrl }
+      ];
+
+      let html = qualities.map(q => `
+        <button onclick='startSingleDownloadFromModal(${JSON.stringify(item.title)}, ${JSON.stringify(q.label)}, ${JSON.stringify(q.size)}, ${JSON.stringify(q.url)})' class="w-full p-3 rounded-xl bg-panel hover:bg-zinc-800 border border-zinc-800 flex items-center justify-between text-left transition">
+          <div>
+            <div class="text-xs font-bold text-white">${escapeHtml(q.label)}</div>
+            <div class="text-[11px] text-zinc-400">Direct link + In-app progress tracker</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-extrabold">${escapeHtml(q.size)}</span>
+        </button>
+      `).join("");
+
+      if (item.type === "Series" && Array.isArray(item.episodes) && item.episodes.length > 0) {
+        html += `
+          <button onclick="closeQualityModal(); triggerDownloadAllEpisodes();" class="w-full p-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 flex items-center justify-between text-left font-extrabold transition">
+            <div>
+              <div class="text-xs font-extrabold">Download All Episodes (${item.episodes.length} Episodes)</div>
+              <div class="text-[11px] opacity-85">Sequential batch queue so browser stays smooth</div>
+            </div>
+            <i class="fa-solid fa-layer-group text-base"></i>
+          </button>
+        `;
+      }
+
+      document.getElementById("qmOptionsList").innerHTML = html;
+      modal.classList.remove("hidden");
+    }
+
+    function closeQualityModal() {
+      document.getElementById("qualityModal").classList.add("hidden");
+    }
+
+    function startSingleDownloadFromModal(title, quality, size, url) {
+      closeQualityModal();
+      enqueueDownloadTask({ title, quality, size, url });
+    }
+
+    function triggerDownloadAllEpisodes() {
+      const item = currentDetailItem;
+      if (!item || !Array.isArray(item.episodes) || item.episodes.length === 0) {
+        return showToast("No episode list found for batch download.", "error");
+      }
+
+      const eps = item.episodes.filter(e => (Number(e.season) || 1) === currentSeason);
+      const targetEps = eps.length > 0 ? eps : item.episodes;
+
+      targetEps.forEach((ep, idx) => {
+        enqueueDownloadTask({
+          title: `${item.title} — ${ep.title || "Episode " + (idx + 1)}`,
+          quality: `Season ${currentSeason} Batch`,
+          size: ep.size || "850 MB",
+          url: ep.url || item.downloadUrl || item.streamUrl,
+          batchStartDelay: idx * 450
+        });
+      });
+
+      showToast(`Added ${targetEps.length} episodes to Download All queue!`, "success");
+      openDownloadsDrawer();
+    }
+
+    function enqueueDownloadTask({ title, quality, size, url, batchStartDelay = 0 }) {
+      const id = "dl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+      const task = {
+        id,
+        title,
+        quality,
+        size,
+        url,
+        progress: 0,
+        status: "queued", // queued | downloading | paused | completed
+        createdAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+
+      state.downloads.unshift(task);
+      saveLocalState();
+      updateDownloadBadge();
+      renderDownloadsList();
+
+      // Trigger real browser file download if direct media URL is provided
+      if (url && /^https?:\/\//i.test(url)) {
+        setTimeout(() => {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "";
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }, batchStartDelay);
+      }
+
+      setTimeout(() => {
+        const found = state.downloads.find(d => d.id === id);
+        if (found && found.status === "queued") {
+          found.status = "downloading";
+          saveLocalState();
+          renderDownloadsList();
+        }
+      }, batchStartDelay + 250);
+
+      showToast(`Downloading: ${title}`, "success");
+    }
+
+    // Simulated progress tracker for UI visibility alongside real file trigger
+    setInterval(() => {
+      let changed = false;
+      state.downloads.forEach(dl => {
+        if (dl.status === "downloading") {
+          dl.progress = Math.min(100, (dl.progress || 0) + Math.floor(Math.random() * 14 + 8));
+          if (dl.progress >= 100) {
+            dl.progress = 100;
+            dl.status = "completed";
+          }
+          changed = true;
+        }
+      });
+      if (changed) {
+        saveLocalState();
+        updateDownloadBadge();
+        if (!document.getElementById("downloadsModal").classList.contains("hidden")) {
+          renderDownloadsList();
+        }
+      }
+    }, 900);
+
+    function togglePauseDownload(id) {
+      const dl = state.downloads.find(d => d.id === id);
+      if (!dl || dl.status === "completed") return;
+      dl.status = dl.status === "paused" ? "downloading" : "paused";
+      saveLocalState();
+      renderDownloadsList();
+    }
+
+    function removeDownloadTask(id) {
+      state.downloads = state.downloads.filter(d => d.id !== id);
+      saveLocalState();
+      updateDownloadBadge();
+      renderDownloadsList();
+    }
+
+    function clearCompletedDownloads() {
+      state.downloads = state.downloads.filter(d => d.status !== "completed");
+      saveLocalState();
+      updateDownloadBadge();
+      renderDownloadsList();
+    }
+
+    function updateDownloadBadge() {
+      const activeCount = state.downloads.filter(d => d.status !== "completed").length;
+      document.getElementById("headerDlBadge").textContent = activeCount > 0 ? activeCount : state.downloads.length;
+      document.getElementById("floatingDlText").textContent = activeCount > 0 ? `Downloads (${activeCount})` : "Download";
+    }
+
+    function openDownloadsDrawer() {
+      renderDownloadsList();
+      document.getElementById("downloadsModal").classList.remove("hidden");
+    }
+
+    function closeDownloadsDrawer() {
+      document.getElementById("downloadsModal").classList.add("hidden");
+    }
+
+    function renderDownloadsList() {
+      const wrap = document.getElementById("downloadsListContainer");
+      const active = state.downloads.filter(d => d.status !== "completed").length;
+      document.getElementById("dlQueueSummary").textContent =
+        `${state.downloads.length} total items • ${active} active/queued`;
+
+      if (state.downloads.length === 0) {
+        wrap.innerHTML = `
+          <div class="py-10 text-center text-xs text-zinc-400 space-y-1">
+            <i class="fa-solid fa-inbox text-2xl text-zinc-600 block mb-1"></i>
+            <span>No downloads in queue yet. Tap Download or Download All on any title.</span>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = state.downloads.map(dl => {
+        const isDone = dl.status === "completed";
+        const isPaused = dl.status === "paused";
+        const statusColor = isDone ? "text-emerald-400" : isPaused ? "text-amber-400" : "text-sky-400";
+
+        return `
+          <div class="p-3 rounded-xl bg-panel border border-zinc-800 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${escapeHtml(dl.title)}</div>
+                <div class="text-[11px] text-zinc-400 flex items-center gap-2 mt-0.5">
+                  <span>${escapeHtml(dl.quality || "HD")}</span>
+                  <span>•</span>
+                  <span class="font-semibold text-zinc-300">${escapeHtml(dl.size || "")}</span>
+                  <span>•</span>
+                  <span class="${statusColor} font-bold uppercase">${escapeHtml(dl.status)}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${!isDone ? `
+                  <button onclick="togglePauseDownload('${dl.id}')" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 flex items-center justify-center" title="${isPaused ? "Resume" : "Pause"}">
+                    <i class="fa-solid ${isPaused ? "fa-play" : "fa-pause"}"></i>
+                  </button>
+                ` : `
+                  <a href="${escapeHtml(dl.url || "#")}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs flex items-center justify-center" title="Open File">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                `}
+                <button onclick="removeDownloadTask('${dl.id}')" class="w-7 h-7 rounded-lg bg-zinc-800 hover:bg-rose-950 text-xs text-zinc-400 hover:text-rose-300 flex items-center justify-center" title="Remove">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+              <div class="h-full ${isDone ? "bg-emerald-500" : "bg-amber-500 progress-stripes"} transition-all duration-300" style="width: ${dl.progress || 0}%"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-zinc-400">
+              <span>${dl.createdAt || ""}</span>
+              <span>${dl.progress || 0}%</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // User Content Requests
+    function openRequestModal() {
+      document.getElementById("requestModal").classList.remove("hidden");
+    }
+
+    function closeRequestModal() {
+      document.getElementById("requestModal").classList.add("hidden");
+    }
+
+    function submitContentRequest(e) {
+      e.preventDefault();
+      const title = document.getElementById("reqTitleInput").value.trim();
+      const lang = document.getElementById("reqLangInput").value.trim() || "Any";
+      const quality = document.getElementById("reqQualityInput").value.trim() || "1080p / 4K";
+      if (!title) return;
+
+      const reqObj = {
+        id: "req_" + Date.now(),
+        title,
+        lang,
+        quality,
+        time: new Date().toLocaleString()
+      };
+
+      state.requests.unshift(reqObj);
+      saveLocalState();
+      pushRequestToFirebase(reqObj);
+
+      document.getElementById("reqTitleInput").value = "";
+      document.getElementById("reqLangInput").value = "";
+      document.getElementById("reqQualityInput").value = "";
+      closeRequestModal();
+      renderAdminRequests();
+      showToast("Request sent to Admin!", "success");
+    }
+
+    // Admin Gate & Panel
+    function openAdminGate() {
+      if (adminAuthenticated) {
+        openAdminPanel();
+        return;
+      }
+      document.getElementById("adminPasswordInput").value = "";
+      document.getElementById("adminGateModal").classList.remove("hidden");
+    }
+
+    function closeAdminGate() {
+      document.getElementById("adminGateModal").classList.add("hidden");
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const entered = document.getElementById("adminPasswordInput").value;
+      const expected = state.settings?.adminPass || "admin123";
+      if (entered === expected) {
+        adminAuthenticated = true;
+        closeAdminGate();
+        openAdminPanel();
+        showToast("Admin unlocked!", "success");
+      } else {
+        showToast("Incorrect password! Default is admin123", "error");
+      }
+    }
+
+    function logoutAdmin() {
+      adminAuthenticated = false;
+      closeAdminPanel();
+      showToast("Logged out of Admin Panel");
+    }
+
+    function openAdminPanel() {
+      populateAdminForms();
+      renderAdminMediaList();
+      renderAdminRequests();
+      switchAdminTab("catalog");
+      document.getElementById("adminPanelModal").classList.remove("hidden");
+    }
+
+    function closeAdminPanel() {
+      document.getElementById("adminPanelModal").classList.add("hidden");
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = ["catalog", "hero", "settings", "requests"];
+      tabs.forEach(t => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById(`admSection${cap}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`admTab${cap}`);
+        btn.className = t === tab
+          ? "px-3.5 py-2 rounded-t-xl text-xs font-bold bg-card text-amber-400 border-t border-x border-zinc-800"
+          : "px-3.5 py-2 rounded-t-xl text-xs font-semibold text-zinc-400 hover:text-white";
+      });
+    }
+
+    function toggleSeriesFieldsAdmin() {
+      const isSeries = document.getElementById("mType").value === "Series";
+      document.getElementById("seriesEpisodesBox").classList.toggle("hidden", !isSeries);
+    }
+
+    function fillSampleEpisodes() {
+      const sample = [
+        { season: 1, episode: "01", title: "Episode 01", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4", size: "820 MB" },
+        { season: 1, episode: "02", title: "Episode 02", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4", size: "850 MB" },
+        { season: 1, episode: "03", title: "Episode 03", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4", size: "800 MB" },
+        { season: 1, episode: "04", title: "Episode 04", url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4", size: "890 MB" }
+      ];
+      document.getElementById("mEpisodesJson").value = JSON.stringify(sample, null, 2);
+    }
+
+    function resetMediaForm() {
+      document.getElementById("editMediaId").value = "";
+      document.getElementById("mediaFormHeading").textContent = "Add New Movie or Web Series";
+      document.getElementById("mTitle").value = "";
+      document.getElementById("mType").value = "Movie";
+      document.getElementById("mLanguage").value = "Hindi dub";
+      document.getElementById("mYear").value = "2026";
+      document.getElementById("mCountry").value = "India";
+      document.getElementById("mGenre").value = "Action";
+      document.getElementById("mRating").value = "8.5";
+      document.getElementById("mPoster").value = "";
+      document.getElementById("mStreamUrl").value = "";
+      document.getElementById("mDownloadUrl").value = "";
+      document.getElementById("mFileSize").value = "4.6 GB";
+      document.getElementById("mUploader").value = "MovieFather BD";
+      document.getElementById("mEpisodesJson").value = "";
+      document.getElementById("mPlot").value = "";
+      toggleSeriesFieldsAdmin();
+    }
+
+    function editMediaItem(id) {
+      const item = state.catalog.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("editMediaId").value = item.id;
+      document.getElementById("mediaFormHeading").textContent = `Editing: ${item.title}`;
+      document.getElementById("mTitle").value = item.title || "";
+      document.getElementById("mType").value = item.type || "Movie";
+      document.getElementById("mLanguage").value = item.language || "Hindi dub";
+      document.getElementById("mYear").value = item.year || "2026";
+      document.getElementById("mCountry").value = item.country || "India";
+      document.getElementById("mGenre").value = item.genre || "Action";
+      document.getElementById("mRating").value = item.rating || "8.0";
+      document.getElementById("mPoster").value = item.poster || "";
+      document.getElementById("mStreamUrl").value = item.streamUrl || "";
+      document.getElementById("mDownloadUrl").value = item.downloadUrl || "";
+      document.getElementById("mFileSize").value = item.fileSize || "4.5 GB";
+      document.getElementById("mUploader").value = item.uploader || "MovieFather BD";
+      document.getElementById("mEpisodesJson").value = item.episodes?.length ? JSON.stringify(item.episodes, null, 2) : "";
+      document.getElementById("mPlot").value = item.plot || "";
+      toggleSeriesFieldsAdmin();
+      switchAdminTab("catalog");
+    }
+
+    function deleteMediaItem(id) {
+      state.catalog = state.catalog.filter(x => x.id !== id);
+      saveLocalState();
+      pushCatalogToFirebase();
+      renderAdminMediaList();
+      renderCatalog();
+      showToast("Title removed", "info");
+    }
+
+    function saveMediaItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editMediaId").value;
+      const type = document.getElementById("mType").value;
+      const language = document.getElementById("mLanguage").value.trim() || "Hindi dub";
+
+      let episodes = [];
+      if (type === "Series") {
+        const rawEp = document.getElementById("mEpisodesJson").value.trim();
+        if (rawEp) {
+          try {
+            episodes = JSON.parse(rawEp);
+          } catch (err) {
+            return showToast("Invalid Episodes JSON format!", "error");
+          }
+        }
+      }
+
+      const itemObj = {
+        id: editId || ("mf_" + Date.now()),
+        title: document.getElementById("mTitle").value.trim(),
+        type,
+        language,
+        badgeLang: language.split(" ")[0],
+        year: document.getElementById("mYear").value.trim() || "2026",
+        country: document.getElementById("mCountry").value.trim() || "India",
+        genre: document.getElementById("mGenre").value.trim() || "Action",
+        rating: document.getElementById("mRating").value.trim() || "8.2",
+        poster: document.getElementById("mPoster").value.trim(),
+        backdrop: document.getElementById("mPoster").value.trim(),
+        streamUrl: document.getElementById("mStreamUrl").value.trim(),
+        downloadUrl: document.getElementById("mDownloadUrl").value.trim() || document.getElementById("mStreamUrl").value.trim(),
+        fileSize: document.getElementById("mFileSize").value.trim() || "4.5 GB",
+        uploader: document.getElementById("mUploader").value.trim() || "MovieFather BD",
+        plot: document.getElementById("mPlot").value.trim(),
+        episodes
+      };
+
+      if (editId) {
+        const idx = state.catalog.findIndex(x => x.id === editId);
+        if (idx >= 0) state.catalog[idx] = itemObj;
+        else state.catalog.unshift(itemObj);
+      } else {
+        state.catalog.unshift(itemObj);
+      }
+
+      saveLocalState();
+      pushCatalogToFirebase();
+      resetMediaForm();
+      renderAdminMediaList();
+      renderCatalog();
+      showToast("Published & synced to Firebase!", "success");
+    }
+
+    function renderAdminMediaList() {
+      const wrap = document.getElementById("adminMediaList");
+      wrap.innerHTML = state.catalog.map(item => `
+        <div class="p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${escapeHtml(item.poster)}" class="w-10 h-14 rounded-lg object-cover shrink-0 bg-zinc-800" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(item.title)}</div>
+              <div class="text-[11px] text-zinc-400">${escapeHtml(item.type)} • ${escapeHtml(item.language)} • ${escapeHtml(item.fileSize || "")}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editMediaItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-amber-300 font-semibold">Edit</button>
+            <button onclick="deleteMediaItem('${item.id}')" class="px-2.5 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-xs text-rose-300 font-semibold">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function populateAdminForms() {
+      document.getElementById("heroTitleInput").value = state.hero?.title || "";
+      document.getElementById("heroImgInput").value = state.hero?.img || "";
+      document.getElementById("heroDescInput").value = state.hero?.desc || "";
+      document.getElementById("noticeInput").value = state.notice || "";
+      document.getElementById("tmdbKeyInput").value = state.settings?.tmdbKey || "";
+      document.getElementById("firebaseUrlDisplay").value = FIREBASE_DB_URL + "/";
+    }
+
+    function saveHeroAndNotice(e) {
+      e.preventDefault();
+      state.hero = {
+        ...(state.hero || {}),
+        title: document.getElementById("heroTitleInput").value.trim(),
+        img: document.getElementById("heroImgInput").value.trim(),
+        desc: document.getElementById("heroDescInput").value.trim()
+      };
+      state.notice = document.getElementById("noticeInput").value.trim();
+      saveLocalState();
+      pushCatalogToFirebase();
+      renderHeroAndNotice();
+      showToast("Hero banner & notice updated!", "success");
+    }
+
+    function saveGlobalSettings(e) {
+      e.preventDefault();
+      const tmdbKey = document.getElementById("tmdbKeyInput").value.trim();
+      const newPass = document.getElementById("newAdminPassInput").value.trim();
+      state.settings.tmdbKey = tmdbKey;
+      if (newPass.length >= 4) {
+        state.settings.adminPass = newPass;
+        document.getElementById("newAdminPassInput").value = "";
+      }
+      saveLocalState();
+      showToast("Global settings saved!", "success");
+    }
+
+    function renderAdminRequests() {
+      const list = Array.isArray(state.requests) ? state.requests : [];
+      document.getElementById("admReqCount").textContent = list.length;
+      const wrap = document.getElementById("adminRequestsList");
+      if (list.length === 0) {
+        wrap.innerHTML = `<p class="text-xs text-zinc-500 py-4 text-center">No user requests yet.</p>`;
+        return;
+      }
+      wrap.innerHTML = list.map(r => `
+        <div class="p-3 rounded-xl bg-panel border border-zinc-800 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-white">${escapeHtml(r.title)}</div>
+            <div class="text-[11px] text-zinc-400">Lang: ${escapeHtml(r.lang)} • Quality: ${escapeHtml(r.quality)} • ${escapeHtml(r.time || "")}</div>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-bold">Requested</span>
+        </div>
+      `).join("");
+    }
+
+    // Boot App
+    renderAll();
+    syncFromFirebase(false);
+  </script>
+</body>
+</html>
