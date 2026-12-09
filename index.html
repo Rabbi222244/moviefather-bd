@@ -15,51 +15,46 @@
       --muted: #9ca3af;
       --emerald: #22c55e;
       --emerald-dark: #143624;
-      --amber: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      padding-bottom: 78px;
+      padding-bottom: 80px;
       overflow-x: hidden;
     }
     .topbar {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 13, 16, 0.95);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #0b0d10; border-bottom: 1px solid var(--border);
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
     .brand-badge { background: var(--emerald); color: #052e16; padding: 3px 7px; border-radius: 6px; font-size: 12px; font-weight: 900; }
     .search-box {
-      flex: 1; max-width: 220px; background: var(--surface-2); border: 1px solid var(--border);
+      flex: 1; max-width: 210px; background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 999px; padding: 7px 12px; color: var(--text); font-size: 13px; outline: none;
-    }
-    .notice-bar {
-      background: rgba(245, 158, 11, 0.12); border-bottom: 1px solid rgba(245, 158, 11, 0.25);
-      color: #fcd34d; font-size: 12px; padding: 8px 14px;
     }
     .hero {
       position: relative; margin: 12px 14px; border-radius: 14px; overflow: hidden;
-      height: 190px; background: #181c24; border: 1px solid var(--border);
+      height: 185px; background: #181c24; border: 1px solid var(--border);
     }
     .hero img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; display: block; }
     .hero-overlay {
       position: absolute; inset: 0;
-      background: linear-gradient(to top, #0b0d10 10%, rgba(11,13,16,0.2) 75%, transparent);
+      background: linear-gradient(to top, #0b0d10 10%, rgba(11,13,16,0.25) 75%, transparent);
       padding: 14px; display: flex; flex-direction: column; justify-content: flex-end;
     }
     .hero-tag { width: fit-content; background: var(--emerald); color: #052e16; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
     .hero-title { font-size: 18px; font-weight: 800; margin-bottom: 3px; }
     .hero-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .hero-btn { width: fit-content; background: #fff; color: #0b0d10; border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
     .chips { display: flex; gap: 8px; padding: 4px 14px 12px; overflow-x: auto; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
     .chip.active { background: var(--emerald); color: #052e16; border-color: var(--emerald); font-weight: 700; }
+
     .section-head { padding: 4px 14px 10px; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
     .poster-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px 16px; }
     .card { cursor: pointer; }
@@ -80,6 +75,7 @@
     .action-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; scrollbar-width: none; }
     .action-row::-webkit-scrollbar { display: none; }
     .act-pill { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+
     .season-tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
     .season-tabs::-webkit-scrollbar { display: none; }
     .season-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
@@ -97,11 +93,15 @@
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: #101318; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around; align-items: center; z-index: 999;
+      display: flex; justify-content: space-around; align-items: center; z-index: 9999;
     }
-    .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; height: 100%; position: relative; }
+    .nav-item {
+      flex: 1; background: transparent; border: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer; height: 100%; position: relative;
+    }
     .nav-item.active { color: var(--emerald); font-weight: 800; }
-    .nav-badge { position: absolute; top: 8px; right: 28%; background: var(--emerald); color: #052e16; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px; display: none; }
+    .nav-badge { position: absolute; top: 8px; right: 26%; background: var(--emerald); color: #052e16; font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px; display: none; }
 
     .tab-page { display: none; padding: 14px; }
     .tab-page.active { display: block; }
@@ -110,19 +110,17 @@
     .btn-primary { background: var(--emerald); color: #052e16; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer; width: 100%; }
     .btn-secondary { background: var(--surface-3); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; padding: 16px; overflow-y: auto; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 10000; padding: 16px; overflow-y: auto; }
     .modal-backdrop.active { display: block; }
     .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; max-width: 480px; margin: 20px auto; }
   </style>
 </head>
 <body>
 
-  <header class="topbar" id="mainHeader">
+  <header class="topbar">
     <div class="brand"><span class="brand-badge">MF</span><span>MovieFather BD</span></div>
-    <input type="text" id="searchInput" class="search-box" placeholder="খুঁজুন..." oninput="renderHome()" />
+    <input type="text" id="searchInput" class="search-box" placeholder="খুঁজুন..." />
   </header>
-
-  <div class="notice-bar" id="noticeText">স্বাগতম MovieFather BD-তে! নতুন মুভি ও ওয়েব সিরিজ ডাউনলোড করুন।</div>
 
   <main id="homePage" class="tab-page active" style="padding:0;">
     <div class="hero">
@@ -131,15 +129,15 @@
         <span class="hero-tag">FEATURED</span>
         <div class="hero-title">Farzi [Hindi]</div>
         <div class="hero-sub">2023 • Crime • Season 1 & 2</div>
-        <button class="hero-btn" onclick="openFeatured()">▶ এখনই দেখুন / ডাউনলোড</button>
+        <button type="button" class="hero-btn" id="heroOpenBtn">▶ এখনই দেখুন / ডাউনলোড</button>
       </div>
     </div>
 
-    <div class="chips">
-      <button class="chip active" onclick="setCategory('All', this)">সবগুলো</button>
-      <button class="chip" onclick="setCategory('Movie', this)">মুভি</button>
-      <button class="chip" onclick="setCategory('Web Series', this)">ওয়েব সিরিজ</button>
-      <button class="chip" onclick="setCategory('Hindi', this)">Hindi</button>
+    <div class="chips" id="chipRow">
+      <button type="button" class="chip active" data-cat="All">সবগুলো</button>
+      <button type="button" class="chip" data-cat="Movie">মুভি</button>
+      <button type="button" class="chip" data-cat="Web Series">ওয়েব সিরিজ</button>
+      <button type="button" class="chip" data-cat="Hindi">Hindi</button>
     </div>
 
     <div class="section-head">
@@ -151,16 +149,16 @@
 
   <section id="detailView" class="detail-view">
     <div class="player-box">
-      <button class="back-btn" onclick="closeDetail()">‹</button>
+      <button type="button" class="back-btn" id="backFromDetailBtn">‹</button>
       <img id="detailBackdrop" src="" alt="Preview" />
     </div>
     <div class="detail-body">
       <h2 class="detail-title" id="detailTitle">Title</h2>
       <div class="meta-line" id="detailMeta"></div>
       <div class="action-row">
-        <button class="act-pill" id="wishlistBtn" onclick="toggleWishlist()">➕ Add to list</button>
-        <button class="act-pill" onclick="triggerPrimaryDownload()">⬇ Download</button>
-        <button class="act-pill" onclick="switchTab('downloads')">📥 View downloads</button>
+        <button type="button" class="act-pill" id="wishlistBtn">➕ Add to list</button>
+        <button type="button" class="act-pill" id="detailDlBtn">⬇ Download</button>
+        <button type="button" class="act-pill" id="detailViewDlBtn">📥 View downloads</button>
       </div>
       <div style="font-size:15px; font-weight:700; margin-bottom:10px;">Resources</div>
       <div id="resourceContainer"></div>
@@ -168,12 +166,12 @@
     </div>
   </section>
 
-  <button id="floatingDownloadBtn" class="floating-dl" onclick="triggerPrimaryDownload()">⬇ Download</button>
+  <button type="button" id="floatingDownloadBtn" class="floating-dl">⬇ Download</button>
 
   <section id="downloadsPage" class="tab-page">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
       <h2>ডাউনলোড তালিকা</h2>
-      <button class="btn-secondary" onclick="clearDownloads()">সব মুছুন</button>
+      <button type="button" class="btn-secondary" id="clearDlBtn">সব মুছুন</button>
     </div>
     <div id="downloadsList"></div>
   </section>
@@ -184,7 +182,7 @@
         <div style="font-size:16px; font-weight:800;">MovieFather BD ইউজার</div>
         <div style="font-size:12px; color:var(--muted);">অ্যাডমিন ও উইশলিস্ট</div>
       </div>
-      <button class="btn-secondary" onclick="openAdminModal()">👑 Admin</button>
+      <button type="button" class="btn-secondary" id="openAdminBtn">👑 Admin</button>
     </div>
     <div class="panel-card">
       <div style="font-size:14px; font-weight:700; margin-bottom:8px;">📌 আমার উইশলিস্ট (<span id="wishCount">0</span>)</div>
@@ -192,35 +190,35 @@
     </div>
   </section>
 
-  <nav class="bottom-nav">
-    <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+  <nav class="bottom-nav" id="bottomNav">
+    <button type="button" class="nav-item active" data-tab="home" id="nav-home">
       <span>🏠</span><span>হোম</span>
-    </div>
-    <div class="nav-item" id="nav-downloads" onclick="switchTab('downloads')">
+    </button>
+    <button type="button" class="nav-item" data-tab="downloads" id="nav-downloads">
       <span>📥</span><span>ডাউনলোডস</span>
       <span class="nav-badge" id="dlBadge">0</span>
-    </div>
-    <div class="nav-item" id="nav-me" onclick="switchTab('me')">
+    </button>
+    <button type="button" class="nav-item" data-tab="me" id="nav-me">
       <span>👤</span><span>মি</span>
-    </div>
+    </button>
   </nav>
 
   <div id="adminModal" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3>👑 Admin Panel</h3>
-        <button class="btn-secondary" onclick="closeAdminModal()">✕</button>
+        <button type="button" class="btn-secondary" id="closeAdminBtn">✕</button>
       </div>
       <div id="adminLoginBox">
         <input type="password" id="adminPassInput" class="input-field" placeholder="পাসওয়ার্ড দিন (admin123)" />
-        <button class="btn-primary" onclick="loginAdmin()">লগইন</button>
+        <button type="button" class="btn-primary" id="loginAdminBtn">লগইন</button>
       </div>
       <div id="adminDashboard" style="display:none;">
         <div style="display:flex; gap:6px; margin-bottom:12px;">
-          <button class="btn-secondary" style="flex:1;" onclick="syncFromFirebase()">🔄 Sync Now</button>
-          <button class="btn-primary" style="flex:1;" onclick="pushToFirebase()">☁️ Push to Cloud</button>
+          <button type="button" class="btn-secondary" style="flex:1;" id="syncNowBtn">🔄 Sync Now</button>
+          <button type="button" class="btn-primary" style="flex:1;" id="pushCloudBtn">☁️ Push to Cloud</button>
         </div>
-        <select id="admType" class="select-field" onchange="toggleAdminSeasonFields()">
+        <select id="admType" class="select-field">
           <option value="Movie">Movie (মুভি)</option>
           <option value="Web Series">Web Series (ওয়েব সিরিজ)</option>
         </select>
@@ -234,249 +232,372 @@
           <input type="number" id="admSeasonNum" class="input-field" value="1" min="1" placeholder="সিজন নম্বর (1 বা 2)" />
           <textarea id="admEpisodesJson" class="input-field" rows="3" placeholder="প্রতি লাইনে লিংক | সাইজ দিন"></textarea>
         </div>
-        <button class="btn-primary" onclick="saveNewContent()">ক্যাটালগে যোগ করুন</button>
+        <button type="button" class="btn-primary" id="saveContentBtn">ক্যাটালগে যোগ করুন</button>
       </div>
     </div>
   </div>
 
   <script>
-    const FIREBASE_DB_URL = "https://moviefather-bd-default-rtdb.firebaseio.com";
-    const ADMIN_PASS = "admin123";
+    (function () {
+      const FIREBASE_DB_URL = "https://moviefather-bd-default-rtdb.firebaseio.com";
+      const ADMIN_PASS = "admin123";
 
-    const defaultCatalog = [
-      {
-        id: "farzi-hindi",
-        title: "Farzi [Hindi]",
-        type: "Web Series",
-        lang: "Hindi",
-        year: "2023 • Crime",
-        rating: "8.3",
-        poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80",
-        backdrop: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80",
-        seasons: {
-          "সিজন 1": [
-            { ep: "01", size: "850 MB", url: "https://example.com/s1e1.mp4" },
-            { ep: "02", size: "820 MB", url: "https://example.com/s1e2.mp4" },
-            { ep: "03", size: "910 MB", url: "https://example.com/s1e3.mp4" },
-            { ep: "04", size: "880 MB", url: "https://example.com/s1e4.mp4" },
-            { ep: "05", size: "870 MB", url: "https://example.com/s1e5.mp4" },
-            { ep: "06", size: "940 MB", url: "https://example.com/s1e6.mp4" }
-          ],
-          "সিজন 2": [
-            { ep: "01", size: "920 MB", url: "https://example.com/s2e1.mp4" },
-            { ep: "02", size: "900 MB", url: "https://example.com/s2e2.mp4" }
-          ]
+      const defaultCatalog = [
+        {
+          id: "farzi-hindi",
+          title: "Farzi [Hindi]",
+          type: "Web Series",
+          lang: "Hindi",
+          year: "2023 • Crime",
+          rating: "8.3",
+          poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80",
+          backdrop: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80",
+          seasons: {
+            "সিজন 1": [
+              { ep: "01", size: "850 MB", url: "https://example.com/s1e1.mp4" },
+              { ep: "02", size: "820 MB", url: "https://example.com/s1e2.mp4" },
+              { ep: "03", size: "910 MB", url: "https://example.com/s1e3.mp4" },
+              { ep: "04", size: "880 MB", url: "https://example.com/s1e4.mp4" },
+              { ep: "05", size: "870 MB", url: "https://example.com/s1e5.mp4" },
+              { ep: "06", size: "940 MB", url: "https://example.com/s1e6.mp4" }
+            ],
+            "সিজন 2": [
+              { ep: "01", size: "920 MB", url: "https://example.com/s2e1.mp4" },
+              { ep: "02", size: "900 MB", url: "https://example.com/s2e2.mp4" }
+            ]
+          }
+        },
+        {
+          id: "scene-hindi",
+          title: "Scene [Hindi]",
+          type: "Movie",
+          lang: "Hindi",
+          year: "2026 • Action",
+          rating: "8.1",
+          poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500&q=80",
+          backdrop: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=80",
+          downloadUrl: "https://example.com/scene-1080p.mp4",
+          fileSize: "4.6 GB"
         }
-      },
-      {
-        id: "scene-hindi",
-        title: "Scene [Hindi]",
-        type: "Movie",
-        lang: "Hindi",
-        year: "2026 • Action",
-        rating: "8.1",
-        poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500&q=80",
-        backdrop: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=80",
-        downloadUrl: "https://example.com/scene-1080p.mp4",
-        fileSize: "4.6 GB"
+      ];
+
+      let catalog = JSON.parse(localStorage.getItem("mf_catalog_v3") || "null") || defaultCatalog;
+      let downloads = JSON.parse(localStorage.getItem("mf_downloads_v3") || "[]");
+      let wishlist = JSON.parse(localStorage.getItem("mf_wishlist_v3") || "[]");
+      let currentCategory = "All";
+      let currentItem = null;
+      let currentSeason = "সিজন 1";
+      let selectedEpisodeIndex = 0;
+
+      function saveState() {
+        localStorage.setItem("mf_catalog_v3", JSON.stringify(catalog));
+        localStorage.setItem("mf_downloads_v3", JSON.stringify(downloads));
+        localStorage.setItem("mf_wishlist_v3", JSON.stringify(wishlist));
+        updateBadges();
       }
-    ];
 
-    let catalog = JSON.parse(localStorage.getItem("mf_catalog_v2")) || defaultCatalog;
-    let downloads = JSON.parse(localStorage.getItem("mf_downloads_v2")) || [];
-    let wishlist = JSON.parse(localStorage.getItem("mf_wishlist_v2")) || [];
-    let currentCategory = "All";
-    let currentItem = null;
-    let currentSeason = "সিজন 1";
-    let selectedEpisodeIndex = 0;
+      function updateBadges() {
+        const badge = document.getElementById("dlBadge");
+        badge.style.display = downloads.length > 0 ? "inline-block" : "none";
+        badge.textContent = downloads.length;
+        document.getElementById("wishCount").textContent = wishlist.length;
+      }
 
-    function saveState() {
-      localStorage.setItem("mf_catalog_v2", JSON.stringify(catalog));
-      localStorage.setItem("mf_downloads_v2", JSON.stringify(downloads));
-      localStorage.setItem("mf_wishlist_v2", JSON.stringify(wishlist));
-      updateBadges();
-    }
+      function switchTab(tab) {
+        document.getElementById("detailView").classList.remove("active");
+        document.getElementById("floatingDownloadBtn").style.display = "none";
 
-    function updateBadges() {
-      const badge = document.getElementById("dlBadge");
-      badge.style.display = downloads.length > 0 ? "inline-block" : "none";
-      badge.innerText = downloads.length;
-      document.getElementById("wishCount").innerText = wishlist.length;
-    }
+        ["homePage", "downloadsPage", "mePage"].forEach(id => {
+          document.getElementById(id).classList.remove("active");
+        });
+        ["nav-home", "nav-downloads", "nav-me"].forEach(id => {
+          document.getElementById(id).classList.remove("active");
+        });
 
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderHome();
-    }
+        if (tab === "downloads") {
+          document.getElementById("downloadsPage").classList.add("active");
+          document.getElementById("nav-downloads").classList.add("active");
+          renderDownloads();
+        } else if (tab === "me") {
+          document.getElementById("mePage").classList.add("active");
+          document.getElementById("nav-me").classList.add("active");
+          renderMePage();
+        } else {
+          document.getElementById("homePage").classList.add("active");
+          document.getElementById("nav-home").classList.add("active");
+          renderHome();
+        }
+      }
 
-    function renderHome() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const grid = document.getElementById("catalogGrid");
-      const filtered = catalog.filter(item => {
-        const matchCat = currentCategory === "All" || item.type === currentCategory || item.lang === currentCategory;
-        const matchQ = item.title.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-      document.getElementById("catalogCount").innerText = filtered.length + "টি";
-      grid.innerHTML = filtered.map(item => `
-        <div class="card" onclick="openDetail('${item.id}')">
-          <div class="poster-wrap">
-            <img src="${item.poster}" alt="${item.title}" />
-            <span class="lang-badge">${item.lang || 'Hindi'}</span>
-            <span class="type-badge">${item.type === 'Web Series' ? 'SERIES' : 'MOVIE'}</span>
+      function renderHome() {
+        const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+        const grid = document.getElementById("catalogGrid");
+        const filtered = catalog.filter(item => {
+          const matchCat = currentCategory === "All" || item.type === currentCategory || item.lang === currentCategory;
+          const matchQ = (item.title || "").toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        document.getElementById("catalogCount").textContent = filtered.length + "টি";
+        grid.innerHTML = filtered.map(item => `
+          <div class="card" data-id="${item.id}">
+            <div class="poster-wrap">
+              <img src="${item.poster}" alt="${item.title}" />
+              <span class="lang-badge">${item.lang || "Hindi"}</span>
+              <span class="type-badge">${item.type === "Web Series" ? "SERIES" : "MOVIE"}</span>
+            </div>
+            <div class="card-title">${item.title}</div>
           </div>
-          <div class="card-title">${item.title}</div>
-        </div>
-      `).join("");
-    }
+        `).join("");
 
-    function openFeatured() {
-      if (catalog.length > 0) openDetail(catalog[0].id);
-    }
+        grid.querySelectorAll(".card").forEach(card => {
+          card.addEventListener("click", () => openDetail(card.getAttribute("data-id")));
+        });
+      }
 
-    function openDetail(id) {
-      currentItem = catalog.find(x => x.id === id);
-      if (!currentItem) return;
+      function openDetail(id) {
+        currentItem = catalog.find(x => x.id === id);
+        if (!currentItem) return;
 
-      document.getElementById("homePage").classList.remove("active");
-      document.getElementById("downloadsPage").classList.remove("active");
-      document.getElementById("mePage").classList.remove("active");
-      document.getElementById("detailView").classList.add("active");
+        ["homePage", "downloadsPage", "mePage"].forEach(pid => {
+          document.getElementById(pid).classList.remove("active");
+        });
+        document.getElementById("detailView").classList.add("active");
 
-      document.getElementById("detailBackdrop").src = currentItem.backdrop || currentItem.poster;
-      document.getElementById("detailTitle").innerText = currentItem.title;
+        document.getElementById("detailBackdrop").src = currentItem.backdrop || currentItem.poster;
+        document.getElementById("detailTitle").textContent = currentItem.title;
 
-      const isSeries = currentItem.type === "Web Series";
-      const seasonKeys = isSeries && currentItem.seasons ? Object.keys(currentItem.seasons) : [];
-      document.getElementById("detailMeta").innerText = `★ ${currentItem.rating || '8.0'} • ${currentItem.year || '2026'}${isSeries ? ` • ${seasonKeys.length || 1} seasons` : ''}`;
+        const isSeries = currentItem.type === "Web Series";
+        const seasonKeys = isSeries && currentItem.seasons ? Object.keys(currentItem.seasons) : [];
+        document.getElementById("detailMeta").textContent = `★ ${currentItem.rating || "8.0"} • ${currentItem.year || "2026"}${isSeries ? ` • ${seasonKeys.length || 1} seasons` : ""}`;
 
-      const floatBtn = document.getElementById("floatingDownloadBtn");
-      floatBtn.style.display = "block";
+        const floatBtn = document.getElementById("floatingDownloadBtn");
+        floatBtn.style.display = "block";
 
-      if (isSeries) {
-        floatBtn.className = "floating-dl series-style";
-        floatBtn.innerText = "⬇ Download";
-        currentSeason = seasonKeys[0] || "সিজন 1";
-        selectedEpisodeIndex = 0;
-        renderSeriesResources();
-      } else {
-        floatBtn.className = "floating-dl movie-style";
-        floatBtn.innerText = `⬇ Download (${currentItem.fileSize || 'HD'})`;
-        document.getElementById("resourceContainer").innerHTML = `
-          <div class="movie-single-bar" onclick="triggerPrimaryDownload()">${currentItem.title}</div>
+        if (isSeries) {
+          floatBtn.className = "floating-dl series-style";
+          floatBtn.textContent = "⬇ Download";
+          currentSeason = seasonKeys[0] || "সিজন 1";
+          selectedEpisodeIndex = 0;
+          renderSeriesResources();
+        } else {
+          floatBtn.className = "floating-dl movie-style";
+          floatBtn.textContent = `⬇ Download (${currentItem.fileSize || "HD"})`;
+          document.getElementById("resourceContainer").innerHTML = `
+            <div class="movie-single-bar" id="movieBarBtn">${currentItem.title}</div>
+          `;
+          document.getElementById("movieBarBtn").addEventListener("click", triggerPrimaryDownload);
+        }
+
+        const related = catalog.filter(x => x.id !== currentItem.id);
+        const relGrid = document.getElementById("relatedGrid");
+        relGrid.innerHTML = related.map(item => `
+          <div class="card" data-id="${item.id}">
+            <div class="poster-wrap">
+              <img src="${item.poster}" alt="${item.title}" />
+              <span class="lang-badge">${item.lang || "Hindi"}</span>
+            </div>
+            <div class="card-title">${item.title}</div>
+          </div>
+        `).join("");
+        relGrid.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => openDetail(c.getAttribute("data-id"))));
+        window.scrollTo(0, 0);
+      }
+
+      function renderSeriesResources() {
+        const seasons = currentItem.seasons || {};
+        const seasonKeys = Object.keys(seasons);
+        const episodes = seasons[currentSeason] || [];
+
+        const seasonHtml = seasonKeys.length > 0
+          ? `<div class="season-tabs">` + seasonKeys.map(s => `
+              <button type="button" class="season-btn ${s === currentSeason ? "active" : ""}" data-season="${s}">${s}</button>
+            `).join("") + `</div>`
+          : "";
+
+        const epHtml = `
+          <div class="ep-grid">
+            <button type="button" class="ep-box all-btn" id="dlAllEpBtn">All</button>
+            ${episodes.map((ep, idx) => `
+              <button type="button" class="ep-box ${idx === selectedEpisodeIndex ? "active" : ""}" data-ep="${idx}">${ep.ep}</button>
+            `).join("")}
+          </div>
         `;
+        const container = document.getElementById("resourceContainer");
+        container.innerHTML = seasonHtml + epHtml;
+
+        container.querySelectorAll(".season-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            currentSeason = btn.getAttribute("data-season");
+            selectedEpisodeIndex = 0;
+            renderSeriesResources();
+          });
+        });
+
+        container.querySelectorAll(".ep-box[data-ep]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectedEpisodeIndex = Number(btn.getAttribute("data-ep"));
+            renderSeriesResources();
+          });
+        });
+
+        const allBtn = document.getElementById("dlAllEpBtn");
+        if (allBtn) {
+          allBtn.addEventListener("click", () => {
+            const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
+            eps.forEach(ep => {
+              downloads.unshift({ id: Date.now() + Math.random(), name: `${currentItem.title} — ${currentSeason} (Ep ${ep.ep})`, size: ep.size, url: ep.url });
+            });
+            saveState();
+            alert(`${currentSeason}-এর সব এপিসোড ডাউনলোড লিস্টে যুক্ত হয়েছে।`);
+          });
+        }
       }
 
-      const related = catalog.filter(x => x.id !== currentItem.id);
-      document.getElementById("relatedGrid").innerHTML = related.map(item => `
-        <div class="card" onclick="openDetail('${item.id}')">
-          <div class="poster-wrap">
-            <img src="${item.poster}" alt="${item.title}" />
-            <span class="lang-badge">${item.lang || 'Hindi'}</span>
-          </div>
-          <div class="card-title">${item.title}</div>
-        </div>
-      `).join("");
-      window.scrollTo(0, 0);
-    }
-
-    function renderSeriesResources() {
-      const seasons = currentItem.seasons || {};
-      const seasonKeys = Object.keys(seasons);
-      const episodes = seasons[currentSeason] || [];
-
-      const seasonHtml = seasonKeys.length > 0
-        ? `<div class="season-tabs">` + seasonKeys.map(s => `
-            <button class="season-btn ${s === currentSeason ? 'active' : ''}" onclick="selectSeason('${s}')">${s}</button>
-          `).join("") + `</div>`
-        : "";
-
-      const epHtml = `
-        <div class="ep-grid">
-          <div class="ep-box all-btn" onclick="downloadAllEpisodes()">All</div>
-          ${episodes.map((ep, idx) => `
-            <div class="ep-box ${idx === selectedEpisodeIndex ? 'active' : ''}" onclick="selectEpisode(${idx})">${ep.ep}</div>
-          `).join("")}
-        </div>
-      `;
-      document.getElementById("resourceContainer").innerHTML = seasonHtml + epHtml;
-    }
-
-    function selectSeason(s) {
-      currentSeason = s;
-      selectedEpisodeIndex = 0;
-      renderSeriesResources();
-    }
-
-    function selectEpisode(idx) {
-      selectedEpisodeIndex = idx;
-      renderSeriesResources();
-    }
-
-    function closeDetail() {
-      document.getElementById("detailView").classList.remove("active");
-      document.getElementById("floatingDownloadBtn").style.display = "none";
-      switchTab("home");
-    }
-
-    function triggerPrimaryDownload() {
-      if (!currentItem) return;
-      if (currentItem.type === "Web Series") {
-        const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
-        const ep = eps[selectedEpisodeIndex];
-        if (!ep) return;
-        addDownload(`${currentItem.title} — ${currentSeason} (Ep ${ep.ep})`, ep.size, ep.url);
-      } else {
-        addDownload(currentItem.title, currentItem.fileSize || "4.5 GB", currentItem.downloadUrl);
+      function triggerPrimaryDownload() {
+        if (!currentItem) return;
+        if (currentItem.type === "Web Series") {
+          const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
+          const ep = eps[selectedEpisodeIndex];
+          if (!ep) return;
+          addDownload(`${currentItem.title} — ${currentSeason} (Ep ${ep.ep})`, ep.size, ep.url);
+        } else {
+          addDownload(currentItem.title, currentItem.fileSize || "4.5 GB", currentItem.downloadUrl);
+        }
       }
-    }
 
-    function downloadAllEpisodes() {
-      const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
-      eps.forEach(ep => {
-        downloads.unshift({ id: Date.now() + Math.random(), name: `${currentItem.title} — ${currentSeason} (Ep ${ep.ep})`, size: ep.size, url: ep.url });
+      function addDownload(name, size, url) {
+        downloads.unshift({ id: Date.now(), name, size, url: url || "#" });
+        saveState();
+        alert(`ডাউনলোড লিস্টে যুক্ত হয়েছে: ${name}`);
+        if (url && !url.includes("example.com")) window.open(url, "_blank");
+      }
+
+      function renderDownloads() {
+        const list = document.getElementById("downloadsList");
+        list.innerHTML = downloads.length
+          ? downloads.map(d => `<div class="panel-card"><div style="font-weight:700;">${d.name}</div><div style="font-size:12px; color:var(--muted);">${d.size}</div></div>`).join("")
+          : `<div class="panel-card" style="color:var(--muted);">কোনো ডাউনলোড নেই।</div>`;
+      }
+
+      function renderMePage() {
+        const box = document.getElementById("wishlistContainer");
+        const items = catalog.filter(c => wishlist.includes(c.id));
+        box.innerHTML = items.length
+          ? items.map(i => `<div class="wish-item" data-id="${i.id}" style="padding:6px 0; cursor:pointer;">▶ ${i.title}</div>`).join("")
+          : "কোনো আইটেম সেভ করা নেই।";
+        box.querySelectorAll(".wish-item").forEach(el => el.addEventListener("click", () => openDetail(el.getAttribute("data-id"))));
+      }
+
+      // Event Listeners
+      document.querySelectorAll("#bottomNav .nav-item").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
       });
-      saveState();
-      alert(`${currentSeason}-এর সব এপিসোড ডাউনলোড লিস্টে যুক্ত হয়েছে।`);
-    }
 
-    function addDownload(name, size, url) {
-      downloads.unshift({ id: Date.now(), name, size, url: url || "#" });
-      saveState();
-      alert(`ডাউনলোড লিস্টে যুক্ত হয়েছে: ${name}`);
-      if (url && !url.includes("example.com")) window.open(url, "_blank");
-    }
+      document.querySelectorAll("#chipRow .chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentCategory = btn.getAttribute("data-cat");
+          document.querySelectorAll("#chipRow .chip").forEach(c => c.classList.remove("active"));
+          btn.classList.add("active");
+          renderHome();
+        });
+      });
 
-    function renderDownloads() {
-      const list = document.getElementById("downloadsList");
-      list.innerHTML = downloads.length
-        ? downloads.map(d => `<div class="panel-card"><div style="font-weight:700;">${d.name}</div><div style="font-size:12px; color:var(--muted);">${d.size}</div></div>`).join("")
-        : `<div class="panel-card" style="color:var(--muted);">কোনো ডাউনলোড নেই।</div>`;
-    }
+      document.getElementById("searchInput").addEventListener("input", renderHome);
+      document.getElementById("heroOpenBtn").addEventListener("click", () => { if (catalog[0]) openDetail(catalog[0].id); });
+      document.getElementById("backFromDetailBtn").addEventListener("click", () => switchTab("home"));
+      document.getElementById("detailDlBtn").addEventListener("click", triggerPrimaryDownload);
+      document.getElementById("floatingDownloadBtn").addEventListener("click", triggerPrimaryDownload);
+      document.getElementById("detailViewDlBtn").addEventListener("click", () => switchTab("downloads"));
+      document.getElementById("clearDlBtn").addEventListener("click", () => { downloads = []; saveState(); renderDownloads(); });
 
-    function clearDownloads() {
-      downloads = [];
-      saveState();
-      renderDownloads();
-    }
+      document.getElementById("wishlistBtn").addEventListener("click", () => {
+        if (!currentItem) return;
+        const idx = wishlist.indexOf(currentItem.id);
+        if (idx > -1) wishlist.splice(idx, 1);
+        else wishlist.push(currentItem.id);
+        saveState();
+        alert("উইশলিস্ট আপডেট হয়েছে।");
+      });
 
-    function toggleWishlist() {
-      if (!currentItem) return;
-      const idx = wishlist.indexOf(currentItem.id);
-      if (idx > -1) wishlist.splice(idx, 1);
-      else wishlist.push(currentItem.id);
-      saveState();
-      renderMePage();
-      alert("উইশলিস্ট আপডেট হয়েছে।");
-    }
+      document.getElementById("openAdminBtn").addEventListener("click", () => document.getElementById("adminModal").classList.add("active"));
+      document.getElementById("closeAdminBtn").addEventListener("click", () => document.getElementById("adminModal").classList.remove("active"));
 
-    function renderMePage() {
-      const box = document.getElementById("wishlistContainer");
-      const items = catalog.filter(c => wishlist.includes(c.id));
-      box.innerHTML = items.length ? items.map(i => `<div style="padding:6px 0; cursor:pointer;" onclick="openDetail('${i.id}')">▶ ${i.title}</div>`).join("") : "কোনো আইটেম সেভ করা নেই।";
-    }
+      document.getElementById("loginAdminBtn").addEventListener("click", () => {
+        if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
+          document.getElementById("adminLoginBox").style.display = "none";
+          document.getElementById("adminDashboard").style.display = "block";
+        } else {
+          alert("ভুল পাসওয়ার্ড!");
+        }
+      });
 
-    function switchTab(tab) {
-      document.getElementById("detailView").classList.remove("active");
+      document.getElementById("admType").addEventListener("change", () => {
+        const isSeries = document.getElementById("admType").value === "Web Series";
+        document.getElementById("admMovieFields").style.display = isSeries ? "none" : "block";
+        document.getElementById("admSeriesFields").style.display = isSeries ? "block" : "none";
+      });
+
+      document.getElementById("saveContentBtn").addEventListener("click", () => {
+        const type = document.getElementById("admType").value;
+        const title = document.getElementById("admTitle").value.trim();
+        const poster = document.getElementById("admPoster").value.trim() || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80";
+        if (!title) return alert("টাইটেল দিন!");
+
+        if (type === "Web Series") {
+          const sNum = document.getElementById("admSeasonNum").value || "1";
+          const seasonKey = `সিজন ${sNum}`;
+          const lines = document.getElementById("admEpisodesJson").value.trim().split("\n").filter(Boolean);
+          const epList = lines.map((l, i) => {
+            const p = l.split("|");
+            return { ep: String(i + 1).padStart(2, "0"), url: (p[0] || "").trim(), size: (p[1] || "850 MB").trim() };
+          });
+          let existing = catalog.find(c => c.title.toLowerCase() === title.toLowerCase() && c.type === "Web Series");
+          if (existing) {
+            existing.seasons = existing.seasons || {};
+            existing.seasons[seasonKey] = epList;
+          } else {
+            catalog.unshift({ id: "s-" + Date.now(), title, type: "Web Series", lang: "Hindi", year: "2026", rating: "8.2", poster, backdrop: poster, seasons: { [seasonKey]: epList } });
+          }
+        } else {
+          catalog.unshift({
+            id: "m-" + Date.now(), title, type: "Movie", lang: "Hindi", year: "2026", rating: "8.1",
+            poster, backdrop: poster,
+            downloadUrl: document.getElementById("admMovieUrl").value.trim(),
+            fileSize: document.getElementById("admMovieSize").value.trim() || "4.5 GB"
+          });
+        }
+        saveState();
+        renderHome();
+        alert("সেভ হয়েছে!");
+      });
+
+      document.getElementById("pushCloudBtn").addEventListener("click", async () => {
+        try {
+          await fetch(`${FIREBASE_DB_URL}/catalog.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(catalog) });
+          alert("ক্লাউডে পুশ হয়েছে!");
+        } catch (e) {
+          alert("এরর: " + e.message);
+        }
+      });
+
+      document.getElementById("syncNowBtn").addEventListener("click", async () => {
+        try {
+          const res = await fetch(`${FIREBASE_DB_URL}/catalog.json`);
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            catalog = data;
+            saveState();
+            renderHome();
+            alert("সিঙ্ক হয়েছে!");
+          }
+        } catch (e) {
+          alert("সিঙ্ক এরর!");
+        }
+      });
+
+      updateBadges();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
