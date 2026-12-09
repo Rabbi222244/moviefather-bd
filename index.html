@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MovieFather BD — Movies & Web Series</title>
+  <meta name="theme-color" content="#0b0d10" />
   <style>
     :root {
       --bg: #0b0d10;
@@ -31,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -88,7 +88,6 @@
       outline: none;
     }
 
-    /* Category Pills */
     .cat-bar {
       display: flex;
       gap: 8px;
@@ -114,7 +113,6 @@
       border-color: #fff;
     }
 
-    /* Featured Hero */
     .hero-card {
       position: relative;
       margin: 6px 14px 16px;
@@ -173,7 +171,6 @@
       cursor: pointer;
     }
 
-    /* Sections & Grids */
     .sec-header {
       padding: 4px 14px 10px;
       display: flex;
@@ -252,7 +249,6 @@
       color: #fff;
     }
 
-    /* Detail & Full Video Player */
     .detail-screen {
       display: none;
       min-height: calc(100vh - 64px);
@@ -298,11 +294,7 @@
       justify-content: center;
       cursor: pointer;
     }
-    .player-top-tools {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .player-top-tools { display: flex; gap: 6px; align-items: center; }
     .player-pill-ctrl {
       background: rgba(0,0,0,0.65);
       border: 1px solid rgba(255,255,255,0.2);
@@ -349,12 +341,7 @@
       cursor: pointer;
       padding: 2px 4px;
     }
-    .seek-slider {
-      flex: 1;
-      accent-color: var(--emerald-mint);
-      height: 4px;
-      cursor: pointer;
-    }
+    .seek-slider { flex: 1; accent-color: var(--emerald-mint); height: 4px; cursor: pointer; }
 
     .detail-content { padding: 14px; }
     .detail-heading-line { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
@@ -396,12 +383,7 @@
     .res-heading h3 { font-size: 15px; font-weight: 800; }
     .res-heading span { font-size: 11px; color: var(--muted); }
 
-    .controls-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .dd-select {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -423,19 +405,9 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .qual-btn.active {
-      background: var(--amber-soft);
-      border-color: var(--amber);
-      color: var(--cream);
-    }
+    .qual-btn.active { background: var(--amber-soft); border-color: var(--amber); color: var(--cream); }
 
-    /* Series Episode Grid */
-    .episode-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .episode-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }
     .ep-cell {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -449,14 +421,9 @@
       justify-content: center;
       cursor: pointer;
     }
-    .ep-cell.active {
-      background: var(--emerald-dark);
-      border-color: var(--emerald);
-      color: #6ee7b7;
-    }
+    .ep-cell.active { background: var(--emerald-dark); border-color: var(--emerald); color: #6ee7b7; }
     .ep-cell.all-cell { background: var(--surface-3); color: #fff; }
 
-    /* Movie Single Resource Bar */
     .movie-bar {
       width: 100%;
       background: var(--amber-soft);
@@ -471,13 +438,7 @@
       cursor: pointer;
     }
 
-    /* Sub Tabs */
-    .subtab-bar {
-      display: flex;
-      gap: 22px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
+    .subtab-bar { display: flex; gap: 22px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
     .subtab-item {
       padding: 8px 0;
       font-size: 14px;
@@ -489,15 +450,8 @@
       position: relative;
     }
     .subtab-item.active { color: #fff; }
-    .subtab-item.active::after {
-      content: "";
-      position: absolute;
-      bottom: -1px; left: 0; right: 0;
-      height: 2px;
-      background: #fff;
-    }
+    .subtab-item.active::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: #fff; }
 
-    /* Floating Bottom Download Pill */
     .float-dl-pill {
       position: fixed;
       bottom: 74px;
@@ -516,7 +470,6 @@
     .float-dl-pill.series { background: var(--emerald-mint); color: #052e16; }
     .float-dl-pill.movie { background: var(--cream); color: #2a1d06; }
 
-    /* Download Sheet Modal */
     .sheet-backdrop {
       display: none;
       position: fixed;
@@ -546,18 +499,8 @@
       font-size: 16px;
       font-weight: 800;
     }
-    .sheet-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      flex: 1;
-    }
-    .sheet-res-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
+    .sheet-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
+    .sheet-res-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
     .dl-option-row {
       display: flex;
       align-items: center;
@@ -602,45 +545,15 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .sheet-go-btn {
-      flex: 1;
-      padding: 11px 16px;
-      border-radius: 10px;
-      border: none;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .sheet-go-btn { flex: 1; padding: 11px 16px; border-radius: 10px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
     .sheet-go-btn.series { background: var(--emerald-mint); color: #052e16; }
     .sheet-go-btn.movie { background: var(--cream); color: #2a1d06; }
 
-    /* Tab Pages & Admin Modal */
     .page-view { display: none; padding: 14px; }
     .page-view.active { display: block; }
-    .card-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .field-lbl {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-    }
+    .card-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .field-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .inp, .sel {
       width: 100%;
       background: var(--surface-2);
@@ -684,7 +597,6 @@
       cursor: pointer;
     }
 
-    /* Bottom Nav (হোম, ডাউনলোডস, মি) */
     .bottom-bar {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -745,7 +657,6 @@
 </head>
 <body>
 
-  <!-- Top Bar -->
   <header class="topbar" id="topHeader">
     <div class="brand-pill">
       <span class="logo-mark">MF</span>
@@ -762,7 +673,6 @@
     </select>
   </header>
 
-  <!-- HOME PAGE -->
   <main id="homePage" class="page-view active" style="padding:0;">
     <div class="cat-bar" id="catBar">
       <button type="button" class="cat-pill active" data-filter="All">All</button>
@@ -806,7 +716,6 @@
     <div class="poster-grid" id="comingGrid"></div>
   </main>
 
-  <!-- DETAIL & VIDEO PLAYER SCREEN -->
   <section id="detailScreen" class="detail-screen">
     <div class="player-stage" id="playerStage">
       <div class="player-top">
@@ -873,10 +782,8 @@
     </div>
   </section>
 
-  <!-- Floating Download Button -->
   <button type="button" id="floatDlBtn" class="float-dl-pill">⬇ Download</button>
 
-  <!-- DOWNLOAD SHEET -->
   <div id="downloadSheet" class="sheet-backdrop">
     <div class="sheet-panel">
       <div class="sheet-header">
@@ -894,7 +801,6 @@
     </div>
   </div>
 
-  <!-- DOWNLOADS TAB PAGE -->
   <section id="downloadsPage" class="page-view">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
       <h2>ডাউনলোডস</h2>
@@ -903,7 +809,6 @@
     <div id="downloadsContainer"></div>
   </section>
 
-  <!-- ME TAB PAGE -->
   <section id="mePage" class="page-view">
     <div class="card-box" style="display:flex; justify-content:space-between; align-items:center;">
       <div>
@@ -924,7 +829,6 @@
     </div>
   </section>
 
-  <!-- SMART SELECT-BASED ADMIN MODAL -->
   <div id="adminModal" class="modal-wrap">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -939,13 +843,11 @@
       </div>
 
       <div id="adminPanelBody" style="display:none;">
-        <!-- Firebase Sync Controls -->
         <div style="display:flex; gap:8px; margin-bottom:14px;">
           <button type="button" class="btn-dark" style="flex:1;" id="fbSyncBtn">🔄 Sync From Cloud</button>
           <button type="button" class="btn-green" style="flex:1;" id="fbPushBtn">☁️ Push To Cloud</button>
         </div>
 
-        <!-- Step 1: Select Content Type -->
         <div class="grid-2">
           <div>
             <label class="field-lbl">1. Select Category</label>
@@ -963,7 +865,6 @@
           </div>
         </div>
 
-        <!-- Existing Series Selector (Shown only when Web Series is selected) -->
         <div id="admExistingSeriesWrap" style="display:none;">
           <label class="field-lbl">Select Existing Series or Create New</label>
           <select id="admTargetSeriesSel" class="sel">
@@ -1032,25 +933,16 @@
           <input type="text" id="admContentPoster" class="inp" style="display:none;" placeholder="Paste Poster Image URL (https://...)" />
         </div>
 
-        <!-- MOVIE SELECTOR BOX -->
         <div id="admMovieBox" style="background:var(--surface-2); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
           <div style="font-size:12px; font-weight:800; color:var(--cream); margin-bottom:8px;">🎬 Movie Download & Stream Links</div>
-
           <div class="grid-2">
             <div>
               <label class="field-lbl">Quality 1</label>
-              <select id="admMQual1" class="sel">
-                <option value="480P" selected>480P</option>
-                <option value="720P">720P</option>
-              </select>
+              <select id="admMQual1" class="sel"><option value="480P" selected>480P</option><option value="720P">720P</option></select>
             </div>
             <div>
               <label class="field-lbl">Select Size</label>
-              <select id="admMSize1" class="sel">
-                <option value="450MB">450MB</option>
-                <option value="472.2MB" selected>472.2MB</option>
-                <option value="650MB">650MB</option>
-              </select>
+              <select id="admMSize1" class="sel"><option value="450MB">450MB</option><option value="472.2MB" selected>472.2MB</option><option value="650MB">650MB</option></select>
             </div>
           </div>
           <input type="text" id="adm480Url" class="inp" placeholder="480P Video / Download Link" />
@@ -1058,28 +950,18 @@
           <div class="grid-2">
             <div>
               <label class="field-lbl">Quality 2</label>
-              <select id="admMQual2" class="sel">
-                <option value="1080P" selected>1080P</option>
-                <option value="2160P">2160P (4K)</option>
-              </select>
+              <select id="admMQual2" class="sel"><option value="1080P" selected>1080P</option><option value="2160P">2160P (4K)</option></select>
             </div>
             <div>
               <label class="field-lbl">Select Size</label>
-              <select id="admMSize2" class="sel">
-                <option value="1.1GB" selected>1.1GB</option>
-                <option value="1.8GB">1.8GB</option>
-                <option value="2.5GB">2.5GB</option>
-                <option value="8.4GB">8.4GB</option>
-              </select>
+              <select id="admMSize2" class="sel"><option value="1.1GB" selected>1.1GB</option><option value="1.8GB">1.8GB</option><option value="2.5GB">2.5GB</option><option value="8.4GB">8.4GB</option></select>
             </div>
           </div>
           <input type="text" id="adm1080Url" class="inp" placeholder="1080P Video / Download Link" />
         </div>
 
-        <!-- WEB SERIES SELECTOR BOX -->
         <div id="admSeriesBox" style="display:none; background:var(--surface-2); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
           <div style="font-size:12px; font-weight:800; color:var(--emerald-mint); margin-bottom:8px;">📺 Select Season & Add Episodes</div>
-
           <div class="grid-2">
             <div>
               <label class="field-lbl">Select Season</label>
@@ -1094,18 +976,10 @@
             <div>
               <label class="field-lbl">Select Episode No.</label>
               <select id="admEpNumSel" class="sel">
-                <option value="01">Episode 01</option>
-                <option value="02">Episode 02</option>
-                <option value="03">Episode 03</option>
-                <option value="04">Episode 04</option>
-                <option value="05">Episode 05</option>
-                <option value="06">Episode 06</option>
-                <option value="07">Episode 07</option>
-                <option value="08">Episode 08</option>
-                <option value="09">Episode 09</option>
-                <option value="10">Episode 10</option>
-                <option value="11">Episode 11</option>
-                <option value="12">Episode 12</option>
+                <option value="01">Episode 01</option><option value="02">Episode 02</option><option value="03">Episode 03</option>
+                <option value="04">Episode 04</option><option value="05">Episode 05</option><option value="06">Episode 06</option>
+                <option value="07">Episode 07</option><option value="08">Episode 08</option><option value="09">Episode 09</option>
+                <option value="10">Episode 10</option><option value="11">Episode 11</option><option value="12">Episode 12</option>
               </select>
             </div>
           </div>
@@ -1114,22 +988,15 @@
             <div>
               <label class="field-lbl">Select File Size</label>
               <select id="admEpSizeSel" class="sel">
-                <option value="95MB">95MB</option>
-                <option value="106.0MB" selected>106.0MB</option>
-                <option value="180MB">180MB</option>
-                <option value="320MB">320MB</option>
-                <option value="450MB">450MB</option>
-                <option value="750MB">750MB</option>
+                <option value="95MB">95MB</option><option value="106.0MB" selected>106.0MB</option><option value="180MB">180MB</option>
+                <option value="320MB">320MB</option><option value="450MB">450MB</option><option value="750MB">750MB</option>
               </select>
             </div>
             <div>
               <label class="field-lbl">Select Duration</label>
               <select id="admEpDurSel" class="sel">
-                <option value="25:00">25:00 min</option>
-                <option value="35:16" selected>35:16 min</option>
-                <option value="45:00">45:00 min</option>
-                <option value="55:00">55:00 min</option>
-                <option value="01:02:00">01:02:00 hr</option>
+                <option value="25:00">25:00 min</option><option value="35:16" selected>35:16 min</option><option value="45:00">45:00 min</option>
+                <option value="55:00">55:00 min</option><option value="01:02:00">01:02:00 hr</option>
               </select>
             </div>
           </div>
@@ -1142,7 +1009,6 @@
 
         <button type="button" class="btn-green" id="addContentBtn">✅ Save & Publish Now</button>
 
-        <!-- Existing Catalog Quick Manager -->
         <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
           <div style="font-size:13px; font-weight:800; margin-bottom:8px;">📂 Manage Existing Items</div>
           <div id="adminCatalogList"></div>
@@ -1151,7 +1017,6 @@
     </div>
   </div>
 
-  <!-- BOTTOM BAR (হোম, ডাউনলোডস, মি) -->
   <nav class="bottom-bar" id="bottomBar">
     <button type="button" class="tab-btn active" data-page="home" id="tab-home">
       <span>🏠</span>
@@ -1187,50 +1052,20 @@
           uploader: "Maria Musa Mabintshi etc.",
           poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80",
           backdrop: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=900&q=80",
-          plot: "Comedy drama series about an engineering graduate working in a remote village panchayat.",
+          plot: "Comedy drama series about life in a remote village panchayat.",
           qualities: ["480P", "1080P"],
           seasons: {
             "Season 01": [
               { ep: "01", code: "S01 E01", size: "106.0MB", duration: "35:16", url: SAMPLE_STREAM },
               { ep: "02", code: "S01 E02", size: "103.2MB", duration: "32:56", url: SAMPLE_STREAM },
               { ep: "03", code: "S01 E03", size: "96.7MB", duration: "30:11", url: SAMPLE_STREAM },
-              { ep: "04", code: "S01 E04", size: "75.4MB", duration: "24:43", url: SAMPLE_STREAM },
-              { ep: "05", code: "S01 E05", size: "103.7MB", duration: "33:11", url: SAMPLE_STREAM },
-              { ep: "06", code: "S01 E06", size: "70.5MB", duration: "23:10", url: SAMPLE_STREAM }
+              { ep: "04", code: "S01 E04", size: "75.4MB", duration: "24:43", url: SAMPLE_STREAM }
             ],
             "Season 02": [
-              { ep: "01", code: "S02 E01", size: "112.4MB", duration: "36:40", url: SAMPLE_STREAM },
-              { ep: "02", code: "S02 E02", size: "108.0MB", duration: "34:18", url: SAMPLE_STREAM }
+              { ep: "01", code: "S02 E01", size: "112.4MB", duration: "36:40", url: SAMPLE_STREAM }
             ]
           },
-          comments: [{ user: "Rabbi", text: "Video player & episode list working smoothly!" }]
-        },
-        {
-          id: "farzi-hindi",
-          title: "Farzi [Hindi]",
-          type: "Web Series",
-          genre: "Action",
-          lang: "Hindi",
-          year: "2023",
-          metaText: "2023 | Hindi | Crime",
-          rating: "8.3",
-          uploader: "binod etc.",
-          poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80",
-          backdrop: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80",
-          plot: "A disillusioned artist gets pulled into the high-stakes world of counterfeiting.",
-          qualities: ["480P", "1080P"],
-          seasons: {
-            "Season 01": [
-              { ep: "01", code: "S01 E01", size: "420MB", duration: "58:10", url: SAMPLE_STREAM },
-              { ep: "02", code: "S01 E02", size: "410MB", duration: "55:20", url: SAMPLE_STREAM },
-              { ep: "03", code: "S01 E03", size: "445MB", duration: "61:05", url: SAMPLE_STREAM },
-              { ep: "04", code: "S01 E04", size: "430MB", duration: "59:00", url: SAMPLE_STREAM }
-            ],
-            "Season 02": [
-              { ep: "01", code: "S02 E01", size: "450MB", duration: "60:12", url: SAMPLE_STREAM }
-            ]
-          },
-          comments: []
+          comments: [{ user: "Rabbi", text: "Ready to use!" }]
         },
         {
           id: "scene-hindi",
@@ -1244,7 +1079,7 @@
           uploader: "Ceranora",
           poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500&q=80",
           backdrop: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=80",
-          plot: "Action thriller movie available in 480P, 1080P, and 2160P.",
+          plot: "Action thriller movie in multiple qualities.",
           variants: [
             { label: "480P Scene [Hindi]", quality: "480P", size: "472.2MB", duration: "02:27:30", url: SAMPLE_STREAM },
             { label: "1080P Scene [Hindi]", quality: "1080P", size: "1.1GB", duration: "02:27:30", url: SAMPLE_STREAM }
@@ -1253,11 +1088,11 @@
         }
       ];
 
-      let catalog = JSON.parse(localStorage.getItem("mf_v7_catalog") || "null") || initialCatalog;
-      let downloads = JSON.parse(localStorage.getItem("mf_v7_downloads") || "[]");
-      let myList = JSON.parse(localStorage.getItem("mf_v7_mylist") || "[]");
-      let bookedIds = JSON.parse(localStorage.getItem("mf_v7_booked") || "[]");
-      let watchHistory = JSON.parse(localStorage.getItem("mf_v7_history") || "[]");
+      let catalog = JSON.parse(localStorage.getItem("mf_v8_catalog") || "null") || initialCatalog;
+      let downloads = JSON.parse(localStorage.getItem("mf_v8_downloads") || "[]");
+      let myList = JSON.parse(localStorage.getItem("mf_v8_mylist") || "[]");
+      let bookedIds = JSON.parse(localStorage.getItem("mf_v8_booked") || "[]");
+      let watchHistory = JSON.parse(localStorage.getItem("mf_v8_history") || "[]");
 
       let activeQuickFilter = "All";
       let currentItem = null;
@@ -1270,15 +1105,14 @@
       const speeds = [0.5, 1.0, 1.25, 1.5, 2.0];
       let speedIdx = 1;
       let subEnabled = false;
-
       const vid = document.getElementById("htmlVideoPlayer");
 
       function persist() {
-        localStorage.setItem("mf_v7_catalog", JSON.stringify(catalog));
-        localStorage.setItem("mf_v7_downloads", JSON.stringify(downloads));
-        localStorage.setItem("mf_v7_mylist", JSON.stringify(myList));
-        localStorage.setItem("mf_v7_booked", JSON.stringify(bookedIds));
-        localStorage.setItem("mf_v7_history", JSON.stringify(watchHistory));
+        localStorage.setItem("mf_v8_catalog", JSON.stringify(catalog));
+        localStorage.setItem("mf_v8_downloads", JSON.stringify(downloads));
+        localStorage.setItem("mf_v8_mylist", JSON.stringify(myList));
+        localStorage.setItem("mf_v8_booked", JSON.stringify(bookedIds));
+        localStorage.setItem("mf_v8_history", JSON.stringify(watchHistory));
         updateBadge();
       }
 
@@ -1323,13 +1157,8 @@
 
       function renderHomeCatalog() {
         const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
-
         const filtered = catalog.filter(item => {
-          const matchQuick =
-            activeQuickFilter === "All" ||
-            item.type === activeQuickFilter ||
-            item.lang === activeQuickFilter ||
-            item.genre === activeQuickFilter;
+          const matchQuick = activeQuickFilter === "All" || item.type === activeQuickFilter || item.lang === activeQuickFilter || item.genre === activeQuickFilter;
           const matchQuery = !q || (item.title || "").toLowerCase().includes(q);
           return matchQuick && matchQuery;
         });
@@ -1340,10 +1169,7 @@
           document.getElementById("heroTitle").textContent = featured.title;
           document.getElementById("heroMeta").textContent = `${featured.metaText || featured.year || ""} • ${featured.type}`;
           document.getElementById("heroPlayBtn").onclick = () => openDetailScreen(featured.id, true);
-          document.getElementById("heroDlBtn").onclick = () => {
-            openDetailScreen(featured.id, false);
-            openDownloadSheet(false);
-          };
+          document.getElementById("heroDlBtn").onclick = () => { openDetailScreen(featured.id, false); openDownloadSheet(false); };
         }
 
         const movies = filtered.filter(x => x.type === "Movie" && !x.comingSoon);
@@ -1379,9 +1205,7 @@
       }
 
       function renderCardsHtml(list, isComing) {
-        if (!list.length) {
-          return `<div style="grid-column:span 3; font-size:12px; color:var(--muted); padding:8px 0;">No items found.</div>`;
-        }
+        if (!list.length) return `<div style="grid-column:span 3; font-size:12px; color:var(--muted); padding:8px 0;">No items found.</div>`;
         return list.map(item => {
           const isBooked = bookedIds.includes(item.id);
           const count = (item.bookedCount || 1200) + (isBooked ? 1 : 0);
@@ -1404,9 +1228,7 @@
         vid.poster = (currentItem && (currentItem.backdrop || currentItem.poster)) || "";
         document.getElementById("pSeekBar").value = 0;
         if (autoPlay) {
-          vid.play().then(() => {
-            document.getElementById("pPlayPauseBtn").textContent = "❚❚";
-          }).catch(() => {});
+          vid.play().then(() => { document.getElementById("pPlayPauseBtn").textContent = "❚❚"; }).catch(() => {});
         } else {
           document.getElementById("pPlayPauseBtn").textContent = "▶";
         }
@@ -1467,12 +1289,7 @@
           floatBtn.textContent = `⬇ Download · ${firstVar.size}`;
           loadStreamIntoPlayer(firstVar.url, autoPlay);
           document.getElementById("dynamicResources").innerHTML = `
-            <div class="controls-row">
-              <select class="dd-select">
-                <option>${currentItem.lang || "Hindi"} dub</option>
-                <option>Original</option>
-              </select>
-            </div>
+            <div class="controls-row"><select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option><option>Original</option></select></div>
             <div class="movie-bar" id="movieResourceBar">${currentItem.title}</div>
           `;
           document.getElementById("movieResourceBar").addEventListener("click", () => openDownloadSheet(false));
@@ -1494,32 +1311,23 @@
         const episodes = seasons[currentSeason] || [];
         const qualities = currentItem.qualities || ["480P", "1080P"];
 
-        const html = `
+        document.getElementById("dynamicResources").innerHTML = `
           <div class="controls-row">
-            <select class="dd-select">
-              <option>${currentItem.lang || "Hindi"} dub</option>
-              <option>Original</option>
-            </select>
+            <select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option><option>Original</option></select>
             <select class="dd-select" id="seriesSeasonSel">
               ${seasonList.map(s => `<option value="${s}" ${s === currentSeason ? "selected" : ""}>${s}</option>`).join("")}
             </select>
           </div>
           <div class="controls-row">
-            ${qualities.map(q => `
-              <button type="button" class="qual-btn ${q === currentQuality ? "active" : ""}" data-q="${q}">👑 ${q}</button>
-            `).join("")}
+            ${qualities.map(q => `<button type="button" class="qual-btn ${q === currentQuality ? "active" : ""}" data-q="${q}">👑 ${q}</button>`).join("")}
           </div>
           <div class="episode-grid">
             <button type="button" class="ep-cell all-cell" id="epAllCell">All</button>
-            ${episodes.map((ep, idx) => `
-              <button type="button" class="ep-cell ${idx === selectedEpIdx ? "active" : ""}" data-idx="${idx}">${ep.ep}</button>
-            `).join("")}
+            ${episodes.map((ep, idx) => `<button type="button" class="ep-cell ${idx === selectedEpIdx ? "active" : ""}" data-idx="${idx}">${ep.ep}</button>`).join("")}
           </div>
         `;
 
         const container = document.getElementById("dynamicResources");
-        container.innerHTML = html;
-
         document.getElementById("seriesSeasonSel").addEventListener("change", e => {
           currentSeason = e.target.value;
           selectedEpIdx = 0;
@@ -1549,48 +1357,35 @@
         if (allCell) allCell.addEventListener("click", () => openDownloadSheet(true));
       }
 
-      // Video Player Controls
       document.getElementById("pPlayPauseBtn").addEventListener("click", () => {
-        if (vid.paused) {
-          vid.play();
-          document.getElementById("pPlayPauseBtn").textContent = "❚❚";
-        } else {
-          vid.pause();
-          document.getElementById("pPlayPauseBtn").textContent = "▶";
-        }
+        if (vid.paused) { vid.play(); document.getElementById("pPlayPauseBtn").textContent = "❚❚"; }
+        else { vid.pause(); document.getElementById("pPlayPauseBtn").textContent = "▶"; }
       });
       document.getElementById("pRewBtn").addEventListener("click", () => { vid.currentTime = Math.max(0, vid.currentTime - 10); });
       document.getElementById("pFwdBtn").addEventListener("click", () => { vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + 10); });
-
       vid.addEventListener("timeupdate", () => {
-        const pct = vid.duration ? (vid.currentTime / vid.duration) * 100 : 0;
-        document.getElementById("pSeekBar").value = pct;
+        document.getElementById("pSeekBar").value = vid.duration ? (vid.currentTime / vid.duration) * 100 : 0;
         document.getElementById("pTimeText").textContent = `${formatTime(vid.currentTime)} / ${formatTime(vid.duration)}`;
       });
-
       document.getElementById("pSeekBar").addEventListener("input", e => {
         if (vid.duration) vid.currentTime = (Number(e.target.value) / 100) * vid.duration;
       });
-
       document.getElementById("pSpeedBtn").addEventListener("click", () => {
         speedIdx = (speedIdx + 1) % speeds.length;
         vid.playbackRate = speeds[speedIdx];
         document.getElementById("pSpeedBtn").textContent = `${speeds[speedIdx]}x`;
       });
-
       document.getElementById("pQualBtn").addEventListener("click", () => {
         const order = ["480P", "1080P", "2160P"];
         currentQuality = order[(order.indexOf(currentQuality) + 1) % order.length];
         document.getElementById("pQualBtn").textContent = currentQuality;
         if (currentItem && currentItem.type === "Web Series") renderSeriesDetailBlock();
       });
-
       document.getElementById("pSubBtn").addEventListener("click", () => {
         subEnabled = !subEnabled;
         document.getElementById("pSubBtn").textContent = subEnabled ? "CC: On" : "CC: Off";
         document.getElementById("subOverlay").style.display = subEnabled ? "block" : "none";
       });
-
       document.getElementById("pNextEpBtn").addEventListener("click", () => {
         if (!currentItem || currentItem.type !== "Web Series") return;
         const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
@@ -1598,21 +1393,14 @@
           selectedEpIdx++;
           loadStreamIntoPlayer(eps[selectedEpIdx].url, true);
           renderSeriesDetailBlock();
-        } else {
-          alert("Last episode of this season.");
         }
       });
-
       document.getElementById("pFullBtn").addEventListener("click", () => {
         const stage = document.getElementById("playerStage");
-        if (!document.fullscreenElement) {
-          if (stage.requestFullscreen) stage.requestFullscreen();
-        } else {
-          if (document.exitFullscreen) document.exitFullscreen();
-        }
+        if (!document.fullscreenElement) { if (stage.requestFullscreen) stage.requestFullscreen(); }
+        else { if (document.exitFullscreen) document.exitFullscreen(); }
       });
 
-      // Download Sheet Logic
       function openDownloadSheet(selectAllByDefault = false) {
         if (!currentItem) return;
         const isSeries = currentItem.type === "Web Series";
@@ -1632,27 +1420,18 @@
 
           body.innerHTML = `
             <div class="sheet-res-box">
-              <div class="res-heading" style="margin-bottom:8px;">
-                <h3>Resources</h3>
-                <span>Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ</span>
-              </div>
+              <div class="res-heading" style="margin-bottom:8px;"><h3>Resources</h3><span>Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ</span></div>
               <div class="controls-row" style="margin-bottom:8px;">
                 <select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option></select>
-                <select class="dd-select" id="sheetSeasonSel">
-                  ${seasonList.map(s => `<option value="${s}" ${s === currentSeason ? "selected" : ""}>${s}</option>`).join("")}
-                </select>
+                <select class="dd-select" id="sheetSeasonSel">${seasonList.map(s => `<option value="${s}" ${s === currentSeason ? "selected" : ""}>${s}</option>`).join("")}</select>
               </div>
               <div class="controls-row" style="margin-bottom:0;">
-                ${qualities.map(q => `
-                  <button type="button" class="qual-btn ${q === currentQuality ? "active" : ""}" data-sq="${q}">👑 ${q}</button>
-                `).join("")}
+                ${qualities.map(q => `<button type="button" class="qual-btn ${q === currentQuality ? "active" : ""}" data-sq="${q}">👑 ${q}</button>`).join("")}
               </div>
             </div>
             <div id="sheetEpRows"></div>
           `;
-
           renderSheetEpisodeRows(eps);
-
           document.getElementById("sheetSeasonSel").addEventListener("change", e => {
             currentSeason = e.target.value;
             sheetCheckedKeys.clear();
@@ -1660,7 +1439,6 @@
             renderSheetEpisodeRows(seasons[currentSeason] || []);
             updateSheetFooterSummary();
           });
-
           body.querySelectorAll(".qual-btn[data-sq]").forEach(btn => {
             btn.addEventListener("click", () => {
               currentQuality = btn.getAttribute("data-sq");
@@ -1671,36 +1449,24 @@
           });
         } else {
           goBtn.className = "sheet-go-btn movie";
-          const variants = currentItem.variants || [
-            { label: `480P ${currentItem.title}`, quality: "480P", size: "472.2MB", duration: "02:27:30", url: SAMPLE_STREAM },
-            { label: `1080P ${currentItem.title}`, quality: "1080P", size: "1.1GB", duration: "02:27:30", url: SAMPLE_STREAM }
-          ];
+          const variants = currentItem.variants || [{ label: `1080P ${currentItem.title}`, quality: "1080P", size: "1.1GB", duration: "02:15:00", url: SAMPLE_STREAM }];
           sheetCheckedKeys.add(0);
-
           body.innerHTML = `
             <div class="sheet-res-box">
-              <div class="res-heading" style="margin-bottom:8px;">
-                <h3>Resources</h3>
-                <span>Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ</span>
-              </div>
+              <div class="res-heading" style="margin-bottom:8px;"><h3>Resources</h3><span>Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ</span></div>
               <select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option></select>
             </div>
             ${variants.map((v, i) => `
               <div class="dl-option-row" data-vidx="${i}">
-                <div>
-                  <div class="dl-option-title">${v.label}</div>
-                  <div class="dl-option-sub">${v.size} | ${v.duration || "02:15:00"}</div>
-                </div>
+                <div><div class="dl-option-title">${v.label}</div><div class="dl-option-sub">${v.size} | ${v.duration || "02:15:00"}</div></div>
                 <span class="check-circle movie ${sheetCheckedKeys.has(i) ? "checked" : ""}" id="vcheck-${i}">${sheetCheckedKeys.has(i) ? "✓" : ""}</span>
               </div>
             `).join("")}
           `;
-
           body.querySelectorAll(".dl-option-row[data-vidx]").forEach(row => {
             row.addEventListener("click", () => {
               const i = Number(row.getAttribute("data-vidx"));
-              if (sheetCheckedKeys.has(i)) sheetCheckedKeys.delete(i);
-              else sheetCheckedKeys.add(i);
+              if (sheetCheckedKeys.has(i)) sheetCheckedKeys.delete(i); else sheetCheckedKeys.add(i);
               const ch = document.getElementById(`vcheck-${i}`);
               ch.classList.toggle("checked", sheetCheckedKeys.has(i));
               ch.textContent = sheetCheckedKeys.has(i) ? "✓" : "";
@@ -1708,7 +1474,6 @@
             });
           });
         }
-
         updateSheetFooterSummary();
         document.getElementById("downloadSheet").classList.add("active");
       }
@@ -1718,19 +1483,14 @@
         if (!container) return;
         container.innerHTML = eps.map((ep, i) => `
           <div class="dl-option-row" data-eidx="${i}">
-            <div>
-              <div class="dl-option-title">${ep.code || `Episode ${ep.ep}`} [${currentQuality}]</div>
-              <div class="dl-option-sub">${ep.size} | ${ep.duration || "30:00"}</div>
-            </div>
+            <div><div class="dl-option-title">${ep.code || `Episode ${ep.ep}`} [${currentQuality}]</div><div class="dl-option-sub">${ep.size} | ${ep.duration || "30:00"}</div></div>
             <span class="check-circle series ${sheetCheckedKeys.has(i) ? "checked" : ""}" id="echeck-${i}">${sheetCheckedKeys.has(i) ? "✓" : ""}</span>
           </div>
         `).join("");
-
         container.querySelectorAll(".dl-option-row[data-eidx]").forEach(row => {
           row.addEventListener("click", () => {
             const i = Number(row.getAttribute("data-eidx"));
-            if (sheetCheckedKeys.has(i)) sheetCheckedKeys.delete(i);
-            else sheetCheckedKeys.add(i);
+            if (sheetCheckedKeys.has(i)) sheetCheckedKeys.delete(i); else sheetCheckedKeys.add(i);
             const ch = document.getElementById(`echeck-${i}`);
             ch.classList.toggle("checked", sheetCheckedKeys.has(i));
             ch.textContent = sheetCheckedKeys.has(i) ? "✓" : "";
@@ -1748,60 +1508,36 @@
         if (isSeries) {
           const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
           let totalMb = 0;
-          sheetCheckedKeys.forEach(idx => {
-            if (eps[idx]) totalMb += parseFloat(eps[idx].size) || 0;
-          });
+          sheetCheckedKeys.forEach(idx => { if (eps[idx]) totalMb += parseFloat(eps[idx].size) || 0; });
           allCircle.classList.toggle("checked", eps.length > 0 && sheetCheckedKeys.size === eps.length);
           allCircle.textContent = eps.length > 0 && sheetCheckedKeys.size === eps.length ? "✓" : "";
           goBtn.textContent = `Download · ${totalMb.toFixed(1)}MB (${sheetCheckedKeys.size})`;
         } else {
           const variants = currentItem.variants || [];
           let labelSize = "";
-          sheetCheckedKeys.forEach(idx => {
-            if (variants[idx]) labelSize = variants[idx].size;
-          });
+          sheetCheckedKeys.forEach(idx => { if (variants[idx]) labelSize = variants[idx].size; });
           allCircle.classList.toggle("checked", variants.length > 0 && sheetCheckedKeys.size === variants.length);
           allCircle.textContent = variants.length > 0 && sheetCheckedKeys.size === variants.length ? "✓" : "";
-          goBtn.textContent = sheetCheckedKeys.size === 1 && labelSize
-            ? `Download · ${labelSize}`
-            : `Download (${sheetCheckedKeys.size})`;
+          goBtn.textContent = sheetCheckedKeys.size === 1 && labelSize ? `Download · ${labelSize}` : `Download (${sheetCheckedKeys.size})`;
         }
       }
 
       function confirmSheetDownloads() {
         if (!currentItem || sheetCheckedKeys.size === 0) return alert("Select at least one item.");
         const isSeries = currentItem.type === "Web Series";
-
         if (isSeries) {
           const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
           sheetCheckedKeys.forEach(idx => {
             const ep = eps[idx];
-            if (ep) {
-              downloads.unshift({
-                id: Date.now() + Math.random(),
-                title: `${currentItem.title} — ${currentSeason} ${ep.code || "Ep " + ep.ep} [${currentQuality}]`,
-                size: ep.size,
-                status: "Completed",
-                url: ep.url || SAMPLE_STREAM
-              });
-            }
+            if (ep) downloads.unshift({ id: Date.now() + Math.random(), title: `${currentItem.title} — ${currentSeason} ${ep.code || "Ep " + ep.ep} [${currentQuality}]`, size: ep.size, status: "Completed", url: ep.url || SAMPLE_STREAM });
           });
         } else {
           const variants = currentItem.variants || [];
           sheetCheckedKeys.forEach(idx => {
             const v = variants[idx];
-            if (v) {
-              downloads.unshift({
-                id: Date.now() + Math.random(),
-                title: v.label,
-                size: v.size,
-                status: "Completed",
-                url: v.url || SAMPLE_STREAM
-              });
-            }
+            if (v) downloads.unshift({ id: Date.now() + Math.random(), title: v.label, size: v.size, status: "Completed", url: v.url || SAMPLE_STREAM });
           });
         }
-
         persist();
         document.getElementById("downloadSheet").classList.remove("active");
         alert(`Added ${sheetCheckedKeys.size} item(s) to Downloads!`);
@@ -1809,16 +1545,10 @@
 
       function renderDownloadsPage() {
         const box = document.getElementById("downloadsContainer");
-        if (!downloads.length) {
-          box.innerHTML = `<div class="card-box" style="color:var(--muted);">No downloads yet.</div>`;
-          return;
-        }
+        if (!downloads.length) { box.innerHTML = `<div class="card-box" style="color:var(--muted);">No downloads yet.</div>`; return; }
         box.innerHTML = downloads.map(d => `
           <div class="card-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <div style="flex:1;">
-              <div style="font-size:13px; font-weight:700;">${d.title}</div>
-              <div style="font-size:11px; color:var(--emerald-mint); margin-top:3px;">✓ ${d.status || "Completed"} • ${d.size}</div>
-            </div>
+            <div style="flex:1;"><div style="font-size:13px; font-weight:700;">${d.title}</div><div style="font-size:11px; color:var(--emerald-mint); margin-top:3px;">✓ ${d.status} • ${d.size}</div></div>
             <a href="${d.url}" target="_blank" class="btn-dark" style="text-decoration:none;">Open</a>
           </div>
         `).join("");
@@ -1827,16 +1557,12 @@
       function renderMePage() {
         const box = document.getElementById("myListItems");
         const savedItems = catalog.filter(c => myList.includes(c.id));
-        box.innerHTML = savedItems.length
-          ? savedItems.map(i => `<div class="saved-row" data-id="${i.id}" style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer; color:var(--text);">▶ ${i.title} (${i.type})</div>`).join("")
-          : "No saved items yet.";
+        box.innerHTML = savedItems.length ? savedItems.map(i => `<div class="saved-row" data-id="${i.id}" style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer; color:var(--text);">▶ ${i.title} (${i.type})</div>`).join("") : "No saved items yet.";
         box.querySelectorAll(".saved-row").forEach(r => r.addEventListener("click", () => openDetailScreen(r.getAttribute("data-id"), false)));
 
         const hBox = document.getElementById("histItems");
         const histList = watchHistory.map(id => catalog.find(c => c.id === id)).filter(Boolean);
-        hBox.innerHTML = histList.length
-          ? histList.map(i => `<div class="hist-row" data-id="${i.id}" style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer; color:var(--text);">🕒 ${i.title}</div>`).join("")
-          : "No watch history yet.";
+        hBox.innerHTML = histList.length ? histList.map(i => `<div class="hist-row" data-id="${i.id}" style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer; color:var(--text);">🕒 ${i.title}</div>`).join("") : "No watch history yet.";
         hBox.querySelectorAll(".hist-row").forEach(r => r.addEventListener("click", () => openDetailScreen(r.getAttribute("data-id"), false)));
       }
 
@@ -1856,24 +1582,18 @@
           : `<div style="font-size:12px; color:var(--muted);">No comments yet.</div>`;
       }
 
-      // SMART ADMIN PANEL HELPERS
       function refreshAdminDropdowns() {
         const seriesSel = document.getElementById("admTargetSeriesSel");
         const existingSeries = catalog.filter(x => x.type === "Web Series");
-        seriesSel.innerHTML = `<option value="__new__">+ Create New Web Series</option>` +
-          existingSeries.map(s => `<option value="${s.id}">📺 Add to: ${s.title}</option>`).join("");
+        seriesSel.innerHTML = `<option value="__new__">+ Create New Web Series</option>` + existingSeries.map(s => `<option value="${s.id}">📺 Add to: ${s.title}</option>`).join("");
 
         const listBox = document.getElementById("adminCatalogList");
         listBox.innerHTML = catalog.map((item, idx) => `
           <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); gap:8px;">
-            <div>
-              <div style="font-size:12px; font-weight:700;">${item.title}</div>
-              <div style="font-size:10px; color:var(--muted);">${item.type} • ${item.lang} • ${item.year}</div>
-            </div>
+            <div><div style="font-size:12px; font-weight:700;">${item.title}</div><div style="font-size:10px; color:var(--muted);">${item.type} • ${item.lang} • ${item.year}</div></div>
             <button type="button" class="btn-danger" data-del-idx="${idx}">Delete</button>
           </div>
         `).join("");
-
         listBox.querySelectorAll("[data-del-idx]").forEach(btn => {
           btn.addEventListener("click", () => {
             const idx = Number(btn.getAttribute("data-del-idx"));
@@ -1889,10 +1609,7 @@
 
       function renderStagedEpisodes() {
         const box = document.getElementById("stagedEpList");
-        if (!stagedEpisodes.length) {
-          box.textContent = "No episodes queued yet.";
-          return;
-        }
+        if (!stagedEpisodes.length) { box.textContent = "No episodes queued yet."; return; }
         box.innerHTML = stagedEpisodes.map((e, i) => `
           <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface); padding:6px 8px; border-radius:6px; margin-bottom:4px;">
             <span>${e.season} • Ep ${e.ep} (${e.size} | ${e.duration})</span>
@@ -1900,18 +1617,11 @@
           </div>
         `).join("");
         box.querySelectorAll("[data-rm-ep]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            stagedEpisodes.splice(Number(btn.getAttribute("data-rm-ep")), 1);
-            renderStagedEpisodes();
-          });
+          btn.addEventListener("click", () => { stagedEpisodes.splice(Number(btn.getAttribute("data-rm-ep")), 1); renderStagedEpisodes(); });
         });
       }
 
-      // Bind Global Events
-      document.querySelectorAll("#bottomBar .tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => switchPage(btn.getAttribute("data-page")));
-      });
-
+      document.querySelectorAll("#bottomBar .tab-btn").forEach(btn => btn.addEventListener("click", () => switchPage(btn.getAttribute("data-page"))));
       document.querySelectorAll("#catBar .cat-pill").forEach(pill => {
         pill.addEventListener("click", () => {
           activeQuickFilter = pill.getAttribute("data-filter");
@@ -1927,22 +1637,18 @@
         const el = document.getElementById("detailPlot");
         el.style.display = el.style.display === "none" ? "block" : "none";
       });
-
       document.getElementById("addListBtn").addEventListener("click", () => {
         if (!currentItem) return;
         const idx = myList.indexOf(currentItem.id);
-        if (idx > -1) myList.splice(idx, 1);
-        else myList.push(currentItem.id);
+        if (idx > -1) myList.splice(idx, 1); else myList.push(currentItem.id);
         persist();
         openDetailScreen(currentItem.id, false);
       });
-
       document.getElementById("shareBtn").addEventListener("click", () => {
         if (!currentItem) return;
         if (navigator.share) navigator.share({ title: currentItem.title, url: window.location.href });
         else { navigator.clipboard.writeText(window.location.href); alert("Link copied!"); }
       });
-
       document.getElementById("topDlBtn").addEventListener("click", () => openDownloadSheet(false));
       document.getElementById("floatDlBtn").addEventListener("click", () => openDownloadSheet(false));
       document.getElementById("viewDlBtn").addEventListener("click", () => switchPage("downloads"));
@@ -1952,36 +1658,20 @@
       document.getElementById("selectAllBtn").addEventListener("click", () => {
         if (!currentItem) return;
         const isSeries = currentItem.type === "Web Series";
-        const total = isSeries
-          ? ((currentItem.seasons && currentItem.seasons[currentSeason]) || []).length
-          : (currentItem.variants || []).length;
-
+        const total = isSeries ? ((currentItem.seasons && currentItem.seasons[currentSeason]) || []).length : (currentItem.variants || []).length;
         if (sheetCheckedKeys.size === total) sheetCheckedKeys.clear();
+        else { sheetCheckedKeys.clear(); for (let i = 0; i < total; i++) sheetCheckedKeys.add(i); }
+        if (isSeries) renderSheetEpisodeRows((currentItem.seasons && currentItem.seasons[currentSeason]) || []);
         else {
-          sheetCheckedKeys.clear();
-          for (let i = 0; i < total; i++) sheetCheckedKeys.add(i);
-        }
-
-        if (isSeries) {
-          renderSheetEpisodeRows((currentItem.seasons && currentItem.seasons[currentSeason]) || []);
-        } else {
           for (let i = 0; i < total; i++) {
             const ch = document.getElementById(`vcheck-${i}`);
-            if (ch) {
-              ch.classList.toggle("checked", sheetCheckedKeys.has(i));
-              ch.textContent = sheetCheckedKeys.has(i) ? "✓" : "";
-            }
+            if (ch) { ch.classList.toggle("checked", sheetCheckedKeys.has(i)); ch.textContent = sheetCheckedKeys.has(i) ? "✓" : ""; }
           }
         }
         updateSheetFooterSummary();
       });
 
-      document.getElementById("clearAllDlBtn").addEventListener("click", () => {
-        downloads = [];
-        persist();
-        renderDownloadsPage();
-      });
-
+      document.getElementById("clearAllDlBtn").addEventListener("click", () => { downloads = []; persist(); renderDownloadsPage(); });
       document.getElementById("subForYou").addEventListener("click", () => switchSubTab("foryou"));
       document.getElementById("subComments").addEventListener("click", () => switchSubTab("comments"));
       document.getElementById("postCmtBtn").addEventListener("click", () => {
@@ -1994,22 +1684,15 @@
         renderCommentsList();
       });
 
-      // Admin Modal Interactions
-      document.getElementById("openAdminBtn").addEventListener("click", () => {
-        refreshAdminDropdowns();
-        document.getElementById("adminModal").classList.add("active");
-      });
+      document.getElementById("openAdminBtn").addEventListener("click", () => { refreshAdminDropdowns(); document.getElementById("adminModal").classList.add("active"); });
       document.getElementById("closeAdminBtn").addEventListener("click", () => document.getElementById("adminModal").classList.remove("active"));
       document.getElementById("adminLoginBtn").addEventListener("click", () => {
         if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
           document.getElementById("adminAuthBox").style.display = "none";
           document.getElementById("adminPanelBody").style.display = "block";
           refreshAdminDropdowns();
-        } else {
-          alert("Wrong password!");
-        }
+        } else alert("Wrong password!");
       });
-
       document.getElementById("admContentType").addEventListener("change", () => {
         const isSeries = document.getElementById("admContentType").value === "Web Series";
         document.getElementById("admMovieBox").style.display = isSeries ? "none" : "block";
@@ -2017,16 +1700,12 @@
         document.getElementById("admExistingSeriesWrap").style.display = isSeries ? "block" : "none";
         if (!isSeries) document.getElementById("admNewMetaWrap").style.display = "block";
       });
-
       document.getElementById("admTargetSeriesSel").addEventListener("change", e => {
-        const isNew = e.target.value === "__new__";
-        document.getElementById("admNewMetaWrap").style.display = isNew ? "block" : "none";
+        document.getElementById("admNewMetaWrap").style.display = e.target.value === "__new__" ? "block" : "none";
       });
-
       document.getElementById("admPosterPresetSel").addEventListener("change", e => {
         document.getElementById("admContentPoster").style.display = e.target.value === "custom" ? "block" : "none";
       });
-
       document.getElementById("stageEpBtn").addEventListener("click", () => {
         const season = document.getElementById("admSeasonSel").value;
         const ep = document.getElementById("admEpNumSel").value;
@@ -2034,21 +1713,9 @@
         const duration = document.getElementById("admEpDurSel").value;
         const url = document.getElementById("admEpUrlInp").value.trim() || SAMPLE_STREAM;
         const sNum = season.replace(/\D/g, "").padStart(2, "0") || "01";
-
-        stagedEpisodes.push({
-          season,
-          ep,
-          code: `S${sNum} E${ep}`,
-          size,
-          duration,
-          url
-        });
-
-        // Auto-advance episode dropdown to next number for convenience
+        stagedEpisodes.push({ season, ep, code: `S${sNum} E${ep}`, size, duration, url });
         const epSel = document.getElementById("admEpNumSel");
-        if (epSel.selectedIndex + 1 < epSel.options.length) {
-          epSel.selectedIndex += 1;
-        }
+        if (epSel.selectedIndex + 1 < epSel.options.length) epSel.selectedIndex += 1;
         document.getElementById("admEpUrlInp").value = "";
         renderStagedEpisodes();
       });
@@ -2066,10 +1733,7 @@
           : presetVal;
 
         if (type === "Web Series") {
-          if (!stagedEpisodes.length) {
-            // Auto-stage current selection if user forgot to press "+ Add Selected Episode"
-            document.getElementById("stageEpBtn").click();
-          }
+          if (!stagedEpisodes.length) document.getElementById("stageEpBtn").click();
           const targetId = document.getElementById("admTargetSeriesSel").value;
           if (targetId !== "__new__") {
             const existing = catalog.find(x => x.id === targetId);
@@ -2077,13 +1741,7 @@
               existing.seasons = existing.seasons || {};
               stagedEpisodes.forEach(item => {
                 existing.seasons[item.season] = existing.seasons[item.season] || [];
-                existing.seasons[item.season].push({
-                  ep: item.ep,
-                  code: item.code,
-                  size: item.size,
-                  duration: item.duration,
-                  url: item.url
-                });
+                existing.seasons[item.season].push({ ep: item.ep, code: item.code, size: item.size, duration: item.duration, url: item.url });
               });
             }
           } else {
@@ -2092,30 +1750,12 @@
             const seasonsMap = {};
             stagedEpisodes.forEach(item => {
               seasonsMap[item.season] = seasonsMap[item.season] || [];
-              seasonsMap[item.season].push({
-                ep: item.ep,
-                code: item.code,
-                size: item.size,
-                duration: item.duration,
-                url: item.url
-              });
+              seasonsMap[item.season].push({ ep: item.ep, code: item.code, size: item.size, duration: item.duration, url: item.url });
             });
             catalog.unshift({
-              id: "ws-" + Date.now(),
-              title,
-              type: "Web Series",
-              genre,
-              lang,
-              year,
-              metaText: `${year} | ${lang} | ${genre}`,
-              rating,
-              comingSoon,
-              uploader: "MovieFather BD",
-              poster,
-              backdrop: poster,
-              qualities: ["480P", "1080P"],
-              seasons: seasonsMap,
-              comments: []
+              id: "ws-" + Date.now(), title, type: "Web Series", genre, lang, year,
+              metaText: `${year} | ${lang} | ${genre}`, rating, comingSoon, uploader: "MovieFather BD",
+              poster, backdrop: poster, qualities: ["480P", "1080P"], seasons: seasonsMap, comments: []
             });
           }
           stagedEpisodes = [];
@@ -2123,27 +1763,14 @@
         } else {
           const title = document.getElementById("admContentTitle").value.trim();
           if (!title) return alert("Enter Movie Title!");
-          const q1 = document.getElementById("admMQual1").value;
-          const s1 = document.getElementById("admMSize1").value;
+          const q1 = document.getElementById("admMQual1").value, s1 = document.getElementById("admMSize1").value;
           const u1 = document.getElementById("adm480Url").value.trim() || SAMPLE_STREAM;
-
-          const q2 = document.getElementById("admMQual2").value;
-          const s2 = document.getElementById("admMSize2").value;
+          const q2 = document.getElementById("admMQual2").value, s2 = document.getElementById("admMSize2").value;
           const u2 = document.getElementById("adm1080Url").value.trim() || SAMPLE_STREAM;
-
           catalog.unshift({
-            id: "mv-" + Date.now(),
-            title,
-            type: "Movie",
-            genre,
-            lang,
-            year,
-            metaText: `${year} | ${lang} | ${genre}`,
-            rating,
-            comingSoon,
-            uploader: "MovieFather BD",
-            poster,
-            backdrop: poster,
+            id: "mv-" + Date.now(), title, type: "Movie", genre, lang, year,
+            metaText: `${year} | ${lang} | ${genre}`, rating, comingSoon, uploader: "MovieFather BD",
+            poster, backdrop: poster,
             variants: [
               { label: `${q1} ${title}`, quality: q1, size: s1, duration: "02:15:00", url: u1 },
               { label: `${q2} ${title}`, quality: q2, size: s2, duration: "02:15:00", url: u2 }
@@ -2161,15 +1788,9 @@
 
       document.getElementById("fbPushBtn").addEventListener("click", async () => {
         try {
-          await fetch(`${FIREBASE_DB_URL}/catalog.json`, {
-            method: "PUT",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(catalog)
-          });
+          await fetch(`${FIREBASE_DB_URL}/catalog.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(catalog) });
           alert("Pushed to Firebase!");
-        } catch (e) {
-          alert("Push failed: " + e.message);
-        }
+        } catch (e) { alert("Push failed: " + e.message); }
       });
 
       document.getElementById("fbSyncBtn").addEventListener("click", async () => {
@@ -2183,9 +1804,7 @@
             refreshAdminDropdowns();
             alert("Synced from Firebase!");
           }
-        } catch (e) {
-          alert("Sync failed!");
-        }
+        } catch (e) { alert("Sync failed!"); }
       });
 
       updateBadge();
