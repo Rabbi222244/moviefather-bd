@@ -19,6 +19,7 @@
       --amber: #f59e0b;
       --amber-soft: #2b2316;
       --cream: #fde68a;
+      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -623,14 +624,31 @@
       padding: 14px;
       margin-bottom: 12px;
     }
+    .field-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
     .inp, .sel {
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12px;
       margin-bottom: 10px;
       outline: none;
     }
@@ -652,6 +670,16 @@
       padding: 8px 12px;
       border-radius: 8px;
       font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-danger {
+      background: rgba(239,68,68,0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.4);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -699,15 +727,15 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.85);
+      background: rgba(0,0,0,0.86);
       z-index: 1500;
-      padding: 16px;
+      padding: 12px;
       overflow-y: auto;
     }
     .modal-wrap.active { display: block; }
     .modal-card {
-      max-width: 480px;
-      margin: 20px auto;
+      max-width: 500px;
+      margin: 12px auto 40px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -896,47 +924,229 @@
     </div>
   </section>
 
-  <!-- ADMIN MODAL -->
+  <!-- SMART SELECT-BASED ADMIN MODAL -->
   <div id="adminModal" class="modal-wrap">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>👑 Admin Panel</h3>
+        <h3>👑 Smart Admin Panel</h3>
         <button type="button" class="btn-dark" id="closeAdminBtn">✕</button>
       </div>
+
       <div id="adminAuthBox">
-        <input type="password" id="adminPassInput" class="inp" placeholder="Password (admin123)" />
-        <button type="button" class="btn-green" id="adminLoginBtn">Login</button>
+        <label class="field-lbl">Admin Password</label>
+        <input type="password" id="adminPassInput" class="inp" placeholder="Enter password (admin123)" />
+        <button type="button" class="btn-green" id="adminLoginBtn">Unlock Admin Panel</button>
       </div>
+
       <div id="adminPanelBody" style="display:none;">
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <button type="button" class="btn-dark" style="flex:1;" id="fbSyncBtn">🔄 Sync Now</button>
-          <button type="button" class="btn-green" style="flex:1;" id="fbPushBtn">☁️ Push Catalog</button>
-        </div>
-        <select id="admContentType" class="sel">
-          <option value="Movie">Movie</option>
-          <option value="Web Series">Web Series</option>
-        </select>
-        <input type="text" id="admContentTitle" class="inp" placeholder="Title (e.g. Farzi [Hindi])" />
-        <input type="text" id="admContentPoster" class="inp" placeholder="Poster Image URL" />
-        <input type="text" id="admContentYear" class="inp" placeholder="Year & Genre (e.g. 2026 | Action)" />
-        <input type="text" id="admContentRating" class="inp" placeholder="Rating (e.g. 8.5)" />
-        <select id="admComingFlag" class="sel">
-          <option value="no">Published (Now Available)</option>
-          <option value="yes">Coming Soon (Bookable)</option>
-        </select>
-
-        <div id="admMovieBox">
-          <input type="text" id="adm480Url" class="inp" placeholder="480P Video/Download Link | Size" />
-          <input type="text" id="adm1080Url" class="inp" placeholder="1080P Video/Download Link | Size" />
-          <input type="text" id="adm2160Url" class="inp" placeholder="2160P Video/Download Link | Size" />
+        <!-- Firebase Sync Controls -->
+        <div style="display:flex; gap:8px; margin-bottom:14px;">
+          <button type="button" class="btn-dark" style="flex:1;" id="fbSyncBtn">🔄 Sync From Cloud</button>
+          <button type="button" class="btn-green" style="flex:1;" id="fbPushBtn">☁️ Push To Cloud</button>
         </div>
 
-        <div id="admSeriesBox" style="display:none;">
-          <input type="text" id="admSeasonLabel" class="inp" value="Season 01" placeholder="Season (e.g. Season 01 or Season 02)" />
-          <textarea id="admEpisodesInput" class="inp" rows="4" placeholder="Each line: Video URL | Size | Duration"></textarea>
+        <!-- Step 1: Select Content Type -->
+        <div class="grid-2">
+          <div>
+            <label class="field-lbl">1. Select Category</label>
+            <select id="admContentType" class="sel">
+              <option value="Movie">🎬 Movie</option>
+              <option value="Web Series">📺 Web Series</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl">2. Select Status</label>
+            <select id="admComingFlag" class="sel">
+              <option value="no">✅ Published (Live)</option>
+              <option value="yes">⏳ Coming Soon</option>
+            </select>
+          </div>
         </div>
 
-        <button type="button" class="btn-green" id="addContentBtn">Save to Catalog</button>
+        <!-- Existing Series Selector (Shown only when Web Series is selected) -->
+        <div id="admExistingSeriesWrap" style="display:none;">
+          <label class="field-lbl">Select Existing Series or Create New</label>
+          <select id="admTargetSeriesSel" class="sel">
+            <option value="__new__">+ Create New Web Series</option>
+          </select>
+        </div>
+
+        <div id="admNewMetaWrap">
+          <label class="field-lbl">Title</label>
+          <input type="text" id="admContentTitle" class="inp" placeholder="e.g. Panchayat [Hindi]" />
+
+          <div class="grid-2">
+            <div>
+              <label class="field-lbl">Select Language</label>
+              <select id="admLangSel" class="sel">
+                <option value="Hindi">Hindi</option>
+                <option value="Bangla">Bangla</option>
+                <option value="English">English</option>
+                <option value="Korean">Korean</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">Select Genre</label>
+              <select id="admGenreSel" class="sel">
+                <option value="Action">Action & Thriller</option>
+                <option value="Crime">Crime & Mystery</option>
+                <option value="Comedy">Comedy & Drama</option>
+                <option value="Fantasy">Fantasy & Sci-Fi</option>
+                <option value="Romance">Romance</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-lbl">Select Year</label>
+              <select id="admYearSel" class="sel">
+                <option value="2026">2026</option>
+                <option value="2025">2025</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">Select Rating</label>
+              <select id="admRatingSel" class="sel">
+                <option value="9.2">★ 9.2</option>
+                <option value="8.8">★ 8.8</option>
+                <option value="8.5" selected>★ 8.5</option>
+                <option value="8.0">★ 8.0</option>
+                <option value="7.5">★ 7.5</option>
+                <option value="7.0">★ 7.0</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="field-lbl">Select Poster Preset or Paste Custom URL</label>
+          <select id="admPosterPresetSel" class="sel">
+            <option value="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80">Cinema Action Preset</option>
+            <option value="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80">Crime Thriller Preset</option>
+            <option value="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80">Village Drama Preset</option>
+            <option value="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80">Sci-Fi Fantasy Preset</option>
+            <option value="custom">Custom Image Link...</option>
+          </select>
+          <input type="text" id="admContentPoster" class="inp" style="display:none;" placeholder="Paste Poster Image URL (https://...)" />
+        </div>
+
+        <!-- MOVIE SELECTOR BOX -->
+        <div id="admMovieBox" style="background:var(--surface-2); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
+          <div style="font-size:12px; font-weight:800; color:var(--cream); margin-bottom:8px;">🎬 Movie Download & Stream Links</div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-lbl">Quality 1</label>
+              <select id="admMQual1" class="sel">
+                <option value="480P" selected>480P</option>
+                <option value="720P">720P</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">Select Size</label>
+              <select id="admMSize1" class="sel">
+                <option value="450MB">450MB</option>
+                <option value="472.2MB" selected>472.2MB</option>
+                <option value="650MB">650MB</option>
+              </select>
+            </div>
+          </div>
+          <input type="text" id="adm480Url" class="inp" placeholder="480P Video / Download Link" />
+
+          <div class="grid-2">
+            <div>
+              <label class="field-lbl">Quality 2</label>
+              <select id="admMQual2" class="sel">
+                <option value="1080P" selected>1080P</option>
+                <option value="2160P">2160P (4K)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">Select Size</label>
+              <select id="admMSize2" class="sel">
+                <option value="1.1GB" selected>1.1GB</option>
+                <option value="1.8GB">1.8GB</option>
+                <option value="2.5GB">2.5GB</option>
+                <option value="8.4GB">8.4GB</option>
+              </select>
+            </div>
+          </div>
+          <input type="text" id="adm1080Url" class="inp" placeholder="1080P Video / Download Link" />
+        </div>
+
+        <!-- WEB SERIES SELECTOR BOX -->
+        <div id="admSeriesBox" style="display:none; background:var(--surface-2); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
+          <div style="font-size:12px; font-weight:800; color:var(--emerald-mint); margin-bottom:8px;">📺 Select Season & Add Episodes</div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-lbl">Select Season</label>
+              <select id="admSeasonSel" class="sel">
+                <option value="Season 01">Season 01</option>
+                <option value="Season 02">Season 02</option>
+                <option value="Season 03">Season 03</option>
+                <option value="Season 04">Season 04</option>
+                <option value="Season 05">Season 05</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">Select Episode No.</label>
+              <select id="admEpNumSel" class="sel">
+                <option value="01">Episode 01</option>
+                <option value="02">Episode 02</option>
+                <option value="03">Episode 03</option>
+                <option value="04">Episode 04</option>
+                <option value="05">Episode 05</option>
+                <option value="06">Episode 06</option>
+                <option value="07">Episode 07</option>
+                <option value="08">Episode 08</option>
+                <option value="09">Episode 09</option>
+                <option value="10">Episode 10</option>
+                <option value="11">Episode 11</option>
+                <option value="12">Episode 12</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-lbl">Select File Size</label>
+              <select id="admEpSizeSel" class="sel">
+                <option value="95MB">95MB</option>
+                <option value="106.0MB" selected>106.0MB</option>
+                <option value="180MB">180MB</option>
+                <option value="320MB">320MB</option>
+                <option value="450MB">450MB</option>
+                <option value="750MB">750MB</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl">Select Duration</label>
+              <select id="admEpDurSel" class="sel">
+                <option value="25:00">25:00 min</option>
+                <option value="35:16" selected>35:16 min</option>
+                <option value="45:00">45:00 min</option>
+                <option value="55:00">55:00 min</option>
+                <option value="01:02:00">01:02:00 hr</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="field-lbl">Episode Video / Download Link</label>
+          <input type="text" id="admEpUrlInp" class="inp" placeholder="Paste Episode Link (https://...)" />
+          <button type="button" class="btn-dark" style="width:100%; margin-bottom:8px; border-color:var(--emerald); color:var(--emerald-mint);" id="stageEpBtn">+ Add Selected Episode to Queue</button>
+          <div id="stagedEpList" style="font-size:11px; color:var(--muted);">No episodes queued yet.</div>
+        </div>
+
+        <button type="button" class="btn-green" id="addContentBtn">✅ Save & Publish Now</button>
+
+        <!-- Existing Catalog Quick Manager -->
+        <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+          <div style="font-size:13px; font-weight:800; margin-bottom:8px;">📂 Manage Existing Items</div>
+          <div id="adminCatalogList"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -972,7 +1182,7 @@
           genre: "Comedy",
           lang: "Hindi",
           year: "2024",
-          metaText: "2024 | India | Comedy",
+          metaText: "2024 | Hindi | Comedy",
           rating: "9.0",
           uploader: "Maria Musa Mabintshi etc.",
           poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80",
@@ -1002,7 +1212,7 @@
           genre: "Action",
           lang: "Hindi",
           year: "2023",
-          metaText: "2023 | India | Crime",
+          metaText: "2023 | Hindi | Crime",
           rating: "8.3",
           uploader: "binod etc.",
           poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80",
@@ -1029,7 +1239,7 @@
           genre: "Action",
           lang: "Hindi",
           year: "2026",
-          metaText: "2026 | India | Action",
+          metaText: "2026 | Hindi | Action",
           rating: "8.1",
           uploader: "Ceranora",
           poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500&q=80",
@@ -1037,60 +1247,17 @@
           plot: "Action thriller movie available in 480P, 1080P, and 2160P.",
           variants: [
             { label: "480P Scene [Hindi]", quality: "480P", size: "472.2MB", duration: "02:27:30", url: SAMPLE_STREAM },
-            { label: "1080P Scene [Hindi]", quality: "1080P", size: "1.1GB", duration: "02:27:30", url: SAMPLE_STREAM },
-            { label: "2160P Scene [Hindi]", quality: "2160P", size: "8.4GB", duration: "02:27:30", url: SAMPLE_STREAM }
-          ],
-          comments: []
-        },
-        {
-          id: "reborn-rich-kdrama",
-          title: "Reborn Rich [Hindi Dub]",
-          type: "Web Series",
-          genre: "Fantasy",
-          lang: "Hindi",
-          year: "2022",
-          metaText: "2022 | Korea | Fantasy • Revenge",
-          rating: "8.8",
-          uploader: "MovieFather BD",
-          poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80",
-          backdrop: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=80",
-          plot: "A loyal employee is reborn as the youngest son of the chaebol family that betrayed him.",
-          qualities: ["480P", "1080P"],
-          seasons: {
-            "Season 01": [
-              { ep: "01", code: "S01 E01", size: "380MB", duration: "62:00", url: SAMPLE_STREAM },
-              { ep: "02", code: "S01 E02", size: "390MB", duration: "64:15", url: SAMPLE_STREAM }
-            ]
-          },
-          comments: []
-        },
-        {
-          id: "coming-shadow-2026",
-          title: "Blade Runner 2099",
-          type: "Movie",
-          genre: "Action",
-          lang: "English",
-          year: "2026",
-          metaText: "Dec 24 • Sci-Fi • Action",
-          rating: "8.9",
-          uploader: "MovieFather BD",
-          comingSoon: true,
-          bookedCount: 2450,
-          poster: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80",
-          backdrop: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=900&q=80",
-          plot: "Upcoming sci-fi feature film on MovieFather BD.",
-          variants: [
-            { label: "1080P Blade Runner 2099", quality: "1080P", size: "1.4GB", duration: "02:18:00", url: SAMPLE_STREAM }
+            { label: "1080P Scene [Hindi]", quality: "1080P", size: "1.1GB", duration: "02:27:30", url: SAMPLE_STREAM }
           ],
           comments: []
         }
       ];
 
-      let catalog = JSON.parse(localStorage.getItem("mf_v6_catalog") || "null") || initialCatalog;
-      let downloads = JSON.parse(localStorage.getItem("mf_v6_downloads") || "[]");
-      let myList = JSON.parse(localStorage.getItem("mf_v6_mylist") || "[]");
-      let bookedIds = JSON.parse(localStorage.getItem("mf_v6_booked") || "[]");
-      let watchHistory = JSON.parse(localStorage.getItem("mf_v6_history") || "[]");
+      let catalog = JSON.parse(localStorage.getItem("mf_v7_catalog") || "null") || initialCatalog;
+      let downloads = JSON.parse(localStorage.getItem("mf_v7_downloads") || "[]");
+      let myList = JSON.parse(localStorage.getItem("mf_v7_mylist") || "[]");
+      let bookedIds = JSON.parse(localStorage.getItem("mf_v7_booked") || "[]");
+      let watchHistory = JSON.parse(localStorage.getItem("mf_v7_history") || "[]");
 
       let activeQuickFilter = "All";
       let currentItem = null;
@@ -1098,6 +1265,7 @@
       let currentQuality = "480P";
       let selectedEpIdx = 0;
       let sheetCheckedKeys = new Set();
+      let stagedEpisodes = [];
 
       const speeds = [0.5, 1.0, 1.25, 1.5, 2.0];
       let speedIdx = 1;
@@ -1106,11 +1274,11 @@
       const vid = document.getElementById("htmlVideoPlayer");
 
       function persist() {
-        localStorage.setItem("mf_v6_catalog", JSON.stringify(catalog));
-        localStorage.setItem("mf_v6_downloads", JSON.stringify(downloads));
-        localStorage.setItem("mf_v6_mylist", JSON.stringify(myList));
-        localStorage.setItem("mf_v6_booked", JSON.stringify(bookedIds));
-        localStorage.setItem("mf_v6_history", JSON.stringify(watchHistory));
+        localStorage.setItem("mf_v7_catalog", JSON.stringify(catalog));
+        localStorage.setItem("mf_v7_downloads", JSON.stringify(downloads));
+        localStorage.setItem("mf_v7_mylist", JSON.stringify(myList));
+        localStorage.setItem("mf_v7_booked", JSON.stringify(bookedIds));
+        localStorage.setItem("mf_v7_history", JSON.stringify(watchHistory));
         updateBadge();
       }
 
@@ -1391,14 +1559,8 @@
           document.getElementById("pPlayPauseBtn").textContent = "▶";
         }
       });
-
-      document.getElementById("pRewBtn").addEventListener("click", () => {
-        vid.currentTime = Math.max(0, vid.currentTime - 10);
-      });
-
-      document.getElementById("pFwdBtn").addEventListener("click", () => {
-        vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + 10);
-      });
+      document.getElementById("pRewBtn").addEventListener("click", () => { vid.currentTime = Math.max(0, vid.currentTime - 10); });
+      document.getElementById("pFwdBtn").addEventListener("click", () => { vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + 10); });
 
       vid.addEventListener("timeupdate", () => {
         const pct = vid.duration ? (vid.currentTime / vid.duration) * 100 : 0;
@@ -1407,9 +1569,7 @@
       });
 
       document.getElementById("pSeekBar").addEventListener("input", e => {
-        if (vid.duration) {
-          vid.currentTime = (Number(e.target.value) / 100) * vid.duration;
-        }
+        if (vid.duration) vid.currentTime = (Number(e.target.value) / 100) * vid.duration;
       });
 
       document.getElementById("pSpeedBtn").addEventListener("click", () => {
@@ -1420,8 +1580,7 @@
 
       document.getElementById("pQualBtn").addEventListener("click", () => {
         const order = ["480P", "1080P", "2160P"];
-        const next = order[(order.indexOf(currentQuality) + 1) % order.length];
-        currentQuality = next;
+        currentQuality = order[(order.indexOf(currentQuality) + 1) % order.length];
         document.getElementById("pQualBtn").textContent = currentQuality;
         if (currentItem && currentItem.type === "Web Series") renderSeriesDetailBlock();
       });
@@ -1697,6 +1856,57 @@
           : `<div style="font-size:12px; color:var(--muted);">No comments yet.</div>`;
       }
 
+      // SMART ADMIN PANEL HELPERS
+      function refreshAdminDropdowns() {
+        const seriesSel = document.getElementById("admTargetSeriesSel");
+        const existingSeries = catalog.filter(x => x.type === "Web Series");
+        seriesSel.innerHTML = `<option value="__new__">+ Create New Web Series</option>` +
+          existingSeries.map(s => `<option value="${s.id}">📺 Add to: ${s.title}</option>`).join("");
+
+        const listBox = document.getElementById("adminCatalogList");
+        listBox.innerHTML = catalog.map((item, idx) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); gap:8px;">
+            <div>
+              <div style="font-size:12px; font-weight:700;">${item.title}</div>
+              <div style="font-size:10px; color:var(--muted);">${item.type} • ${item.lang} • ${item.year}</div>
+            </div>
+            <button type="button" class="btn-danger" data-del-idx="${idx}">Delete</button>
+          </div>
+        `).join("");
+
+        listBox.querySelectorAll("[data-del-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-del-idx"));
+            if (confirm(`Delete "${catalog[idx].title}"?`)) {
+              catalog.splice(idx, 1);
+              persist();
+              renderHomeCatalog();
+              refreshAdminDropdowns();
+            }
+          });
+        });
+      }
+
+      function renderStagedEpisodes() {
+        const box = document.getElementById("stagedEpList");
+        if (!stagedEpisodes.length) {
+          box.textContent = "No episodes queued yet.";
+          return;
+        }
+        box.innerHTML = stagedEpisodes.map((e, i) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface); padding:6px 8px; border-radius:6px; margin-bottom:4px;">
+            <span>${e.season} • Ep ${e.ep} (${e.size} | ${e.duration})</span>
+            <button type="button" class="btn-danger" data-rm-ep="${i}">✕</button>
+          </div>
+        `).join("");
+        box.querySelectorAll("[data-rm-ep]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            stagedEpisodes.splice(Number(btn.getAttribute("data-rm-ep")), 1);
+            renderStagedEpisodes();
+          });
+        });
+      }
+
       // Bind Global Events
       document.querySelectorAll("#bottomBar .tab-btn").forEach(btn => {
         btn.addEventListener("click", () => switchPage(btn.getAttribute("data-page")));
@@ -1784,13 +1994,17 @@
         renderCommentsList();
       });
 
-      // Admin Modal
-      document.getElementById("openAdminBtn").addEventListener("click", () => document.getElementById("adminModal").classList.add("active"));
+      // Admin Modal Interactions
+      document.getElementById("openAdminBtn").addEventListener("click", () => {
+        refreshAdminDropdowns();
+        document.getElementById("adminModal").classList.add("active");
+      });
       document.getElementById("closeAdminBtn").addEventListener("click", () => document.getElementById("adminModal").classList.remove("active"));
       document.getElementById("adminLoginBtn").addEventListener("click", () => {
         if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
           document.getElementById("adminAuthBox").style.display = "none";
           document.getElementById("adminPanelBody").style.display = "block";
+          refreshAdminDropdowns();
         } else {
           alert("Wrong password!");
         }
@@ -1800,94 +2014,149 @@
         const isSeries = document.getElementById("admContentType").value === "Web Series";
         document.getElementById("admMovieBox").style.display = isSeries ? "none" : "block";
         document.getElementById("admSeriesBox").style.display = isSeries ? "block" : "none";
+        document.getElementById("admExistingSeriesWrap").style.display = isSeries ? "block" : "none";
+        if (!isSeries) document.getElementById("admNewMetaWrap").style.display = "block";
+      });
+
+      document.getElementById("admTargetSeriesSel").addEventListener("change", e => {
+        const isNew = e.target.value === "__new__";
+        document.getElementById("admNewMetaWrap").style.display = isNew ? "block" : "none";
+      });
+
+      document.getElementById("admPosterPresetSel").addEventListener("change", e => {
+        document.getElementById("admContentPoster").style.display = e.target.value === "custom" ? "block" : "none";
+      });
+
+      document.getElementById("stageEpBtn").addEventListener("click", () => {
+        const season = document.getElementById("admSeasonSel").value;
+        const ep = document.getElementById("admEpNumSel").value;
+        const size = document.getElementById("admEpSizeSel").value;
+        const duration = document.getElementById("admEpDurSel").value;
+        const url = document.getElementById("admEpUrlInp").value.trim() || SAMPLE_STREAM;
+        const sNum = season.replace(/\D/g, "").padStart(2, "0") || "01";
+
+        stagedEpisodes.push({
+          season,
+          ep,
+          code: `S${sNum} E${ep}`,
+          size,
+          duration,
+          url
+        });
+
+        // Auto-advance episode dropdown to next number for convenience
+        const epSel = document.getElementById("admEpNumSel");
+        if (epSel.selectedIndex + 1 < epSel.options.length) {
+          epSel.selectedIndex += 1;
+        }
+        document.getElementById("admEpUrlInp").value = "";
+        renderStagedEpisodes();
       });
 
       document.getElementById("addContentBtn").addEventListener("click", () => {
         const type = document.getElementById("admContentType").value;
-        const title = document.getElementById("admContentTitle").value.trim();
-        const poster = document.getElementById("admContentPoster").value.trim() || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80";
-        const year = document.getElementById("admContentYear").value.trim() || "2026";
-        const rating = document.getElementById("admContentRating").value.trim() || "8.2";
         const comingSoon = document.getElementById("admComingFlag").value === "yes";
-        if (!title) return alert("Enter title!");
+        const lang = document.getElementById("admLangSel").value;
+        const genre = document.getElementById("admGenreSel").value;
+        const year = document.getElementById("admYearSel").value;
+        const rating = document.getElementById("admRatingSel").value;
+        const presetVal = document.getElementById("admPosterPresetSel").value;
+        const poster = presetVal === "custom"
+          ? (document.getElementById("admContentPoster").value.trim() || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80")
+          : presetVal;
 
         if (type === "Web Series") {
-          const seasonName = document.getElementById("admSeasonLabel").value.trim() || "Season 01";
-          const lines = document.getElementById("admEpisodesInput").value.trim().split("\n").filter(Boolean);
-          const eps = lines.map((line, i) => {
-            const p = line.split("|").map(s => s.trim());
-            const num = String(i + 1).padStart(2, "0");
-            return {
-              ep: num,
-              code: `S${seasonName.replace(/\D/g, "").padStart(2, "0") || "01"} E${num}`,
-              url: p[0] || SAMPLE_STREAM,
-              size: p[1] || "120MB",
-              duration: p[2] || "30:00"
-            };
-          });
-          let existing = catalog.find(x => x.title.toLowerCase() === title.toLowerCase() && x.type === "Web Series");
-          if (existing) {
-            existing.seasons = existing.seasons || {};
-            existing.seasons[seasonName] = eps;
+          if (!stagedEpisodes.length) {
+            // Auto-stage current selection if user forgot to press "+ Add Selected Episode"
+            document.getElementById("stageEpBtn").click();
+          }
+          const targetId = document.getElementById("admTargetSeriesSel").value;
+          if (targetId !== "__new__") {
+            const existing = catalog.find(x => x.id === targetId);
+            if (existing) {
+              existing.seasons = existing.seasons || {};
+              stagedEpisodes.forEach(item => {
+                existing.seasons[item.season] = existing.seasons[item.season] || [];
+                existing.seasons[item.season].push({
+                  ep: item.ep,
+                  code: item.code,
+                  size: item.size,
+                  duration: item.duration,
+                  url: item.url
+                });
+              });
+            }
           } else {
+            const title = document.getElementById("admContentTitle").value.trim();
+            if (!title) return alert("Enter Web Series Title!");
+            const seasonsMap = {};
+            stagedEpisodes.forEach(item => {
+              seasonsMap[item.season] = seasonsMap[item.season] || [];
+              seasonsMap[item.season].push({
+                ep: item.ep,
+                code: item.code,
+                size: item.size,
+                duration: item.duration,
+                url: item.url
+              });
+            });
             catalog.unshift({
               id: "ws-" + Date.now(),
               title,
               type: "Web Series",
-              genre: "Action",
-              lang: "Hindi",
+              genre,
+              lang,
               year,
-              metaText: year,
+              metaText: `${year} | ${lang} | ${genre}`,
               rating,
               comingSoon,
               uploader: "MovieFather BD",
               poster,
               backdrop: poster,
               qualities: ["480P", "1080P"],
-              seasons: { [seasonName]: eps },
+              seasons: seasonsMap,
               comments: []
             });
           }
+          stagedEpisodes = [];
+          renderStagedEpisodes();
         } else {
-          const variants = [];
-          ["480P", "1080P", "2160P"].forEach((q, idx) => {
-            const inpId = idx === 0 ? "adm480Url" : idx === 1 ? "adm1080Url" : "adm2160Url";
-            const raw = document.getElementById(inpId).value.trim();
-            if (raw) {
-              const p = raw.split("|").map(s => s.trim());
-              variants.push({
-                label: `${q} ${title}`,
-                quality: q,
-                url: p[0] || SAMPLE_STREAM,
-                size: p[1] || (q === "480P" ? "472.2MB" : q === "1080P" ? "1.1GB" : "8.4GB"),
-                duration: "02:15:00"
-              });
-            }
-          });
-          if (!variants.length) {
-            variants.push({ label: `1080P ${title}`, quality: "1080P", url: SAMPLE_STREAM, size: "1.2GB", duration: "02:10:00" });
-          }
+          const title = document.getElementById("admContentTitle").value.trim();
+          if (!title) return alert("Enter Movie Title!");
+          const q1 = document.getElementById("admMQual1").value;
+          const s1 = document.getElementById("admMSize1").value;
+          const u1 = document.getElementById("adm480Url").value.trim() || SAMPLE_STREAM;
+
+          const q2 = document.getElementById("admMQual2").value;
+          const s2 = document.getElementById("admMSize2").value;
+          const u2 = document.getElementById("adm1080Url").value.trim() || SAMPLE_STREAM;
+
           catalog.unshift({
             id: "mv-" + Date.now(),
             title,
             type: "Movie",
-            genre: "Action",
-            lang: "Hindi",
+            genre,
+            lang,
             year,
-            metaText: year,
+            metaText: `${year} | ${lang} | ${genre}`,
             rating,
             comingSoon,
             uploader: "MovieFather BD",
             poster,
             backdrop: poster,
-            variants,
+            variants: [
+              { label: `${q1} ${title}`, quality: q1, size: s1, duration: "02:15:00", url: u1 },
+              { label: `${q2} ${title}`, quality: q2, size: s2, duration: "02:15:00", url: u2 }
+            ],
             comments: []
           });
         }
 
+        document.getElementById("admContentTitle").value = "";
         persist();
         renderHomeCatalog();
-        alert("Saved!");
+        refreshAdminDropdowns();
+        alert("Saved & Published!");
       });
 
       document.getElementById("fbPushBtn").addEventListener("click", async () => {
@@ -1911,6 +2180,7 @@
             catalog = data;
             persist();
             renderHomeCatalog();
+            refreshAdminDropdowns();
             alert("Synced from Firebase!");
           }
         } catch (e) {
