@@ -40,20 +40,23 @@
       padding: 10px 14px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
     }
     .logo-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
       background: linear-gradient(135deg, #22c55e, #059669);
       color: #041b0e;
       font-weight: 900;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      font-size: 12px;
+      padding: 5px 7px;
+      border-radius: 7px;
     }
     .search-wrap {
       flex: 1;
@@ -63,7 +66,7 @@
       padding: 7px 12px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .search-wrap input {
       width: 100%;
@@ -73,16 +76,15 @@
       font-size: 13px;
       outline: none;
     }
-    .filter-icon-btn {
+    .lang-dd {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 7px 11px;
-      font-size: 12px;
+      padding: 7px 10px;
+      font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      outline: none;
     }
 
     /* Category Pills */
@@ -114,13 +116,12 @@
     /* Featured Hero */
     .hero-card {
       position: relative;
-      margin: 6px 14px 14px;
+      margin: 6px 14px 16px;
       border-radius: 14px;
       overflow: hidden;
       aspect-ratio: 16 / 9;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      cursor: pointer;
     }
     .hero-card img {
       width: 100%;
@@ -131,7 +132,7 @@
     .hero-grad {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(11,13,16,0.95) 8%, rgba(11,13,16,0.15) 65%, transparent);
+      background: linear-gradient(to top, rgba(11,13,16,0.96) 10%, rgba(11,13,16,0.2) 65%, transparent);
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -148,17 +149,38 @@
       margin-bottom: 5px;
     }
     .hero-title { font-size: 18px; font-weight: 800; }
-    .hero-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .hero-meta { font-size: 12px; color: var(--muted); margin-top: 2px; margin-bottom: 10px; }
+    .hero-btns { display: flex; gap: 8px; }
+    .hero-play-btn {
+      background: var(--emerald-mint);
+      color: #052e16;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hero-dl-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
     /* Sections & Grids */
     .sec-header {
-      padding: 6px 14px 10px;
+      padding: 4px 14px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .sec-title { font-size: 16px; font-weight: 800; }
-    .sec-sub { font-size: 12px; color: var(--muted); }
+    .sec-title { font-size: 15px; font-weight: 800; }
+    .sec-sub { font-size: 11px; color: var(--muted); }
 
     .poster-grid {
       display: grid;
@@ -211,8 +233,25 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .book-btn {
+      margin-top: 5px;
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--emerald-mint);
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .book-btn.booked {
+      background: var(--emerald-dark);
+      border-color: var(--emerald);
+      color: #fff;
+    }
 
-    /* Detail View */
+    /* Detail & Full Video Player */
     .detail-screen {
       display: none;
       min-height: calc(100vh - 64px);
@@ -226,29 +265,31 @@
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
+      overflow: hidden;
     }
-    .player-stage img, .player-stage video {
+    .player-stage video {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #000;
       display: block;
     }
     .player-top {
       position: absolute;
       top: 0; left: 0; right: 0;
-      padding: 10px 12px;
+      padding: 8px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent);
-      z-index: 4;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+      z-index: 6;
     }
     .icon-circle {
       background: rgba(0,0,0,0.55);
-      border: 1px solid rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.2);
       color: #fff;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       font-size: 16px;
       display: flex;
@@ -256,25 +297,63 @@
       justify-content: center;
       cursor: pointer;
     }
-    .player-mini-actions { display: flex; gap: 10px; font-size: 11px; color: #fff; }
+    .player-top-tools {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .player-pill-ctrl {
+      background: rgba(0,0,0,0.65);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .subtitle-overlay {
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.72);
+      color: #fff;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      pointer-events: none;
+      text-align: center;
+      max-width: 88%;
+      z-index: 5;
+      display: none;
+    }
     .player-bottom {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      padding: 8px 12px;
-      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      padding: 8px 10px;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 11px;
+      z-index: 6;
     }
-    .seek-track {
+    .p-ctrl-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .seek-slider {
       flex: 1;
-      height: 3px;
-      background: rgba(255,255,255,0.28);
-      border-radius: 2px;
-      overflow: hidden;
+      accent-color: var(--emerald-mint);
+      height: 4px;
+      cursor: pointer;
     }
-    .seek-fill { width: 12%; height: 100%; background: #fff; }
 
     .detail-content { padding: 14px; }
     .detail-heading-line { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
@@ -436,7 +515,7 @@
     .float-dl-pill.series { background: var(--emerald-mint); color: #052e16; }
     .float-dl-pill.movie { background: var(--cream); color: #2a1d06; }
 
-    /* Download Sheet Modal (Matches Screenshots 43002 & 43001) */
+    /* Download Sheet Modal */
     .sheet-backdrop {
       display: none;
       position: fixed;
@@ -577,7 +656,7 @@
       cursor: pointer;
     }
 
-    /* Bottom Nav (Home, Downloads, Me) */
+    /* Bottom Nav (হোম, ডাউনলোডস, মি) */
     .bottom-bar {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -640,12 +719,19 @@
 
   <!-- Top Bar -->
   <header class="topbar" id="topHeader">
-    <div class="logo-mark">MF</div>
+    <div class="brand-pill">
+      <span class="logo-mark">MF</span>
+      <span>MovieFather</span>
+    </div>
     <div class="search-wrap">
       <span>🔍</span>
       <input type="text" id="searchBox" placeholder="Search Movie / Web Series..." />
     </div>
-    <button type="button" class="filter-icon-btn" id="openFilterBtn">⚙ Filter</button>
+    <select class="lang-dd" id="uiLangSel">
+      <option value="en">EN</option>
+      <option value="bn">বাংলা</option>
+      <option value="hi">हिन्दी</option>
+    </select>
   </header>
 
   <!-- HOME PAGE -->
@@ -654,6 +740,8 @@
       <button type="button" class="cat-pill active" data-filter="All">All</button>
       <button type="button" class="cat-pill" data-filter="Movie">Movies</button>
       <button type="button" class="cat-pill" data-filter="Web Series">Web Series</button>
+      <button type="button" class="cat-pill" data-filter="Action">Action & Thriller</button>
+      <button type="button" class="cat-pill" data-filter="Fantasy">Fantasy & K-Drama</button>
       <button type="button" class="cat-pill" data-filter="Hindi">Hindi</button>
       <button type="button" class="cat-pill" data-filter="Bangla">Bangla</button>
     </div>
@@ -661,40 +749,58 @@
     <div class="hero-card" id="heroBanner">
       <img id="heroImg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80" alt="Featured" />
       <div class="hero-grad">
-        <span class="hero-badge">TRENDING</span>
+        <span class="hero-badge">POPULAR</span>
         <div class="hero-title" id="heroTitle">Farzi [Hindi]</div>
         <div class="hero-meta" id="heroMeta">2023 • Crime • Web Series</div>
+        <div class="hero-btns">
+          <button type="button" class="hero-play-btn" id="heroPlayBtn">▶ Play Now</button>
+          <button type="button" class="hero-dl-btn" id="heroDlBtn">⬇ Download</button>
+        </div>
       </div>
     </div>
 
     <div class="sec-header">
-      <span class="sec-title" id="secMoviesTitle">Trending Movies</span>
+      <span class="sec-title">Popular Movies</span>
       <span class="sec-sub" id="moviesCount"></span>
     </div>
     <div class="poster-grid" id="moviesGrid"></div>
 
     <div class="sec-header">
-      <span class="sec-title" id="secSeriesTitle">Trending Web Series</span>
+      <span class="sec-title">Popular Web Series</span>
       <span class="sec-sub" id="seriesCount"></span>
     </div>
     <div class="poster-grid" id="seriesGrid"></div>
+
+    <div class="sec-header">
+      <span class="sec-title">Coming Soon</span>
+      <span class="sec-sub" id="comingCount"></span>
+    </div>
+    <div class="poster-grid" id="comingGrid"></div>
   </main>
 
-  <!-- DETAIL SCREEN (Movie & Web Series) -->
+  <!-- DETAIL & VIDEO PLAYER SCREEN -->
   <section id="detailScreen" class="detail-screen">
-    <div class="player-stage">
+    <div class="player-stage" id="playerStage">
       <div class="player-top">
         <button type="button" class="icon-circle" id="detailBackBtn">‹</button>
-        <div class="player-mini-actions">
-          <span>📺 TV</span>
-          <span>❓ Help</span>
+        <div class="player-top-tools">
+          <button type="button" class="player-pill-ctrl" id="pSpeedBtn">1.0x</button>
+          <button type="button" class="player-pill-ctrl" id="pQualBtn">1080P</button>
+          <button type="button" class="player-pill-ctrl" id="pSubBtn">CC: Off</button>
+          <button type="button" class="player-pill-ctrl" id="pNextEpBtn" style="display:none;">Next Ep ⏭</button>
         </div>
       </div>
-      <img id="detailCover" src="" alt="Cover" />
+
+      <video id="htmlVideoPlayer" playsinline preload="metadata" poster=""></video>
+      <div class="subtitle-overlay" id="subOverlay">[Subtitles Enabled — MovieFather BD]</div>
+
       <div class="player-bottom">
-        <span>▶</span>
-        <div class="seek-track"><div class="seek-fill"></div></div>
-        <span id="detailRuntime">00:02 / 02:27:30</span>
+        <button type="button" class="p-ctrl-btn" id="pPlayPauseBtn">▶</button>
+        <button type="button" class="p-ctrl-btn" id="pRewBtn">-10s</button>
+        <button type="button" class="p-ctrl-btn" id="pFwdBtn">+10s</button>
+        <input type="range" class="seek-slider" id="pSeekBar" min="0" max="100" value="0" />
+        <span id="pTimeText" style="font-size:10px; white-space:nowrap;">00:00 / 00:00</span>
+        <button type="button" class="p-ctrl-btn" id="pFullBtn">⛶</button>
       </div>
     </div>
 
@@ -742,7 +848,7 @@
   <!-- Floating Download Button -->
   <button type="button" id="floatDlBtn" class="float-dl-pill">⬇ Download</button>
 
-  <!-- DOWNLOAD SHEET (Matches 43002.png & 43001.png) -->
+  <!-- DOWNLOAD SHEET -->
   <div id="downloadSheet" class="sheet-backdrop">
     <div class="sheet-panel">
       <div class="sheet-header">
@@ -763,7 +869,7 @@
   <!-- DOWNLOADS TAB PAGE -->
   <section id="downloadsPage" class="page-view">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2>Downloads</h2>
+      <h2>ডাউনলোডস</h2>
       <button type="button" class="btn-dark" id="clearAllDlBtn">Clear All</button>
     </div>
     <div id="downloadsContainer"></div>
@@ -780,42 +886,15 @@
     </div>
 
     <div class="card-box">
-      <div style="font-size:14px; font-weight:700; margin-bottom:8px;">📌 My List (<span id="myListCount">0</span>)</div>
+      <div style="font-size:14px; font-weight:700; margin-bottom:8px;">📌 My Watchlist (<span id="myListCount">0</span>)</div>
       <div id="myListItems" style="font-size:12px; color:var(--muted);">No saved items yet.</div>
     </div>
-  </section>
 
-  <!-- FILTER MODAL -->
-  <div id="filterModal" class="modal-wrap">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>Filter Movies & Web Series</h3>
-        <button type="button" class="btn-dark" id="closeFilterBtn">✕</button>
-      </div>
-      <label style="font-size:12px; color:var(--muted);">Type</label>
-      <select id="filterTypeSel" class="sel">
-        <option value="All">All (Movie & Web Series)</option>
-        <option value="Movie">Movie</option>
-        <option value="Web Series">Web Series</option>
-      </select>
-      <label style="font-size:12px; color:var(--muted);">Language</label>
-      <select id="filterLangSel" class="sel">
-        <option value="All">All Languages</option>
-        <option value="Hindi">Hindi</option>
-        <option value="Bangla">Bangla</option>
-        <option value="English">English</option>
-      </select>
-      <label style="font-size:12px; color:var(--muted);">Year</label>
-      <select id="filterYearSel" class="sel">
-        <option value="All">All Years</option>
-        <option value="2026">2026</option>
-        <option value="2025">2025</option>
-        <option value="2024">2024</option>
-        <option value="2023">2023</option>
-      </select>
-      <button type="button" class="btn-green" id="applyFilterBtn">Apply Filter</button>
+    <div class="card-box">
+      <div style="font-size:14px; font-weight:700; margin-bottom:8px;">🕒 Watch History (<span id="histCount">0</span>)</div>
+      <div id="histItems" style="font-size:12px; color:var(--muted);">No watch history yet.</div>
     </div>
-  </div>
+  </section>
 
   <!-- ADMIN MODAL -->
   <div id="adminModal" class="modal-wrap">
@@ -837,20 +916,24 @@
           <option value="Movie">Movie</option>
           <option value="Web Series">Web Series</option>
         </select>
-        <input type="text" id="admContentTitle" class="inp" placeholder="Title (e.g. Panchayat [Hindi])" />
+        <input type="text" id="admContentTitle" class="inp" placeholder="Title (e.g. Farzi [Hindi])" />
         <input type="text" id="admContentPoster" class="inp" placeholder="Poster Image URL" />
-        <input type="text" id="admContentYear" class="inp" placeholder="Year & Info (e.g. 2024 | India | Comedy)" />
-        <input type="text" id="admContentRating" class="inp" placeholder="Rating (e.g. 8.9)" />
+        <input type="text" id="admContentYear" class="inp" placeholder="Year & Genre (e.g. 2026 | Action)" />
+        <input type="text" id="admContentRating" class="inp" placeholder="Rating (e.g. 8.5)" />
+        <select id="admComingFlag" class="sel">
+          <option value="no">Published (Now Available)</option>
+          <option value="yes">Coming Soon (Bookable)</option>
+        </select>
 
         <div id="admMovieBox">
-          <input type="text" id="adm480Url" class="inp" placeholder="480P Link | Size (e.g. https://... | 472.2MB)" />
-          <input type="text" id="adm1080Url" class="inp" placeholder="1080P Link | Size (e.g. https://... | 1.1GB)" />
-          <input type="text" id="adm2160Url" class="inp" placeholder="2160P Link | Size (e.g. https://... | 8.4GB)" />
+          <input type="text" id="adm480Url" class="inp" placeholder="480P Video/Download Link | Size" />
+          <input type="text" id="adm1080Url" class="inp" placeholder="1080P Video/Download Link | Size" />
+          <input type="text" id="adm2160Url" class="inp" placeholder="2160P Video/Download Link | Size" />
         </div>
 
         <div id="admSeriesBox" style="display:none;">
           <input type="text" id="admSeasonLabel" class="inp" value="Season 01" placeholder="Season (e.g. Season 01 or Season 02)" />
-          <textarea id="admEpisodesInput" class="inp" rows="4" placeholder="Each line: URL | Size | Duration (e.g. https://.../e1.mp4 | 106.0MB | 35:16)"></textarea>
+          <textarea id="admEpisodesInput" class="inp" rows="4" placeholder="Each line: Video URL | Size | Duration"></textarea>
         </div>
 
         <button type="button" class="btn-green" id="addContentBtn">Save to Catalog</button>
@@ -858,20 +941,20 @@
     </div>
   </div>
 
-  <!-- BOTTOM BAR (Home, Downloads, Me) -->
+  <!-- BOTTOM BAR (হোম, ডাউনলোডস, মি) -->
   <nav class="bottom-bar" id="bottomBar">
     <button type="button" class="tab-btn active" data-page="home" id="tab-home">
       <span>🏠</span>
-      <span>Home</span>
+      <span>হোম</span>
     </button>
     <button type="button" class="tab-btn" data-page="downloads" id="tab-downloads">
       <span>📥</span>
-      <span>Downloads</span>
+      <span>ডাউনলোডস</span>
       <span class="tab-badge" id="dlCountBadge">0</span>
     </button>
     <button type="button" class="tab-btn" data-page="me" id="tab-me">
       <span>👤</span>
-      <span>Me</span>
+      <span>মি</span>
     </button>
   </nav>
 
@@ -879,61 +962,62 @@
     (function () {
       const FIREBASE_DB_URL = "https://moviefather-bd-default-rtdb.firebaseio.com";
       const ADMIN_PASS = "admin123";
+      const SAMPLE_STREAM = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
 
       const initialCatalog = [
         {
           id: "panchayat-hindi",
           title: "Panchayat [Hindi]",
           type: "Web Series",
+          genre: "Comedy",
           lang: "Hindi",
           year: "2024",
           metaText: "2024 | India | Comedy",
           rating: "9.0",
           uploader: "Maria Musa Mabintshi etc.",
-          runtime: "00:00 / 35:16",
           poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80",
           backdrop: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=900&q=80",
-          plot: "Comedy drama series following an engineering graduate who joins as a panchayat secretary in a remote village.",
+          plot: "Comedy drama series about an engineering graduate working in a remote village panchayat.",
           qualities: ["480P", "1080P"],
           seasons: {
             "Season 01": [
-              { ep: "01", code: "S01 E01", size: "106.0MB", duration: "35:16", url: "https://example.com/panchayat-s01e01.mp4" },
-              { ep: "02", code: "S01 E02", size: "103.2MB", duration: "32:56", url: "https://example.com/panchayat-s01e02.mp4" },
-              { ep: "03", code: "S01 E03", size: "96.7MB", duration: "30:11", url: "https://example.com/panchayat-s01e03.mp4" },
-              { ep: "04", code: "S01 E04", size: "75.4MB", duration: "24:43", url: "https://example.com/panchayat-s01e04.mp4" },
-              { ep: "05", code: "S01 E05", size: "103.7MB", duration: "33:11", url: "https://example.com/panchayat-s01e05.mp4" },
-              { ep: "06", code: "S01 E06", size: "70.5MB", duration: "23:10", url: "https://example.com/panchayat-s01e06.mp4" }
+              { ep: "01", code: "S01 E01", size: "106.0MB", duration: "35:16", url: SAMPLE_STREAM },
+              { ep: "02", code: "S01 E02", size: "103.2MB", duration: "32:56", url: SAMPLE_STREAM },
+              { ep: "03", code: "S01 E03", size: "96.7MB", duration: "30:11", url: SAMPLE_STREAM },
+              { ep: "04", code: "S01 E04", size: "75.4MB", duration: "24:43", url: SAMPLE_STREAM },
+              { ep: "05", code: "S01 E05", size: "103.7MB", duration: "33:11", url: SAMPLE_STREAM },
+              { ep: "06", code: "S01 E06", size: "70.5MB", duration: "23:10", url: SAMPLE_STREAM }
             ],
             "Season 02": [
-              { ep: "01", code: "S02 E01", size: "112.4MB", duration: "36:40", url: "https://example.com/panchayat-s02e01.mp4" },
-              { ep: "02", code: "S02 E02", size: "108.0MB", duration: "34:18", url: "https://example.com/panchayat-s02e02.mp4" }
+              { ep: "01", code: "S02 E01", size: "112.4MB", duration: "36:40", url: SAMPLE_STREAM },
+              { ep: "02", code: "S02 E02", size: "108.0MB", duration: "34:18", url: SAMPLE_STREAM }
             ]
           },
-          comments: [{ user: "Rabbi", text: "Season 01 and Season 02 episodes are super smooth!" }]
+          comments: [{ user: "Rabbi", text: "Video player & episode list working smoothly!" }]
         },
         {
           id: "farzi-hindi",
           title: "Farzi [Hindi]",
           type: "Web Series",
+          genre: "Action",
           lang: "Hindi",
           year: "2023",
           metaText: "2023 | India | Crime",
           rating: "8.3",
           uploader: "binod etc.",
-          runtime: "00:02 / 1:00:24",
           poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80",
           backdrop: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80",
-          plot: "An artist pulls off the ultimate con by creating intricate counterfeit currency.",
+          plot: "A disillusioned artist gets pulled into the high-stakes world of counterfeiting.",
           qualities: ["480P", "1080P"],
           seasons: {
             "Season 01": [
-              { ep: "01", code: "S01 E01", size: "420MB", duration: "58:10", url: "https://example.com/farzi-s01e01.mp4" },
-              { ep: "02", code: "S01 E02", size: "410MB", duration: "55:20", url: "https://example.com/farzi-s01e02.mp4" },
-              { ep: "03", code: "S01 E03", size: "445MB", duration: "61:05", url: "https://example.com/farzi-s01e03.mp4" },
-              { ep: "04", code: "S01 E04", size: "430MB", duration: "59:00", url: "https://example.com/farzi-s01e04.mp4" }
+              { ep: "01", code: "S01 E01", size: "420MB", duration: "58:10", url: SAMPLE_STREAM },
+              { ep: "02", code: "S01 E02", size: "410MB", duration: "55:20", url: SAMPLE_STREAM },
+              { ep: "03", code: "S01 E03", size: "445MB", duration: "61:05", url: SAMPLE_STREAM },
+              { ep: "04", code: "S01 E04", size: "430MB", duration: "59:00", url: SAMPLE_STREAM }
             ],
             "Season 02": [
-              { ep: "01", code: "S02 E01", size: "450MB", duration: "60:12", url: "https://example.com/farzi-s02e01.mp4" }
+              { ep: "01", code: "S02 E01", size: "450MB", duration: "60:12", url: SAMPLE_STREAM }
             ]
           },
           comments: []
@@ -942,62 +1026,91 @@
           id: "scene-hindi",
           title: "Scene [Hindi]",
           type: "Movie",
+          genre: "Action",
           lang: "Hindi",
           year: "2026",
           metaText: "2026 | India | Action",
           rating: "8.1",
           uploader: "Ceranora",
-          runtime: "1:22:19 / 02:27:30",
           poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500&q=80",
           backdrop: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=80",
-          plot: "High-octane action thriller movie available in 480P, 1080P, and 2160P.",
+          plot: "Action thriller movie available in 480P, 1080P, and 2160P.",
           variants: [
-            { label: "480P Scene [Hindi]", quality: "480P", size: "472.2MB", duration: "02:27:30", url: "https://example.com/scene-480p.mp4" },
-            { label: "1080P Scene [Hindi]", quality: "1080P", size: "1.1GB", duration: "02:27:30", url: "https://example.com/scene-1080p.mp4" },
-            { label: "2160P Scene [Hindi]", quality: "2160P", size: "8.4GB", duration: "02:27:30", url: "https://example.com/scene-2160p.mp4" }
+            { label: "480P Scene [Hindi]", quality: "480P", size: "472.2MB", duration: "02:27:30", url: SAMPLE_STREAM },
+            { label: "1080P Scene [Hindi]", quality: "1080P", size: "1.1GB", duration: "02:27:30", url: SAMPLE_STREAM },
+            { label: "2160P Scene [Hindi]", quality: "2160P", size: "8.4GB", duration: "02:27:30", url: SAMPLE_STREAM }
           ],
           comments: []
         },
         {
-          id: "drishyam-hindi",
-          title: "Drishyam: The Conclusion [Hindi]",
-          type: "Movie",
+          id: "reborn-rich-kdrama",
+          title: "Reborn Rich [Hindi Dub]",
+          type: "Web Series",
+          genre: "Fantasy",
           lang: "Hindi",
-          year: "2026",
-          metaText: "2026 | India | Thriller",
-          rating: "8.6",
+          year: "2022",
+          metaText: "2022 | Korea | Fantasy • Revenge",
+          rating: "8.8",
           uploader: "MovieFather BD",
-          runtime: "00:00 / 02:22:00",
+          poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80",
+          backdrop: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=80",
+          plot: "A loyal employee is reborn as the youngest son of the chaebol family that betrayed him.",
+          qualities: ["480P", "1080P"],
+          seasons: {
+            "Season 01": [
+              { ep: "01", code: "S01 E01", size: "380MB", duration: "62:00", url: SAMPLE_STREAM },
+              { ep: "02", code: "S01 E02", size: "390MB", duration: "64:15", url: SAMPLE_STREAM }
+            ]
+          },
+          comments: []
+        },
+        {
+          id: "coming-shadow-2026",
+          title: "Blade Runner 2099",
+          type: "Movie",
+          genre: "Action",
+          lang: "English",
+          year: "2026",
+          metaText: "Dec 24 • Sci-Fi • Action",
+          rating: "8.9",
+          uploader: "MovieFather BD",
+          comingSoon: true,
+          bookedCount: 2450,
           poster: "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80",
           backdrop: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=900&q=80",
-          plot: "Suspense thriller continuation.",
+          plot: "Upcoming sci-fi feature film on MovieFather BD.",
           variants: [
-            { label: "480P Drishyam [Hindi]", quality: "480P", size: "520MB", duration: "02:22:00", url: "https://example.com/drishyam-480p.mp4" },
-            { label: "1080P Drishyam [Hindi]", quality: "1080P", size: "1.4GB", duration: "02:22:00", url: "https://example.com/drishyam-1080p.mp4" }
+            { label: "1080P Blade Runner 2099", quality: "1080P", size: "1.4GB", duration: "02:18:00", url: SAMPLE_STREAM }
           ],
           comments: []
         }
       ];
 
-      let catalog = JSON.parse(localStorage.getItem("mf_v4_catalog") || "null") || initialCatalog;
-      let downloads = JSON.parse(localStorage.getItem("mf_v4_downloads") || "[]");
-      let myList = JSON.parse(localStorage.getItem("mf_v4_mylist") || "[]");
+      let catalog = JSON.parse(localStorage.getItem("mf_v6_catalog") || "null") || initialCatalog;
+      let downloads = JSON.parse(localStorage.getItem("mf_v6_downloads") || "[]");
+      let myList = JSON.parse(localStorage.getItem("mf_v6_mylist") || "[]");
+      let bookedIds = JSON.parse(localStorage.getItem("mf_v6_booked") || "[]");
+      let watchHistory = JSON.parse(localStorage.getItem("mf_v6_history") || "[]");
 
       let activeQuickFilter = "All";
-      let filters = { type: "All", lang: "All", year: "All" };
-
       let currentItem = null;
       let currentSeason = "Season 01";
       let currentQuality = "480P";
       let selectedEpIdx = 0;
-
-      // Sheet selection state
       let sheetCheckedKeys = new Set();
 
+      const speeds = [0.5, 1.0, 1.25, 1.5, 2.0];
+      let speedIdx = 1;
+      let subEnabled = false;
+
+      const vid = document.getElementById("htmlVideoPlayer");
+
       function persist() {
-        localStorage.setItem("mf_v4_catalog", JSON.stringify(catalog));
-        localStorage.setItem("mf_v4_downloads", JSON.stringify(downloads));
-        localStorage.setItem("mf_v4_mylist", JSON.stringify(myList));
+        localStorage.setItem("mf_v6_catalog", JSON.stringify(catalog));
+        localStorage.setItem("mf_v6_downloads", JSON.stringify(downloads));
+        localStorage.setItem("mf_v6_mylist", JSON.stringify(myList));
+        localStorage.setItem("mf_v6_booked", JSON.stringify(bookedIds));
+        localStorage.setItem("mf_v6_history", JSON.stringify(watchHistory));
         updateBadge();
       }
 
@@ -1006,9 +1119,18 @@
         badge.style.display = downloads.length > 0 ? "inline-block" : "none";
         badge.textContent = downloads.length;
         document.getElementById("myListCount").textContent = myList.length;
+        document.getElementById("histCount").textContent = watchHistory.length;
+      }
+
+      function formatTime(sec) {
+        if (!isFinite(sec)) return "00:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       }
 
       function switchPage(pageName) {
+        vid.pause();
         document.getElementById("detailScreen").classList.remove("active");
         document.getElementById("floatDlBtn").style.display = "none";
         document.getElementById("topHeader").style.display = "flex";
@@ -1038,12 +1160,10 @@
           const matchQuick =
             activeQuickFilter === "All" ||
             item.type === activeQuickFilter ||
-            item.lang === activeQuickFilter;
-          const matchType = filters.type === "All" || item.type === filters.type;
-          const matchLang = filters.lang === "All" || item.lang === filters.lang;
-          const matchYear = filters.year === "All" || String(item.year || "") === filters.year;
+            item.lang === activeQuickFilter ||
+            item.genre === activeQuickFilter;
           const matchQuery = !q || (item.title || "").toLowerCase().includes(q);
-          return matchQuick && matchType && matchLang && matchYear && matchQuery;
+          return matchQuick && matchQuery;
         });
 
         const featured = filtered[0] || catalog[0];
@@ -1051,50 +1171,93 @@
           document.getElementById("heroImg").src = featured.backdrop || featured.poster;
           document.getElementById("heroTitle").textContent = featured.title;
           document.getElementById("heroMeta").textContent = `${featured.metaText || featured.year || ""} • ${featured.type}`;
-          document.getElementById("heroBanner").onclick = () => openDetailScreen(featured.id);
+          document.getElementById("heroPlayBtn").onclick = () => openDetailScreen(featured.id, true);
+          document.getElementById("heroDlBtn").onclick = () => {
+            openDetailScreen(featured.id, false);
+            openDownloadSheet(false);
+          };
         }
 
-        const movies = filtered.filter(x => x.type === "Movie");
-        const series = filtered.filter(x => x.type === "Web Series");
+        const movies = filtered.filter(x => x.type === "Movie" && !x.comingSoon);
+        const series = filtered.filter(x => x.type === "Web Series" && !x.comingSoon);
+        const coming = filtered.filter(x => Boolean(x.comingSoon));
 
         document.getElementById("moviesCount").textContent = `${movies.length} Movies`;
         document.getElementById("seriesCount").textContent = `${series.length} Web Series`;
+        document.getElementById("comingCount").textContent = `${coming.length} Titles`;
 
-        document.getElementById("moviesGrid").innerHTML = renderCardsHtml(movies);
-        document.getElementById("seriesGrid").innerHTML = renderCardsHtml(series);
+        document.getElementById("moviesGrid").innerHTML = renderCardsHtml(movies, false);
+        document.getElementById("seriesGrid").innerHTML = renderCardsHtml(series, false);
+        document.getElementById("comingGrid").innerHTML = renderCardsHtml(coming, true);
 
         document.querySelectorAll("#homePage .movie-card").forEach(card => {
-          card.addEventListener("click", () => openDetailScreen(card.getAttribute("data-id")));
+          card.addEventListener("click", e => {
+            if (e.target.classList.contains("book-btn")) return;
+            openDetailScreen(card.getAttribute("data-id"), false);
+          });
+        });
+
+        document.querySelectorAll("#homePage .book-btn").forEach(btn => {
+          btn.addEventListener("click", e => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-id");
+            const idx = bookedIds.indexOf(id);
+            if (idx > -1) bookedIds.splice(idx, 1);
+            else bookedIds.push(id);
+            persist();
+            renderHomeCatalog();
+          });
         });
       }
 
-      function renderCardsHtml(list) {
+      function renderCardsHtml(list, isComing) {
         if (!list.length) {
-          return `<div style="grid-column:span 3; font-size:12px; color:var(--muted); padding:10px 0;">No items found.</div>`;
+          return `<div style="grid-column:span 3; font-size:12px; color:var(--muted); padding:8px 0;">No items found.</div>`;
         }
-        return list.map(item => `
-          <div class="movie-card" data-id="${item.id}">
-            <div class="poster-box">
-              <img src="${item.poster}" alt="${item.title}" />
-              <span class="tag-top-right">${item.lang || "Hindi"}</span>
-              <span class="tag-bottom-left">${item.type === "Web Series" ? "SERIES" : "MOVIE"}</span>
+        return list.map(item => {
+          const isBooked = bookedIds.includes(item.id);
+          const count = (item.bookedCount || 1200) + (isBooked ? 1 : 0);
+          return `
+            <div class="movie-card" data-id="${item.id}">
+              <div class="poster-box">
+                <img src="${item.poster}" alt="${item.title}" />
+                <span class="tag-top-right">${item.lang || "Hindi"}</span>
+                <span class="tag-bottom-left">${item.type === "Web Series" ? "SERIES" : "MOVIE"}</span>
+              </div>
+              <div class="card-name">${item.title}</div>
+              ${isComing ? `<button type="button" class="book-btn ${isBooked ? "booked" : ""}" data-id="${item.id}">${isBooked ? "✓ Booked" : "+ Book"} (${count})</button>` : ""}
             </div>
-            <div class="card-name">${item.title}</div>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
-      function openDetailScreen(id) {
+      function loadStreamIntoPlayer(url, autoPlay = false) {
+        vid.src = url || SAMPLE_STREAM;
+        vid.poster = (currentItem && (currentItem.backdrop || currentItem.poster)) || "";
+        document.getElementById("pSeekBar").value = 0;
+        if (autoPlay) {
+          vid.play().then(() => {
+            document.getElementById("pPlayPauseBtn").textContent = "❚❚";
+          }).catch(() => {});
+        } else {
+          document.getElementById("pPlayPauseBtn").textContent = "▶";
+        }
+      }
+
+      function openDetailScreen(id, autoPlay = false) {
         currentItem = catalog.find(x => x.id === id);
         if (!currentItem) return;
+
+        if (!watchHistory.includes(currentItem.id)) {
+          watchHistory.unshift(currentItem.id);
+          persist();
+        }
 
         ["homePage", "downloadsPage", "mePage"].forEach(p => document.getElementById(p).classList.remove("active"));
         document.getElementById("topHeader").style.display = "none";
         document.getElementById("detailScreen").classList.add("active");
 
-        document.getElementById("detailCover").src = currentItem.backdrop || currentItem.poster;
         document.getElementById("detailName").textContent = currentItem.title;
-        document.getElementById("detailRuntime").textContent = currentItem.runtime || "00:02 / 01:45:00";
         document.getElementById("detailPlot").textContent = currentItem.plot || "";
         document.getElementById("detailPlot").style.display = "none";
         document.getElementById("uploaderLabel").textContent = `Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ`;
@@ -1116,6 +1279,7 @@
 
         const floatBtn = document.getElementById("floatDlBtn");
         floatBtn.style.display = "block";
+        document.getElementById("pNextEpBtn").style.display = isSeries ? "inline-block" : "none";
 
         if (isSeries) {
           floatBtn.className = "float-dl-pill series";
@@ -1123,28 +1287,33 @@
           currentSeason = seasonNames[0] || "Season 01";
           currentQuality = (currentItem.qualities && currentItem.qualities[0]) || "480P";
           selectedEpIdx = 0;
+          document.getElementById("pQualBtn").textContent = currentQuality;
+          const firstEp = (currentItem.seasons[currentSeason] || [])[0];
+          loadStreamIntoPlayer(firstEp ? firstEp.url : SAMPLE_STREAM, autoPlay);
           renderSeriesDetailBlock();
         } else {
           floatBtn.className = "float-dl-pill movie";
-          const firstVar = (currentItem.variants && currentItem.variants[0]) || { size: "1.1GB" };
+          const firstVar = (currentItem.variants && currentItem.variants[0]) || { quality: "1080P", size: "1.1GB", url: SAMPLE_STREAM };
+          currentQuality = firstVar.quality || "1080P";
+          document.getElementById("pQualBtn").textContent = currentQuality;
           floatBtn.textContent = `⬇ Download · ${firstVar.size}`;
+          loadStreamIntoPlayer(firstVar.url, autoPlay);
           document.getElementById("dynamicResources").innerHTML = `
             <div class="controls-row">
-              <select class="dd-select" id="movieAudioSel">
-                <option value="Hindi dub">${currentItem.lang || "Hindi"} dub</option>
-                <option value="Original">Original</option>
+              <select class="dd-select">
+                <option>${currentItem.lang || "Hindi"} dub</option>
+                <option>Original</option>
               </select>
             </div>
             <div class="movie-bar" id="movieResourceBar">${currentItem.title}</div>
           `;
-          document.getElementById("movieResourceBar").addEventListener("click", openDownloadSheet);
+          document.getElementById("movieResourceBar").addEventListener("click", () => openDownloadSheet(false));
         }
 
-        // For you grid
         const suggestions = catalog.filter(x => x.id !== currentItem.id);
         const fyGrid = document.getElementById("forYouGrid");
-        fyGrid.innerHTML = renderCardsHtml(suggestions);
-        fyGrid.querySelectorAll(".movie-card").forEach(c => c.addEventListener("click", () => openDetailScreen(c.getAttribute("data-id"))));
+        fyGrid.innerHTML = renderCardsHtml(suggestions, false);
+        fyGrid.querySelectorAll(".movie-card").forEach(c => c.addEventListener("click", () => openDetailScreen(c.getAttribute("data-id"), false)));
 
         switchSubTab("foryou");
         renderCommentsList();
@@ -1159,9 +1328,9 @@
 
         const html = `
           <div class="controls-row">
-            <select class="dd-select" id="seriesLangSel">
-              <option value="Hindi dub">${currentItem.lang || "Hindi"} dub</option>
-              <option value="Original">Original</option>
+            <select class="dd-select">
+              <option>${currentItem.lang || "Hindi"} dub</option>
+              <option>Original</option>
             </select>
             <select class="dd-select" id="seriesSeasonSel">
               ${seasonList.map(s => `<option value="${s}" ${s === currentSeason ? "selected" : ""}>${s}</option>`).join("")}
@@ -1186,12 +1355,15 @@
         document.getElementById("seriesSeasonSel").addEventListener("change", e => {
           currentSeason = e.target.value;
           selectedEpIdx = 0;
+          const ep = (seasons[currentSeason] || [])[0];
+          loadStreamIntoPlayer(ep ? ep.url : SAMPLE_STREAM, true);
           renderSeriesDetailBlock();
         });
 
         container.querySelectorAll(".qual-btn").forEach(btn => {
           btn.addEventListener("click", () => {
             currentQuality = btn.getAttribute("data-q");
+            document.getElementById("pQualBtn").textContent = currentQuality;
             renderSeriesDetailBlock();
           });
         });
@@ -1199,17 +1371,89 @@
         container.querySelectorAll(".ep-cell[data-idx]").forEach(btn => {
           btn.addEventListener("click", () => {
             selectedEpIdx = Number(btn.getAttribute("data-idx"));
+            const ep = episodes[selectedEpIdx];
+            loadStreamIntoPlayer(ep ? ep.url : SAMPLE_STREAM, true);
             renderSeriesDetailBlock();
           });
         });
 
         const allCell = document.getElementById("epAllCell");
-        if (allCell) {
-          allCell.addEventListener("click", () => openDownloadSheet(true));
-        }
+        if (allCell) allCell.addEventListener("click", () => openDownloadSheet(true));
       }
 
-      // Download Sheet (Matches 43002.png & 43001.png)
+      // Video Player Controls
+      document.getElementById("pPlayPauseBtn").addEventListener("click", () => {
+        if (vid.paused) {
+          vid.play();
+          document.getElementById("pPlayPauseBtn").textContent = "❚❚";
+        } else {
+          vid.pause();
+          document.getElementById("pPlayPauseBtn").textContent = "▶";
+        }
+      });
+
+      document.getElementById("pRewBtn").addEventListener("click", () => {
+        vid.currentTime = Math.max(0, vid.currentTime - 10);
+      });
+
+      document.getElementById("pFwdBtn").addEventListener("click", () => {
+        vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + 10);
+      });
+
+      vid.addEventListener("timeupdate", () => {
+        const pct = vid.duration ? (vid.currentTime / vid.duration) * 100 : 0;
+        document.getElementById("pSeekBar").value = pct;
+        document.getElementById("pTimeText").textContent = `${formatTime(vid.currentTime)} / ${formatTime(vid.duration)}`;
+      });
+
+      document.getElementById("pSeekBar").addEventListener("input", e => {
+        if (vid.duration) {
+          vid.currentTime = (Number(e.target.value) / 100) * vid.duration;
+        }
+      });
+
+      document.getElementById("pSpeedBtn").addEventListener("click", () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        vid.playbackRate = speeds[speedIdx];
+        document.getElementById("pSpeedBtn").textContent = `${speeds[speedIdx]}x`;
+      });
+
+      document.getElementById("pQualBtn").addEventListener("click", () => {
+        const order = ["480P", "1080P", "2160P"];
+        const next = order[(order.indexOf(currentQuality) + 1) % order.length];
+        currentQuality = next;
+        document.getElementById("pQualBtn").textContent = currentQuality;
+        if (currentItem && currentItem.type === "Web Series") renderSeriesDetailBlock();
+      });
+
+      document.getElementById("pSubBtn").addEventListener("click", () => {
+        subEnabled = !subEnabled;
+        document.getElementById("pSubBtn").textContent = subEnabled ? "CC: On" : "CC: Off";
+        document.getElementById("subOverlay").style.display = subEnabled ? "block" : "none";
+      });
+
+      document.getElementById("pNextEpBtn").addEventListener("click", () => {
+        if (!currentItem || currentItem.type !== "Web Series") return;
+        const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
+        if (selectedEpIdx + 1 < eps.length) {
+          selectedEpIdx++;
+          loadStreamIntoPlayer(eps[selectedEpIdx].url, true);
+          renderSeriesDetailBlock();
+        } else {
+          alert("Last episode of this season.");
+        }
+      });
+
+      document.getElementById("pFullBtn").addEventListener("click", () => {
+        const stage = document.getElementById("playerStage");
+        if (!document.fullscreenElement) {
+          if (stage.requestFullscreen) stage.requestFullscreen();
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen();
+        }
+      });
+
+      // Download Sheet Logic
       function openDownloadSheet(selectAllByDefault = false) {
         if (!currentItem) return;
         const isSeries = currentItem.type === "Web Series";
@@ -1224,11 +1468,8 @@
           const eps = seasons[currentSeason] || [];
           const qualities = currentItem.qualities || ["480P", "1080P"];
 
-          if (selectAllByDefault) {
-            eps.forEach((_, i) => sheetCheckedKeys.add(i));
-          } else {
-            sheetCheckedKeys.add(selectedEpIdx);
-          }
+          if (selectAllByDefault) eps.forEach((_, i) => sheetCheckedKeys.add(i));
+          else sheetCheckedKeys.add(selectedEpIdx);
 
           body.innerHTML = `
             <div class="sheet-res-box">
@@ -1237,9 +1478,7 @@
                 <span>Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ</span>
               </div>
               <div class="controls-row" style="margin-bottom:8px;">
-                <select class="dd-select" id="sheetLangSel">
-                  <option value="Hindi dub">${currentItem.lang || "Hindi"} dub</option>
-                </select>
+                <select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option></select>
                 <select class="dd-select" id="sheetSeasonSel">
                   ${seasonList.map(s => `<option value="${s}" ${s === currentSeason ? "selected" : ""}>${s}</option>`).join("")}
                 </select>
@@ -1274,8 +1513,8 @@
         } else {
           goBtn.className = "sheet-go-btn movie";
           const variants = currentItem.variants || [
-            { label: `480P ${currentItem.title}`, quality: "480P", size: "472.2MB", duration: "02:27:30", url: currentItem.downloadUrl || "#" },
-            { label: `1080P ${currentItem.title}`, quality: "1080P", size: "1.1GB", duration: "02:27:30", url: currentItem.downloadUrl || "#" }
+            { label: `480P ${currentItem.title}`, quality: "480P", size: "472.2MB", duration: "02:27:30", url: SAMPLE_STREAM },
+            { label: `1080P ${currentItem.title}`, quality: "1080P", size: "1.1GB", duration: "02:27:30", url: SAMPLE_STREAM }
           ];
           sheetCheckedKeys.add(0);
 
@@ -1285,9 +1524,7 @@
                 <h3>Resources</h3>
                 <span>Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ</span>
               </div>
-              <select class="dd-select">
-                <option>${currentItem.lang || "Hindi"} dub</option>
-              </select>
+              <select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option></select>
             </div>
             ${variants.map((v, i) => `
               <div class="dl-option-row" data-vidx="${i}">
@@ -1353,10 +1590,7 @@
           const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
           let totalMb = 0;
           sheetCheckedKeys.forEach(idx => {
-            if (eps[idx]) {
-              const num = parseFloat(eps[idx].size) || 0;
-              totalMb += num;
-            }
+            if (eps[idx]) totalMb += parseFloat(eps[idx].size) || 0;
           });
           allCircle.classList.toggle("checked", eps.length > 0 && sheetCheckedKeys.size === eps.length);
           allCircle.textContent = eps.length > 0 && sheetCheckedKeys.size === eps.length ? "✓" : "";
@@ -1388,7 +1622,8 @@
                 id: Date.now() + Math.random(),
                 title: `${currentItem.title} — ${currentSeason} ${ep.code || "Ep " + ep.ep} [${currentQuality}]`,
                 size: ep.size,
-                url: ep.url || "#"
+                status: "Completed",
+                url: ep.url || SAMPLE_STREAM
               });
             }
           });
@@ -1399,9 +1634,10 @@
             if (v) {
               downloads.unshift({
                 id: Date.now() + Math.random(),
-                title: `${v.label}`,
+                title: v.label,
                 size: v.size,
-                url: v.url || "#"
+                status: "Completed",
+                url: v.url || SAMPLE_STREAM
               });
             }
           });
@@ -1420,9 +1656,9 @@
         }
         box.innerHTML = downloads.map(d => `
           <div class="card-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <div>
+            <div style="flex:1;">
               <div style="font-size:13px; font-weight:700;">${d.title}</div>
-              <div style="font-size:11px; color:var(--muted);">${d.size}</div>
+              <div style="font-size:11px; color:var(--emerald-mint); margin-top:3px;">✓ ${d.status || "Completed"} • ${d.size}</div>
             </div>
             <a href="${d.url}" target="_blank" class="btn-dark" style="text-decoration:none;">Open</a>
           </div>
@@ -1432,16 +1668,17 @@
       function renderMePage() {
         const box = document.getElementById("myListItems");
         const savedItems = catalog.filter(c => myList.includes(c.id));
-        if (!savedItems.length) {
-          box.textContent = "No saved items yet.";
-          return;
-        }
-        box.innerHTML = savedItems.map(i => `
-          <div class="saved-row" data-id="${i.id}" style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer; color:var(--text);">
-            ▶ ${i.title} (${i.type})
-          </div>
-        `).join("");
-        box.querySelectorAll(".saved-row").forEach(r => r.addEventListener("click", () => openDetailScreen(r.getAttribute("data-id"))));
+        box.innerHTML = savedItems.length
+          ? savedItems.map(i => `<div class="saved-row" data-id="${i.id}" style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer; color:var(--text);">▶ ${i.title} (${i.type})</div>`).join("")
+          : "No saved items yet.";
+        box.querySelectorAll(".saved-row").forEach(r => r.addEventListener("click", () => openDetailScreen(r.getAttribute("data-id"), false)));
+
+        const hBox = document.getElementById("histItems");
+        const histList = watchHistory.map(id => catalog.find(c => c.id === id)).filter(Boolean);
+        hBox.innerHTML = histList.length
+          ? histList.map(i => `<div class="hist-row" data-id="${i.id}" style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer; color:var(--text);">🕒 ${i.title}</div>`).join("")
+          : "No watch history yet.";
+        hBox.querySelectorAll(".hist-row").forEach(r => r.addEventListener("click", () => openDetailScreen(r.getAttribute("data-id"), false)));
       }
 
       function switchSubTab(sub) {
@@ -1460,7 +1697,7 @@
           : `<div style="font-size:12px; color:var(--muted);">No comments yet.</div>`;
       }
 
-      // Bind Events
+      // Bind Global Events
       document.querySelectorAll("#bottomBar .tab-btn").forEach(btn => {
         btn.addEventListener("click", () => switchPage(btn.getAttribute("data-page")));
       });
@@ -1487,7 +1724,7 @@
         if (idx > -1) myList.splice(idx, 1);
         else myList.push(currentItem.id);
         persist();
-        openDetailScreen(currentItem.id);
+        openDetailScreen(currentItem.id, false);
       });
 
       document.getElementById("shareBtn").addEventListener("click", () => {
@@ -1509,9 +1746,8 @@
           ? ((currentItem.seasons && currentItem.seasons[currentSeason]) || []).length
           : (currentItem.variants || []).length;
 
-        if (sheetCheckedKeys.size === total) {
-          sheetCheckedKeys.clear();
-        } else {
+        if (sheetCheckedKeys.size === total) sheetCheckedKeys.clear();
+        else {
           sheetCheckedKeys.clear();
           for (let i = 0; i < total; i++) sheetCheckedKeys.add(i);
         }
@@ -1548,17 +1784,6 @@
         renderCommentsList();
       });
 
-      // Filter Modal
-      document.getElementById("openFilterBtn").addEventListener("click", () => document.getElementById("filterModal").classList.add("active"));
-      document.getElementById("closeFilterBtn").addEventListener("click", () => document.getElementById("filterModal").classList.remove("active"));
-      document.getElementById("applyFilterBtn").addEventListener("click", () => {
-        filters.type = document.getElementById("filterTypeSel").value;
-        filters.lang = document.getElementById("filterLangSel").value;
-        filters.year = document.getElementById("filterYearSel").value;
-        document.getElementById("filterModal").classList.remove("active");
-        renderHomeCatalog();
-      });
-
       // Admin Modal
       document.getElementById("openAdminBtn").addEventListener("click", () => document.getElementById("adminModal").classList.add("active"));
       document.getElementById("closeAdminBtn").addEventListener("click", () => document.getElementById("adminModal").classList.remove("active"));
@@ -1583,6 +1808,7 @@
         const poster = document.getElementById("admContentPoster").value.trim() || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80";
         const year = document.getElementById("admContentYear").value.trim() || "2026";
         const rating = document.getElementById("admContentRating").value.trim() || "8.2";
+        const comingSoon = document.getElementById("admComingFlag").value === "yes";
         if (!title) return alert("Enter title!");
 
         if (type === "Web Series") {
@@ -1594,7 +1820,7 @@
             return {
               ep: num,
               code: `S${seasonName.replace(/\D/g, "").padStart(2, "0") || "01"} E${num}`,
-              url: p[0] || "#",
+              url: p[0] || SAMPLE_STREAM,
               size: p[1] || "120MB",
               duration: p[2] || "30:00"
             };
@@ -1608,10 +1834,12 @@
               id: "ws-" + Date.now(),
               title,
               type: "Web Series",
+              genre: "Action",
               lang: "Hindi",
               year,
               metaText: year,
               rating,
+              comingSoon,
               uploader: "MovieFather BD",
               poster,
               backdrop: poster,
@@ -1630,23 +1858,25 @@
               variants.push({
                 label: `${q} ${title}`,
                 quality: q,
-                url: p[0] || "#",
+                url: p[0] || SAMPLE_STREAM,
                 size: p[1] || (q === "480P" ? "472.2MB" : q === "1080P" ? "1.1GB" : "8.4GB"),
                 duration: "02:15:00"
               });
             }
           });
           if (!variants.length) {
-            variants.push({ label: `1080P ${title}`, quality: "1080P", url: "#", size: "1.2GB", duration: "02:10:00" });
+            variants.push({ label: `1080P ${title}`, quality: "1080P", url: SAMPLE_STREAM, size: "1.2GB", duration: "02:10:00" });
           }
           catalog.unshift({
             id: "mv-" + Date.now(),
             title,
             type: "Movie",
+            genre: "Action",
             lang: "Hindi",
             year,
             metaText: year,
             rating,
+            comingSoon,
             uploader: "MovieFather BD",
             poster,
             backdrop: poster,
