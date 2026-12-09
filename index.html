@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MovieFather BD — Movies & Web Series</title>
   <meta name="theme-color" content="#0b0d10" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #0b0d10;
@@ -1810,6 +1811,13 @@
       updateBadge();
       renderHomeCatalog();
     })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
