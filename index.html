@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>MovieFather BD — Movies & Web Series</title>
+  <title>MovieFather BD — Easy way to Watch & Download</title>
   <meta name="theme-color" content="#0b0d10" />
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #0b0d10;
-      --surface: #14171d;
-      --surface-2: #1c2028;
-      --surface-3: #252a34;
-      --border: #272c36;
+      --surface: #141820;
+      --surface-2: #1b202b;
+      --surface-3: #252c3a;
+      --border: #283040;
       --text: #f3f4f6;
       --muted: #9ca3af;
-      --emerald: #22c55e;
-      --emerald-mint: #34d399;
-      --emerald-dark: #113322;
+      --accent: #ef4444;
+      --accent-soft: rgba(239, 68, 68, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
       --amber: #f59e0b;
-      --amber-soft: #2b2316;
-      --cream: #fde68a;
-      --danger: #ef4444;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --blue: #3b82f6;
+      --purple: #a855f7;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -33,581 +34,536 @@
       overflow-x: hidden;
     }
 
+    /* Top Header & Notice */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
       background: rgba(11, 13, 16, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
-    .brand-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .brand-box { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-badge {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
       font-weight: 900;
-      font-size: 14px;
+      font-size: 13px;
+      padding: 7px 9px;
+      border-radius: 10px;
       flex-shrink: 0;
     }
-    .logo-mark {
-      background: linear-gradient(135deg, #22c55e, #059669);
-      color: #041b0e;
-      font-weight: 900;
-      font-size: 12px;
-      padding: 5px 7px;
-      border-radius: 7px;
+    .brand-title { font-size: 15px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+    .brand-sub { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
-    .search-wrap {
+
+    .search-bar-wrap {
+      display: none;
+      padding: 8px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+    .search-bar-wrap.active { display: flex; }
+    .search-input {
       flex: 1;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .search-wrap input {
-      width: 100%;
-      background: transparent;
-      border: none;
       color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
       font-size: 13px;
       outline: none;
     }
-    .lang-dd {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 7px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      outline: none;
-    }
 
-    .cat-bar {
+    .notice-bar {
+      margin: 10px 14px 4px;
+      background: var(--surface);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 9px 12px;
       display: flex;
+      align-items: flex-start;
       gap: 8px;
-      padding: 10px 14px 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .cat-bar::-webkit-scrollbar { display: none; }
-    .cat-pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
+      line-height: 1.45;
     }
-    .cat-pill.active {
-      background: #fff;
-      color: #0b0d10;
-      border-color: #fff;
-    }
-
-    .hero-card {
-      position: relative;
-      margin: 6px 14px 16px;
-      border-radius: 14px;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-    .hero-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-grad {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(11,13,16,0.96) 10%, rgba(11,13,16,0.2) 65%, transparent);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-    }
-    .hero-badge {
-      width: fit-content;
-      background: var(--emerald);
-      color: #04200f;
+    .notice-tag {
+      background: var(--amber);
+      color: #1c1202;
       font-size: 10px;
       font-weight: 900;
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-bottom: 5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
-    .hero-title { font-size: 18px; font-weight: 800; }
-    .hero-meta { font-size: 12px; color: var(--muted); margin-top: 2px; margin-bottom: 10px; }
-    .hero-btns { display: flex; gap: 8px; }
-    .hero-play-btn {
-      background: var(--emerald-mint);
-      color: #052e16;
+
+    /* Views */
+    .page-view { display: none; padding-bottom: 16px; }
+    .page-view.active { display: block; }
+
+    /* Language Quick Grid */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 10px 14px 6px;
+    }
+    .lang-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .lang-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #fff;
+    }
+
+    /* Big Colored Category Cards */
+    .big-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 8px 14px 12px;
+    }
+    .big-cat-card {
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 68px;
+    }
+    .big-cat-title { font-size: 12px; font-weight: 900; letter-spacing: 0.3px; }
+    .big-cat-sub { font-size: 10px; opacity: 0.85; margin-top: 3px; }
+
+    /* Section Header */
+    .sec-head {
+      padding: 10px 14px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sec-title { font-size: 14px; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+    .sec-link {
+      background: none;
       border: none;
-      padding: 7px 14px;
-      border-radius: 999px;
+      color: var(--amber);
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
-    .hero-dl-btn {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
 
-    .sec-header {
-      padding: 4px 14px 10px;
+    /* OTT Row */
+    .ott-strip {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .sec-title { font-size: 15px; font-weight: 800; }
-    .sec-sub { font-size: 11px; color: var(--muted); }
-
-    .poster-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      padding: 0 14px 18px;
+      padding: 2px 14px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .movie-card { cursor: pointer; }
-    .poster-box {
+    .ott-strip::-webkit-scrollbar { display: none; }
+    .ott-item {
+      width: 74px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
       position: relative;
-      aspect-ratio: 2 / 3;
-      border-radius: 8px;
-      overflow: hidden;
+    }
+    .ott-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
       background: var(--surface-2);
       border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 11px;
+      color: #fff;
+      margin-bottom: 5px;
     }
-    .poster-box img {
+    .ott-item.active .ott-circle { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .ott-new {
+      position: absolute;
+      top: 0;
+      right: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 8px;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .ott-name { font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+    .ott-cnt { font-size: 9px; color: var(--muted); }
+
+    /* Media Cards Grid */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 0 14px 14px;
+    }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .poster-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: var(--surface-2);
+    }
+    .poster-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .tag-top-right {
+    .badge-pin {
       position: absolute;
-      top: 5px;
-      right: 5px;
-      background: rgba(0, 0, 0, 0.78);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    .tag-bottom-left {
-      position: absolute;
-      bottom: 5px;
-      left: 5px;
-      background: rgba(34, 197, 94, 0.92);
-      color: #04200f;
+      top: 6px;
+      left: 6px;
+      background: var(--amber);
+      color: #181002;
       font-size: 9px;
       font-weight: 900;
-      padding: 1px 5px;
-      border-radius: 3px;
+      padding: 2px 5px;
+      border-radius: 4px;
     }
-    .card-name {
-      margin-top: 6px;
+    .badge-qual {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(11, 13, 16, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .badge-kind {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      background: var(--green);
+      color: #04210f;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .card-body { padding: 8px; }
+    .card-title {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .book-btn {
-      margin-top: 5px;
-      width: 100%;
+    .card-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .card-lang { font-size: 10px; color: var(--amber); font-weight: 700; margin-top: 3px; }
+
+    /* Pagination */
+    .pager-bar {
+      margin: 8px 14px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .pager-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      color: var(--emerald-mint);
-      padding: 4px 6px;
-      border-radius: 6px;
-      font-size: 10px;
-      font-weight: 700;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-weight: 800;
       cursor: pointer;
     }
-    .book-btn.booked {
-      background: var(--emerald-dark);
-      border-color: var(--emerald);
-      color: #fff;
+    .pager-go-input {
+      width: 52px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: center;
     }
 
-    .detail-screen {
+    /* Categories Tabs & Chips */
+    .cat-chips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 0 14px 14px;
+    }
+    .cat-chip-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    /* Library & Settings */
+    .sub-pill-row { display: flex; gap: 8px; padding: 10px 14px; overflow-x: auto; }
+    .sub-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sub-pill.active { background: #fff; color: #0b0d10; border-color: #fff; }
+    .box-card {
+      margin: 0 14px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+    }
+    .setting-row:last-child { border-bottom: none; }
+
+    /* Detail & Player Screen */
+    .detail-view {
       display: none;
-      min-height: calc(100vh - 64px);
+      position: fixed;
+      inset: 0;
+      bottom: 62px;
       background: var(--bg);
-      padding-bottom: 92px;
+      z-index: 60;
+      overflow-y: auto;
     }
-    .detail-screen.active { display: block; }
-
-    .player-stage {
+    .detail-view.active { display: block; }
+    .player-box {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
-      overflow: hidden;
     }
-    .player-stage video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000;
-      display: block;
-    }
-    .player-top {
+    .player-box video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .player-hud-top {
       position: absolute;
       top: 0; left: 0; right: 0;
-      padding: 8px 12px;
+      padding: 8px 10px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.82), transparent);
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
-      z-index: 6;
+      gap: 6px;
+      font-size: 11px;
     }
-    .icon-circle {
-      background: rgba(0,0,0,0.55);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .player-top-tools { display: flex; gap: 6px; align-items: center; }
-    .player-pill-ctrl {
-      background: rgba(0,0,0,0.65);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
+    .status-pill {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid var(--green);
+      color: #86efac;
       font-size: 10px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      cursor: pointer;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
-    .subtitle-overlay {
-      position: absolute;
-      bottom: 42px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0,0,0,0.72);
-      color: #fff;
-      font-size: 12px;
-      padding: 3px 10px;
-      border-radius: 4px;
-      pointer-events: none;
-      text-align: center;
-      max-width: 88%;
-      z-index: 5;
-      display: none;
-    }
-    .player-bottom {
+    .player-hud-bottom {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      padding: 8px 10px;
+      padding: 7px 10px;
       background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-size: 11px;
-      z-index: 6;
     }
-    .p-ctrl-btn {
+    .p-btn {
       background: none;
       border: none;
       color: #fff;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
-      padding: 2px 4px;
     }
-    .seek-slider { flex: 1; accent-color: var(--emerald-mint); height: 4px; cursor: pointer; }
-
-    .detail-content { padding: 14px; }
-    .detail-heading-line { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-    .detail-heading { font-size: 19px; font-weight: 800; }
-    .info-btn { font-size: 12px; color: var(--muted); background: none; border: none; cursor: pointer; }
-    .detail-submeta {
+    .p-seek { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .sub-caption {
+      position: absolute;
+      bottom: 38px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 5px;
       font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      display: none;
+      pointer-events: none;
     }
-    .rating-star { color: #facc15; font-weight: 800; }
 
-    .pill-actions {
-      display: flex;
+    /* Mini Player */
+    .mini-player {
+      display: none;
+      position: fixed;
+      bottom: 62px;
+      left: 0; right: 0;
+      z-index: 55;
+      background: #131720;
+      border-top: 1px solid var(--border);
+      padding: 7px 12px;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 14px;
-      scrollbar-width: none;
     }
-    .pill-actions::-webkit-scrollbar { display: none; }
-    .action-chip {
+    .mini-player.active { display: flex; }
+
+    /* Selector Pills */
+    .detail-body { padding: 12px 14px 28px; }
+    .sel-group-title { font-size: 10px; font-weight: 900; color: var(--muted); letter-spacing: 0.6px; margin: 10px 0 6px; }
+    .chip-row { display: flex; gap: 7px; flex-wrap: wrap; }
+    .opt-chip {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-    .action-chip.active { border-color: var(--emerald); color: var(--emerald); }
-
-    .res-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .res-heading h3 { font-size: 15px; font-weight: 800; }
-    .res-heading span { font-size: 11px; color: var(--muted); }
-
-    .controls-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .dd-select {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      outline: none;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
     }
-    .qual-btn {
+    .opt-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .act-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
     }
-    .qual-btn.active { background: var(--amber-soft); border-color: var(--amber); color: var(--cream); }
 
-    .episode-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }
-    .ep-cell {
+    .vote-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin: 12px 0;
+    }
+    .vote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .vote-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      height: 40px;
+      padding: 8px 6px;
       border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
     }
-    .ep-cell.active { background: var(--emerald-dark); border-color: var(--emerald); color: #6ee7b7; }
-    .ep-cell.all-cell { background: var(--surface-3); color: #fff; }
+    .vote-btn.active { border-color: var(--green); background: var(--green-soft); color: #86efac; }
 
-    .movie-bar {
-      width: 100%;
-      background: var(--amber-soft);
-      border: 1px solid #493a22;
-      color: var(--cream);
-      padding: 13px 16px;
-      border-radius: 10px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      cursor: pointer;
-    }
-
-    .subtab-bar { display: flex; gap: 22px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-    .subtab-item {
-      padding: 8px 0;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-      background: none;
-      border: none;
+    .ep-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin: 8px 0 12px; }
+    .ep-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
       position: relative;
     }
-    .subtab-item.active { color: #fff; }
-    .subtab-item.active::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: #fff; }
+    .ep-btn.active { background: var(--green); border-color: var(--green); color: #04210f; }
 
-    .float-dl-pill {
-      position: fixed;
-      bottom: 74px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 45;
-      padding: 10px 28px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      display: none;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.65);
-    }
-    .float-dl-pill.series { background: var(--emerald-mint); color: #052e16; }
-    .float-dl-pill.movie { background: var(--cream); color: #2a1d06; }
-
-    .sheet-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      z-index: 1200;
-      align-items: flex-end;
-    }
-    .sheet-backdrop.active { display: flex; }
-    .sheet-panel {
-      width: 100%;
-      max-height: 78vh;
-      background: #14171c;
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .sheet-header {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .sheet-body { padding: 14px 16px; overflow-y: auto; flex: 1; }
-    .sheet-res-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
-    .dl-option-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 4px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      cursor: pointer;
-    }
-    .dl-option-title { font-size: 14px; font-weight: 700; }
-    .dl-option-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .check-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid #6b7280;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 900;
-    }
-    .check-circle.checked.series { background: var(--emerald-mint); border-color: var(--emerald-mint); color: #052e16; }
-    .check-circle.checked.movie { background: var(--cream); border-color: var(--cream); color: #2a1d06; }
-
-    .sheet-footer {
-      padding: 10px 16px 14px;
-      background: #101318;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .select-all-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .tab-line { display: flex; gap: 16px; border-bottom: 1px solid var(--border); margin: 12px 0 10px; }
+    .dtab {
       background: none;
       border: none;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .sheet-go-btn { flex: 1; padding: 11px 16px; border-radius: 10px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .sheet-go-btn.series { background: var(--emerald-mint); color: #052e16; }
-    .sheet-go-btn.movie { background: var(--cream); color: #2a1d06; }
-
-    .page-view { display: none; padding: 14px; }
-    .page-view.active { display: block; }
-    .card-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .field-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .inp, .sel {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 10px;
-      border-radius: 8px;
+      color: var(--muted);
       font-size: 12px;
-      margin-bottom: 10px;
-      outline: none;
-    }
-    .btn-green {
-      width: 100%;
-      background: var(--emerald);
-      color: #052e16;
-      border: none;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 13px;
       font-weight: 800;
+      padding-bottom: 8px;
       cursor: pointer;
     }
-    .btn-dark {
-      background: var(--surface-3);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-danger {
-      background: rgba(239,68,68,0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239,68,68,0.4);
-      padding: 5px 9px;
-      border-radius: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .dtab.active { color: #fff; border-bottom: 2px solid var(--accent); }
 
-    .bottom-bar {
+    /* Bottom Nav */
+    .bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
       height: 62px;
-      background: #0f1217;
+      background: #0e1117;
       border-top: 1px solid var(--border);
       display: flex;
-      z-index: 999;
+      z-index: 80;
     }
-    .tab-btn {
+    .nav-btn {
       flex: 1;
       background: none;
       border: none;
@@ -617,1199 +573,1060 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      position: relative;
-    }
-    .tab-btn.active { color: #fff; font-weight: 800; }
-    .tab-badge {
-      position: absolute;
-      top: 6px;
-      right: 26%;
-      background: var(--emerald);
-      color: #052e16;
       font-size: 10px;
-      font-weight: 900;
-      padding: 1px 5px;
-      border-radius: 999px;
-      display: none;
+      font-weight: 800;
+      cursor: pointer;
     }
+    .nav-btn.active { color: #fff; }
 
-    .modal-wrap {
+    /* Admin Modal */
+    .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.86);
-      z-index: 1500;
-      padding: 12px;
+      background: rgba(0,0,0,0.84);
+      z-index: 120;
+      padding: 14px;
       overflow-y: auto;
     }
-    .modal-wrap.active { display: block; }
-    .modal-card {
-      max-width: 500px;
-      margin: 12px auto 40px;
+    .modal-bg.active { display: block; }
+    .modal-box {
+      max-width: 520px;
+      margin: 10px auto 36px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 15px;
+    }
+    .fld-lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .fld-inp, .fld-sel {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .btn-pri {
+      width: 100%;
+      background: var(--green);
+      color: #04210f;
+      border: none;
+      padding: 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <header class="topbar" id="topHeader">
-    <div class="brand-pill">
-      <span class="logo-mark">MF</span>
-      <span>MovieFather</span>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand-box">
+      <div class="brand-badge">MF</div>
+      <div style="min-width:0;">
+        <div class="brand-title">MovieFather BD</div>
+        <div class="brand-sub">Easy way to Watch &amp; Download</div>
+      </div>
     </div>
-    <div class="search-wrap">
-      <span>🔍</span>
-      <input type="text" id="searchBox" placeholder="Search Movie / Web Series..." />
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="hdrHistoryBtn" title="History">🕒</button>
+      <button type="button" class="icon-btn" id="hdrSyncBtn" title="Sync">🔄</button>
+      <button type="button" class="icon-btn" id="hdrSearchBtn" title="Search">🔍</button>
+      <button type="button" class="icon-btn" id="hdrAdminBtn" title="Admin & Settings">⚙️</button>
     </div>
-    <select class="lang-dd" id="uiLangSel">
-      <option value="en">EN</option>
-      <option value="bn">বাংলা</option>
-      <option value="hi">हिन्दी</option>
-    </select>
   </header>
 
-  <main id="homePage" class="page-view active" style="padding:0;">
-    <div class="cat-bar" id="catBar">
-      <button type="button" class="cat-pill active" data-filter="All">All</button>
-      <button type="button" class="cat-pill" data-filter="Movie">Movies</button>
-      <button type="button" class="cat-pill" data-filter="Web Series">Web Series</button>
-      <button type="button" class="cat-pill" data-filter="Action">Action & Thriller</button>
-      <button type="button" class="cat-pill" data-filter="Fantasy">Fantasy & K-Drama</button>
-      <button type="button" class="cat-pill" data-filter="Hindi">Hindi</button>
-      <button type="button" class="cat-pill" data-filter="Bangla">Bangla</button>
-    </div>
+  <div class="search-bar-wrap" id="searchBarWrap">
+    <input type="text" class="search-input" id="globalSearchInp" placeholder="Search movies, series, dramas, OTT..." />
+    <button type="button" class="btn-sec" id="clearSearchBtn">✕</button>
+  </div>
 
-    <div class="hero-card" id="heroBanner">
-      <img id="heroImg" src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=900&q=80" alt="Featured" />
-      <div class="hero-grad">
-        <span class="hero-badge">POPULAR</span>
-        <div class="hero-title" id="heroTitle">Farzi [Hindi]</div>
-        <div class="hero-meta" id="heroMeta">2023 • Crime • Web Series</div>
-        <div class="hero-btns">
-          <button type="button" class="hero-play-btn" id="heroPlayBtn">▶ Play Now</button>
-          <button type="button" class="hero-dl-btn" id="heroDlBtn">⬇ Download</button>
-        </div>
-      </div>
-    </div>
+  <!-- Notice Banner -->
+  <div class="notice-bar" id="noticeBar">
+    <span class="notice-tag">NOTICE</span>
+    <span id="noticeText">নতুন মুভি ও ওয়েব সিরিজের সরাসরি স্ট্রিমিং এবং ডাউনলোড লিংক নিয়মিত আপডেট করা হচ্ছে। সেরা অভিজ্ঞতার জন্য সার্ভার বা কোয়ালিটি পরিবর্তন করে দেখুন।</span>
+  </div>
 
-    <div class="sec-header">
-      <span class="sec-title">Popular Movies</span>
-      <span class="sec-sub" id="moviesCount"></span>
-    </div>
-    <div class="poster-grid" id="moviesGrid"></div>
+  <!-- HOME PAGE -->
+  <main id="page-home" class="page-view active">
+    <div class="lang-grid" id="homeLangGrid"></div>
+    <div class="big-cat-grid" id="homeBigCatGrid"></div>
 
-    <div class="sec-header">
-      <span class="sec-title">Popular Web Series</span>
-      <span class="sec-sub" id="seriesCount"></span>
+    <div class="sec-head">
+      <span class="sec-title">📺 Watch by OTT</span>
+      <span style="font-size:11px; color:var(--muted);" id="ottAllCount">All platforms</span>
     </div>
-    <div class="poster-grid" id="seriesGrid"></div>
+    <div class="ott-strip" id="homeOttStrip"></div>
 
-    <div class="sec-header">
-      <span class="sec-title">Coming Soon</span>
-      <span class="sec-sub" id="comingCount"></span>
+    <div class="sec-head">
+      <span class="sec-title" id="homeFeedTitle">🔥 Recently Updated</span>
+      <button type="button" class="sec-link" id="homeShowAllBtn">Show All &gt;</button>
     </div>
-    <div class="poster-grid" id="comingGrid"></div>
+    <div class="media-grid" id="homeRecentGrid"></div>
   </main>
 
-  <section id="detailScreen" class="detail-screen">
-    <div class="player-stage" id="playerStage">
-      <div class="player-top">
-        <button type="button" class="icon-circle" id="detailBackBtn">‹</button>
-        <div class="player-top-tools">
-          <button type="button" class="player-pill-ctrl" id="pSpeedBtn">1.0x</button>
-          <button type="button" class="player-pill-ctrl" id="pQualBtn">1080P</button>
-          <button type="button" class="player-pill-ctrl" id="pSubBtn">CC: Off</button>
-          <button type="button" class="player-pill-ctrl" id="pNextEpBtn" style="display:none;">Next Ep ⏭</button>
-        </div>
-      </div>
-
-      <video id="htmlVideoPlayer" playsinline preload="metadata" poster=""></video>
-      <div class="subtitle-overlay" id="subOverlay">[Subtitles Enabled — MovieFather BD]</div>
-
-      <div class="player-bottom">
-        <button type="button" class="p-ctrl-btn" id="pPlayPauseBtn">▶</button>
-        <button type="button" class="p-ctrl-btn" id="pRewBtn">-10s</button>
-        <button type="button" class="p-ctrl-btn" id="pFwdBtn">+10s</button>
-        <input type="range" class="seek-slider" id="pSeekBar" min="0" max="100" value="0" />
-        <span id="pTimeText" style="font-size:10px; white-space:nowrap;">00:00 / 00:00</span>
-        <button type="button" class="p-ctrl-btn" id="pFullBtn">⛶</button>
-      </div>
-    </div>
-
-    <div class="detail-content">
-      <div class="detail-heading-line">
-        <h2 class="detail-heading" id="detailName">Title</h2>
-        <button type="button" class="info-btn" id="infoToggleBtn">Info ›</button>
-      </div>
-      <div class="detail-submeta" id="detailMetaLine"></div>
-      <p id="detailPlot" style="display:none; font-size:12px; color:var(--muted); margin-bottom:12px; line-height:1.5;"></p>
-
-      <div class="pill-actions">
-        <button type="button" class="action-chip" id="addListBtn">➕ Add to list</button>
-        <button type="button" class="action-chip" id="shareBtn">↗ Share</button>
-        <button type="button" class="action-chip" id="topDlBtn">⬇ Download</button>
-        <button type="button" class="action-chip" id="viewDlBtn">📥 View downloads</button>
-      </div>
-
-      <div class="res-heading">
-        <h3>Resources</h3>
-        <span id="uploaderLabel">Uploaded by MovieFather BD ⓘ</span>
-      </div>
-
-      <div id="dynamicResources"></div>
-
-      <div class="subtab-bar">
-        <button type="button" class="subtab-item active" id="subForYou">For you</button>
-        <button type="button" class="subtab-item" id="subComments">Comments (<span id="cmtNum">0</span>)</button>
-      </div>
-
-      <div id="forYouBox">
-        <div class="poster-grid" style="padding:0;" id="forYouGrid"></div>
-      </div>
-
-      <div id="commentsBox" style="display:none;">
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <input type="text" id="cmtInput" class="inp" style="margin-bottom:0;" placeholder="Write a comment..." />
-          <button type="button" class="btn-green" style="width:auto; padding:0 16px;" id="postCmtBtn">Post</button>
-        </div>
-        <div id="cmtList"></div>
-      </div>
-    </div>
+  <!-- MOVIES PAGE -->
+  <section id="page-movies" class="page-view">
+    <div class="sec-head"><span class="sec-title">🎬 Movies</span><span style="font-size:11px; color:var(--muted);" id="moviesMeta"></span></div>
+    <div class="pager-bar" id="moviesPager"></div>
+    <div class="media-grid" id="moviesGrid"></div>
   </section>
 
-  <button type="button" id="floatDlBtn" class="float-dl-pill">⬇ Download</button>
+  <!-- SERIES PAGE -->
+  <section id="page-series" class="page-view">
+    <div class="sec-head"><span class="sec-title">📺 Web Series &amp; TV</span><span style="font-size:11px; color:var(--muted);" id="seriesMeta"></span></div>
+    <div class="pager-bar" id="seriesPager"></div>
+    <div class="media-grid" id="seriesGrid"></div>
+  </section>
 
-  <div id="downloadSheet" class="sheet-backdrop">
-    <div class="sheet-panel">
-      <div class="sheet-header">
-        <span>Download</span>
-        <button type="button" class="btn-dark" id="closeSheetBtn">✕</button>
+  <!-- DRAMA PAGE -->
+  <section id="page-drama" class="page-view">
+    <div class="sec-head"><span class="sec-title">🎭 K / J / C Drama</span><span style="font-size:11px; color:var(--muted);" id="dramaMeta"></span></div>
+    <div class="pager-bar" id="dramaPager"></div>
+    <div class="media-grid" id="dramaGrid"></div>
+  </section>
+
+  <!-- CATEGORIES PAGE -->
+  <section id="page-categories" class="page-view">
+    <div class="sec-head"><span class="sec-title">🗂️ Collections · 14</span></div>
+    <div class="cat-chips-grid" id="collectionsList"></div>
+
+    <div class="sec-head"><span class="sec-title">🎭 Genres · 24</span></div>
+    <div class="cat-chips-grid" id="genresList"></div>
+
+    <div class="sec-head"><span class="sec-title">🌐 Languages · 25</span></div>
+    <div class="cat-chips-grid" id="languagesList"></div>
+  </section>
+
+  <!-- LIBRARY & SETTINGS PAGE -->
+  <section id="page-library" class="page-view">
+    <div class="sub-pill-row">
+      <button type="button" class="sub-pill active" data-lib="downloads">📥 Downloads</button>
+      <button type="button" class="sub-pill" data-lib="history">🕒 History</button>
+      <button type="button" class="sub-pill" data-lib="watchlist">📌 WatchList</button>
+      <button type="button" class="sub-pill" data-lib="settings">⚙️ Settings</button>
+    </div>
+    <div id="libraryBody"></div>
+  </section>
+
+  <!-- DETAIL & PLAYER VIEW -->
+  <section id="detailView" class="detail-view">
+    <div class="player-box">
+      <video id="mainPlayer" playsinline preload="metadata"></video>
+      <div class="sub-caption" id="subCaption">[Subtitles Active — MovieFather BD]</div>
+
+      <div class="player-hud-top">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="p-btn" id="detailBackBtn">‹ Back</button>
+          <span id="hudQualityAudio" style="font-weight:800;">Auto (480p) • Hindi</span>
+        </div>
+        <span class="status-pill" id="hudStatus">Ready</span>
       </div>
-      <div class="sheet-body" id="sheetBody"></div>
-      <div class="sheet-footer">
-        <button type="button" class="select-all-btn" id="selectAllBtn">
-          <span class="check-circle" id="selectAllCircle"></span>
-          <span>Select All</span>
-        </button>
-        <button type="button" class="sheet-go-btn" id="sheetConfirmBtn">Download</button>
+
+      <div class="player-hud-bottom">
+        <button type="button" class="p-btn" id="hudPlayBtn">▶</button>
+        <button type="button" class="p-btn" id="hudPrevBtn">⏮</button>
+        <button type="button" class="p-btn" id="hudNextBtn">⏭</button>
+        <input type="range" class="p-seek" id="hudSeek" min="0" max="100" value="0" />
+        <span id="hudTime" style="font-size:10px; white-space:nowrap;">00:00 / 00:00</span>
+        <button type="button" class="p-btn" id="hudCcBtn">CC</button>
+        <button type="button" class="p-btn" id="hudFullBtn">⛶</button>
       </div>
     </div>
+
+    <div class="detail-body" id="detailBody"></div>
+  </section>
+
+  <!-- Mini Player -->
+  <div class="mini-player" id="miniPlayer">
+    <div id="miniExpandArea" style="flex:1; min-width:0; cursor:pointer;">
+      <div style="font-size:12px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="miniTitle">Playing...</div>
+      <div style="font-size:10px; color:var(--muted);">Tap to expand</div>
+    </div>
+    <button type="button" class="btn-sec" id="miniToggleBtn">❚❚</button>
+    <button type="button" class="btn-sec" id="miniCloseBtn">✕</button>
   </div>
 
-  <section id="downloadsPage" class="page-view">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-      <h2>ডাউনলোডস</h2>
-      <button type="button" class="btn-dark" id="clearAllDlBtn">Clear All</button>
-    </div>
-    <div id="downloadsContainer"></div>
-  </section>
-
-  <section id="mePage" class="page-view">
-    <div class="card-box" style="display:flex; justify-content:space-between; align-items:center;">
-      <div>
-        <div style="font-size:16px; font-weight:800;">MovieFather BD</div>
-        <div style="font-size:12px; color:var(--muted);">Movies & Web Series Hub</div>
-      </div>
-      <button type="button" class="btn-dark" id="openAdminBtn">👑 Admin</button>
-    </div>
-
-    <div class="card-box">
-      <div style="font-size:14px; font-weight:700; margin-bottom:8px;">📌 My Watchlist (<span id="myListCount">0</span>)</div>
-      <div id="myListItems" style="font-size:12px; color:var(--muted);">No saved items yet.</div>
-    </div>
-
-    <div class="card-box">
-      <div style="font-size:14px; font-weight:700; margin-bottom:8px;">🕒 Watch History (<span id="histCount">0</span>)</div>
-      <div id="histItems" style="font-size:12px; color:var(--muted);">No watch history yet.</div>
-    </div>
-  </section>
-
-  <div id="adminModal" class="modal-wrap">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3>👑 Smart Admin Panel</h3>
-        <button type="button" class="btn-dark" id="closeAdminBtn">✕</button>
-      </div>
-
-      <div id="adminAuthBox">
-        <label class="field-lbl">Admin Password</label>
-        <input type="password" id="adminPassInput" class="inp" placeholder="Enter password (admin123)" />
-        <button type="button" class="btn-green" id="adminLoginBtn">Unlock Admin Panel</button>
-      </div>
-
-      <div id="adminPanelBody" style="display:none;">
-        <div style="display:flex; gap:8px; margin-bottom:14px;">
-          <button type="button" class="btn-dark" style="flex:1;" id="fbSyncBtn">🔄 Sync From Cloud</button>
-          <button type="button" class="btn-green" style="flex:1;" id="fbPushBtn">☁️ Push To Cloud</button>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label class="field-lbl">1. Select Category</label>
-            <select id="admContentType" class="sel">
-              <option value="Movie">🎬 Movie</option>
-              <option value="Web Series">📺 Web Series</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-lbl">2. Select Status</label>
-            <select id="admComingFlag" class="sel">
-              <option value="no">✅ Published (Live)</option>
-              <option value="yes">⏳ Coming Soon</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="admExistingSeriesWrap" style="display:none;">
-          <label class="field-lbl">Select Existing Series or Create New</label>
-          <select id="admTargetSeriesSel" class="sel">
-            <option value="__new__">+ Create New Web Series</option>
-          </select>
-        </div>
-
-        <div id="admNewMetaWrap">
-          <label class="field-lbl">Title</label>
-          <input type="text" id="admContentTitle" class="inp" placeholder="e.g. Panchayat [Hindi]" />
-
-          <div class="grid-2">
-            <div>
-              <label class="field-lbl">Select Language</label>
-              <select id="admLangSel" class="sel">
-                <option value="Hindi">Hindi</option>
-                <option value="Bangla">Bangla</option>
-                <option value="English">English</option>
-                <option value="Korean">Korean</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-lbl">Select Genre</label>
-              <select id="admGenreSel" class="sel">
-                <option value="Action">Action & Thriller</option>
-                <option value="Crime">Crime & Mystery</option>
-                <option value="Comedy">Comedy & Drama</option>
-                <option value="Fantasy">Fantasy & Sci-Fi</option>
-                <option value="Romance">Romance</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div>
-              <label class="field-lbl">Select Year</label>
-              <select id="admYearSel" class="sel">
-                <option value="2026">2026</option>
-                <option value="2025">2025</option>
-                <option value="2024">2024</option>
-                <option value="2023">2023</option>
-                <option value="2022">2022</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-lbl">Select Rating</label>
-              <select id="admRatingSel" class="sel">
-                <option value="9.2">★ 9.2</option>
-                <option value="8.8">★ 8.8</option>
-                <option value="8.5" selected>★ 8.5</option>
-                <option value="8.0">★ 8.0</option>
-                <option value="7.5">★ 7.5</option>
-                <option value="7.0">★ 7.0</option>
-              </select>
-            </div>
-          </div>
-
-          <label class="field-lbl">Select Poster Preset or Paste Custom URL</label>
-          <select id="admPosterPresetSel" class="sel">
-            <option value="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80">Cinema Action Preset</option>
-            <option value="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80">Crime Thriller Preset</option>
-            <option value="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80">Village Drama Preset</option>
-            <option value="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80">Sci-Fi Fantasy Preset</option>
-            <option value="custom">Custom Image Link...</option>
-          </select>
-          <input type="text" id="admContentPoster" class="inp" style="display:none;" placeholder="Paste Poster Image URL (https://...)" />
-        </div>
-
-        <div id="admMovieBox" style="background:var(--surface-2); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
-          <div style="font-size:12px; font-weight:800; color:var(--cream); margin-bottom:8px;">🎬 Movie Download & Stream Links</div>
-          <div class="grid-2">
-            <div>
-              <label class="field-lbl">Quality 1</label>
-              <select id="admMQual1" class="sel"><option value="480P" selected>480P</option><option value="720P">720P</option></select>
-            </div>
-            <div>
-              <label class="field-lbl">Select Size</label>
-              <select id="admMSize1" class="sel"><option value="450MB">450MB</option><option value="472.2MB" selected>472.2MB</option><option value="650MB">650MB</option></select>
-            </div>
-          </div>
-          <input type="text" id="adm480Url" class="inp" placeholder="480P Video / Download Link" />
-
-          <div class="grid-2">
-            <div>
-              <label class="field-lbl">Quality 2</label>
-              <select id="admMQual2" class="sel"><option value="1080P" selected>1080P</option><option value="2160P">2160P (4K)</option></select>
-            </div>
-            <div>
-              <label class="field-lbl">Select Size</label>
-              <select id="admMSize2" class="sel"><option value="1.1GB" selected>1.1GB</option><option value="1.8GB">1.8GB</option><option value="2.5GB">2.5GB</option><option value="8.4GB">8.4GB</option></select>
-            </div>
-          </div>
-          <input type="text" id="adm1080Url" class="inp" placeholder="1080P Video / Download Link" />
-        </div>
-
-        <div id="admSeriesBox" style="display:none; background:var(--surface-2); padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px;">
-          <div style="font-size:12px; font-weight:800; color:var(--emerald-mint); margin-bottom:8px;">📺 Select Season & Add Episodes</div>
-          <div class="grid-2">
-            <div>
-              <label class="field-lbl">Select Season</label>
-              <select id="admSeasonSel" class="sel">
-                <option value="Season 01">Season 01</option>
-                <option value="Season 02">Season 02</option>
-                <option value="Season 03">Season 03</option>
-                <option value="Season 04">Season 04</option>
-                <option value="Season 05">Season 05</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-lbl">Select Episode No.</label>
-              <select id="admEpNumSel" class="sel">
-                <option value="01">Episode 01</option><option value="02">Episode 02</option><option value="03">Episode 03</option>
-                <option value="04">Episode 04</option><option value="05">Episode 05</option><option value="06">Episode 06</option>
-                <option value="07">Episode 07</option><option value="08">Episode 08</option><option value="09">Episode 09</option>
-                <option value="10">Episode 10</option><option value="11">Episode 11</option><option value="12">Episode 12</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div>
-              <label class="field-lbl">Select File Size</label>
-              <select id="admEpSizeSel" class="sel">
-                <option value="95MB">95MB</option><option value="106.0MB" selected>106.0MB</option><option value="180MB">180MB</option>
-                <option value="320MB">320MB</option><option value="450MB">450MB</option><option value="750MB">750MB</option>
-              </select>
-            </div>
-            <div>
-              <label class="field-lbl">Select Duration</label>
-              <select id="admEpDurSel" class="sel">
-                <option value="25:00">25:00 min</option><option value="35:16" selected>35:16 min</option><option value="45:00">45:00 min</option>
-                <option value="55:00">55:00 min</option><option value="01:02:00">01:02:00 hr</option>
-              </select>
-            </div>
-          </div>
-
-          <label class="field-lbl">Episode Video / Download Link</label>
-          <input type="text" id="admEpUrlInp" class="inp" placeholder="Paste Episode Link (https://...)" />
-          <button type="button" class="btn-dark" style="width:100%; margin-bottom:8px; border-color:var(--emerald); color:var(--emerald-mint);" id="stageEpBtn">+ Add Selected Episode to Queue</button>
-          <div id="stagedEpList" style="font-size:11px; color:var(--muted);">No episodes queued yet.</div>
-        </div>
-
-        <button type="button" class="btn-green" id="addContentBtn">✅ Save & Publish Now</button>
-
-        <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
-          <div style="font-size:13px; font-weight:800; margin-bottom:8px;">📂 Manage Existing Items</div>
-          <div id="adminCatalogList"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <nav class="bottom-bar" id="bottomBar">
-    <button type="button" class="tab-btn active" data-page="home" id="tab-home">
-      <span>🏠</span>
-      <span>হোম</span>
-    </button>
-    <button type="button" class="tab-btn" data-page="downloads" id="tab-downloads">
-      <span>📥</span>
-      <span>ডাউনলোডস</span>
-      <span class="tab-badge" id="dlCountBadge">0</span>
-    </button>
-    <button type="button" class="tab-btn" data-page="me" id="tab-me">
-      <span>👤</span>
-      <span>মি</span>
-    </button>
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-nav="home"><span>🏠</span><span>Home</span></button>
+    <button type="button" class="nav-btn" data-nav="movies"><span>🎬</span><span>Movies</span></button>
+    <button type="button" class="nav-btn" data-nav="series"><span>📺</span><span>Series</span></button>
+    <button type="button" class="nav-btn" data-nav="drama"><span>🎭</span><span>Drama</span></button>
+    <button type="button" class="nav-btn" data-nav="categories"><span>🗂️</span><span>Categories</span></button>
+    <button type="button" class="nav-btn" data-nav="library"><span>📥</span><span>Downloads</span></button>
   </nav>
+
+  <!-- Admin Modal -->
+  <div class="modal-bg" id="adminModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>👑 MovieFather Admin</h3>
+        <button type="button" class="btn-sec" id="closeAdminModal">✕</button>
+      </div>
+
+      <div id="admAuthStep">
+        <label class="fld-lbl">Admin Password</label>
+        <input type="password" class="fld-inp" id="admPassInp" placeholder="admin123" />
+        <button type="button" class="btn-pri" id="admUnlockBtn">Unlock Admin</button>
+      </div>
+
+      <div id="admMainStep" style="display:none;">
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <button type="button" class="btn-sec" style="flex:1;" id="cloudSyncBtn">🔄 Sync Cloud</button>
+          <button type="button" class="btn-pri" style="flex:1;" id="cloudPushBtn">☁️ Push Cloud</button>
+        </div>
+
+        <label class="fld-lbl">Notice Banner Text</label>
+        <input type="text" class="fld-inp" id="admNoticeInp" />
+
+        <label class="fld-lbl">Title</label>
+        <input type="text" class="fld-inp" id="admTitleInp" placeholder="e.g. Stranger Things S05 [Dual Audio]" />
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="fld-lbl">Type</label>
+            <select class="fld-sel" id="admTypeSel">
+              <option value="Movie">Movie</option>
+              <option value="Series">Series</option>
+              <option value="Drama">Drama</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld-lbl">Language</label>
+            <select class="fld-sel" id="admLangSel">
+              <option value="Bangla">Bangla</option>
+              <option value="Hindi">Hindi</option>
+              <option value="Korean">Korean</option>
+              <option value="English">English</option>
+              <option value="Tamil">Tamil</option>
+              <option value="Dual Audio">Dual Audio</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="fld-lbl">OTT Platform</label>
+            <select class="fld-sel" id="admOttSel"></select>
+          </div>
+          <div>
+            <label class="fld-lbl">Quality Tag</label>
+            <select class="fld-sel" id="admQualTagSel">
+              <option value="WEB-DL">WEB-DL</option>
+              <option value="4K WEB-DL">4K WEB-DL</option>
+              <option value="1080p">1080p</option>
+              <option value="HDTC">HDTC</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="fld-lbl">Poster Image URL</label>
+        <input type="text" class="fld-inp" id="admPosterInp" placeholder="https://..." />
+
+        <label class="fld-lbl">Stream / Download Video URL</label>
+        <input type="text" class="fld-inp" id="admUrlInp" placeholder="https://...mp4" />
+
+        <label style="display:flex; align-items:center; gap:6px; font-size:12px; margin-bottom:10px;">
+          <input type="checkbox" id="admPinChk" /> Pin on Recently Updated
+        </label>
+
+        <button type="button" class="btn-pri" id="admSaveItemBtn">✅ Publish Content</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     (function () {
-      const FIREBASE_DB_URL = "https://moviefather-bd-default-rtdb.firebaseio.com";
+      const DB_URL = "https://moviefather-bd-default-rtdb.firebaseio.com";
       const ADMIN_PASS = "admin123";
-      const SAMPLE_STREAM = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+      const SAMPLE_MP4 = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4";
+      const SAMPLE_MP4_2 = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4";
 
-      const initialCatalog = [
+      const LANG_BUTTONS = [
+        { label: "BANGLA", flag: "🇧🇩", filter: "Bangla" },
+        { label: "BANGLA DUBBED", flag: "🎧", filter: "Bangla Dubbed" },
+        { label: "BOLLYWOOD", flag: "🎬", filter: "Bollywood" },
+        { label: "HINDI", flag: "🇮🇳", filter: "Hindi" },
+        { label: "DUAL AUDIO", flag: "🔊", filter: "Dual Audio" },
+        { label: "INDONESIAN", flag: "🇮🇩", filter: "Indonesian" },
+        { label: "ENGLISH", flag: "🇺🇸", filter: "English" },
+        { label: "+7 MORE", flag: "➕", filter: "All" }
+      ];
+
+      const BIG_CATEGORIES = [
+        { title: "ALL MOVIES", sub: "HD & 4K Movies", bg: "#172554", fg: "#93c5fd", nav: "movies" },
+        { title: "ALL SERIES & TV", sub: "Seasons & Episodes", bg: "#14532d", fg: "#86efac", nav: "series" },
+        { title: "ANIME ZONE", sub: "Sub & Dubbed", bg: "#3b0764", fg: "#d8b4fe", tag: "Anime" },
+        { title: "ONGOING SERIES", sub: "Weekly New Eps", bg: "#451a03", fg: "#fcd34d", tag: "Ongoing" },
+        { title: "K / J / C DRAMA", sub: "Asian Dramas", bg: "#4c0519", fg: "#fda4af", nav: "drama" },
+        { title: "SOUTH INDIAN", sub: "Tamil & Telugu", bg: "#083344", fg: "#67e8f9", filter: "Tamil" }
+      ];
+
+      const OTT_PLATFORMS = [
+        "Netflix", "Prime Video", "JioHotstar", "SonyLiv", "Zee5", "Chorki",
+        "Bongo", "Hoichoi", "Deepto Play", "iScreen", "MX Player", "Disney+",
+        "Crunchyroll", "Paramount+", "Viki", "HBO Max", "Hulu"
+      ];
+
+      const COLLECTIONS_14 = [
+        "MCU Universe", "DC Extended", "Salman Khan", "Shah Rukh Khan", "Horror Night",
+        "Crime & Thriller", "Sci-Fi Worlds", "Top IMDb", "Bengali Classics", "Korean Hits",
+        "Action Mania", "Romantic Picks", "Comedy Special", "Award Winners"
+      ];
+
+      const GENRES_24 = [
+        "Action", "Adventure", "Animation", "Biography", "Comedy", "Crime",
+        "Documentary", "Drama", "Family", "Fantasy", "History", "Horror",
+        "Music", "Mystery", "Romance", "Sci-Fi", "Short", "Sport",
+        "Superhero", "Thriller", "War", "Western", "Political", "Psychological"
+      ];
+
+      const LANGUAGES_25 = [
+        "Bangla", "Hindi", "English", "Korean", "Japanese", "Chinese",
+        "Tamil", "Telugu", "Malayalam", "Kannada", "Bengali Dubbed", "Hindi Dubbed",
+        "Dual Audio", "Turkish", "Spanish", "French", "German", "Arabic",
+        "Indonesian", "Thai", "Russian", "Portuguese", "Italian", "Persian", "Marathi"
+      ];
+
+      const seedItems = [
         {
-          id: "panchayat-hindi",
-          title: "Panchayat [Hindi]",
-          type: "Web Series",
-          genre: "Comedy",
-          lang: "Hindi",
-          year: "2024",
-          metaText: "2024 | Hindi | Comedy",
-          rating: "9.0",
-          uploader: "Maria Musa Mabintshi etc.",
-          poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500&q=80",
-          backdrop: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=900&q=80",
-          plot: "Comedy drama series about life in a remote village panchayat.",
-          qualities: ["480P", "1080P"],
-          seasons: {
-            "Season 01": [
-              { ep: "01", code: "S01 E01", size: "106.0MB", duration: "35:16", url: SAMPLE_STREAM },
-              { ep: "02", code: "S01 E02", size: "103.2MB", duration: "32:56", url: SAMPLE_STREAM },
-              { ep: "03", code: "S01 E03", size: "96.7MB", duration: "30:11", url: SAMPLE_STREAM },
-              { ep: "04", code: "S01 E04", size: "75.4MB", duration: "24:43", url: SAMPLE_STREAM }
-            ],
-            "Season 02": [
-              { ep: "01", code: "S02 E01", size: "112.4MB", duration: "36:40", url: SAMPLE_STREAM }
-            ]
-          },
-          comments: [{ user: "Rabbi", text: "Ready to use!" }]
+          id: "m-1", title: "Kalki 2898 AD [Dual Audio]", type: "Movie", lang: "Dual Audio",
+          ott: "Prime Video", qualityTag: "4K WEB-DL", pinned: true, views: "48.2K",
+          rating: "8.4", updated: "2h ago", collection: "Sci-Fi Worlds", genre: "Sci-Fi",
+          poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500&q=80",
+          plot: "A futuristic sci-fi action epic set in a dystopian world with high-octane battles.",
+          cast: ["Prabhas", "Amitabh Bachchan", "Deepika Padukone"],
+          screenshots: [
+            "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=700&q=80",
+            "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80"
+          ],
+          servers: ["Fast", "Backup", "Original"],
+          qualities: ["Auto", "2160p HEVC", "1080p", "720p", "480p"],
+          audios: ["Hindi", "Telugu", "English"],
+          url: SAMPLE_MP4
         },
         {
-          id: "scene-hindi",
-          title: "Scene [Hindi]",
-          type: "Movie",
-          genre: "Action",
-          lang: "Hindi",
-          year: "2026",
-          metaText: "2026 | Hindi | Action",
-          rating: "8.1",
-          uploader: "Ceranora",
+          id: "s-1", title: "Money Heist: Korea [Korean]", type: "Series", lang: "Korean",
+          ott: "Netflix", qualityTag: "WEB-DL", pinned: true, views: "63.5K",
+          rating: "8.1", updated: "5h ago", collection: "Korean Hits", genre: "Crime",
+          poster: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80",
+          plot: "A mastermind gathers a team of skilled thieves for a bold heist on the unified mint.",
+          cast: ["Yoo Ji-tae", "Park Hae-soo", "Jeon Jong-seo"],
+          screenshots: ["https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=700&q=80"],
+          servers: ["Fast", "Backup", "Original"],
+          qualities: ["Auto", "1080p", "720p", "480p"],
+          audios: ["Korean", "Hindi", "English"],
+          episodes: Array.from({ length: 10 }, (_, i) => ({
+            num: i + 1,
+            title: `Episode ${i + 1}`,
+            size: `${280 + i * 18}MB`,
+            url: i % 2 === 0 ? SAMPLE_MP4 : SAMPLE_MP4_2
+          }))
+        },
+        {
+          id: "d-1", title: "Vincenzo [Korean Drama]", type: "Drama", lang: "Korean",
+          ott: "Netflix", qualityTag: "1080p", pinned: false, views: "39.1K",
+          rating: "8.7", updated: "1d ago", collection: "Korean Hits", genre: "Drama",
           poster: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=500&q=80",
-          backdrop: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900&q=80",
-          plot: "Action thriller movie in multiple qualities.",
-          variants: [
-            { label: "480P Scene [Hindi]", quality: "480P", size: "472.2MB", duration: "02:27:30", url: SAMPLE_STREAM },
-            { label: "1080P Scene [Hindi]", quality: "1080P", size: "1.1GB", duration: "02:27:30", url: SAMPLE_STREAM }
-          ],
-          comments: []
+          plot: "An Italian mafia consigliere visits South Korea and takes on a corrupt conglomerate.",
+          cast: ["Song Joong-ki", "Jeon Yeo-been", "Ok Taec-yeon"],
+          screenshots: ["https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=700&q=80"],
+          servers: ["Fast", "Backup", "Original"],
+          qualities: ["Auto", "1080p", "720p", "480p"],
+          audios: ["Korean", "Hindi"],
+          episodes: Array.from({ length: 6 }, (_, i) => ({
+            num: i + 1,
+            title: `Part ${i + 1}`,
+            size: `${310 + i * 12}MB`,
+            url: SAMPLE_MP4_2
+          }))
         }
       ];
 
-      let catalog = JSON.parse(localStorage.getItem("mf_v8_catalog") || "null") || initialCatalog;
-      let downloads = JSON.parse(localStorage.getItem("mf_v8_downloads") || "[]");
-      let myList = JSON.parse(localStorage.getItem("mf_v8_mylist") || "[]");
-      let bookedIds = JSON.parse(localStorage.getItem("mf_v8_booked") || "[]");
-      let watchHistory = JSON.parse(localStorage.getItem("mf_v8_history") || "[]");
+      let items = JSON.parse(localStorage.getItem("mf_pro_items") || "null") || seedItems;
+      let noticeText = localStorage.getItem("mf_pro_notice") || document.getElementById("noticeText").textContent;
+      let downloads = JSON.parse(localStorage.getItem("mf_pro_dl") || "[]");
+      let history = JSON.parse(localStorage.getItem("mf_pro_hist") || "[]");
+      let watchlist = JSON.parse(localStorage.getItem("mf_pro_wl") || "[]");
+      let votes = JSON.parse(localStorage.getItem("mf_pro_votes") || "{}");
+      let fanId = localStorage.getItem("mf_pro_fanid") || ("MFBD-" + Math.floor(10000000 + Math.random() * 89999999));
+      localStorage.setItem("mf_pro_fanid", fanId);
 
-      let activeQuickFilter = "All";
+      let prefs = JSON.parse(localStorage.getItem("mf_pro_prefs") || "null") || {
+        wifiOnly: true, autoplayNext: true, pipMode: true, fitMode: "Contain",
+        speed: 1.0, subSize: "Medium", subColor: "#ffffff", subPos: "Bottom",
+        subBg: "Semi-Transparent", subEdge: "Drop Shadow", notifications: true
+      };
+
+      let activeLangFilter = "All";
+      let activeOttFilter = "";
+      let activeTagFilter = "";
+      let pageState = { movies: 1, series: 1, drama: 1 };
+      const PAGE_SIZE = 10;
+
       let currentItem = null;
-      let currentSeason = "Season 01";
-      let currentQuality = "480P";
-      let selectedEpIdx = 0;
-      let sheetCheckedKeys = new Set();
-      let stagedEpisodes = [];
+      let selServer = "Fast";
+      let selQuality = "Auto";
+      let selAudio = "Hindi";
+      let selEpIdx = 0;
+      let detailTab = "screenshots";
+      let ccOn = false;
 
-      const speeds = [0.5, 1.0, 1.25, 1.5, 2.0];
-      let speedIdx = 1;
-      let subEnabled = false;
-      const vid = document.getElementById("htmlVideoPlayer");
+      const vid = document.getElementById("mainPlayer");
 
-      function persist() {
-        localStorage.setItem("mf_v8_catalog", JSON.stringify(catalog));
-        localStorage.setItem("mf_v8_downloads", JSON.stringify(downloads));
-        localStorage.setItem("mf_v8_mylist", JSON.stringify(myList));
-        localStorage.setItem("mf_v8_booked", JSON.stringify(bookedIds));
-        localStorage.setItem("mf_v8_history", JSON.stringify(watchHistory));
-        updateBadge();
+      function saveAll() {
+        localStorage.setItem("mf_pro_items", JSON.stringify(items));
+        localStorage.setItem("mf_pro_notice", noticeText);
+        localStorage.setItem("mf_pro_dl", JSON.stringify(downloads));
+        localStorage.setItem("mf_pro_hist", JSON.stringify(history));
+        localStorage.setItem("mf_pro_wl", JSON.stringify(watchlist));
+        localStorage.setItem("mf_pro_votes", JSON.stringify(votes));
+        localStorage.setItem("mf_pro_prefs", JSON.stringify(prefs));
+        document.getElementById("noticeText").textContent = noticeText;
       }
 
-      function updateBadge() {
-        const badge = document.getElementById("dlCountBadge");
-        badge.style.display = downloads.length > 0 ? "inline-block" : "none";
-        badge.textContent = downloads.length;
-        document.getElementById("myListCount").textContent = myList.length;
-        document.getElementById("histCount").textContent = watchHistory.length;
+      function setStatus(txt) {
+        document.getElementById("hudStatus").textContent = txt;
       }
 
-      function formatTime(sec) {
-        if (!isFinite(sec)) return "00:00";
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      function fmtTime(s) {
+        if (!isFinite(s)) return "00:00";
+        const m = Math.floor(s / 60);
+        const sec = Math.floor(s % 60);
+        return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
       }
 
-      function switchPage(pageName) {
-        vid.pause();
-        document.getElementById("detailScreen").classList.remove("active");
-        document.getElementById("floatDlBtn").style.display = "none";
-        document.getElementById("topHeader").style.display = "flex";
-
-        ["homePage", "downloadsPage", "mePage"].forEach(id => document.getElementById(id).classList.remove("active"));
-        ["tab-home", "tab-downloads", "tab-me"].forEach(id => document.getElementById(id).classList.remove("active"));
-
-        if (pageName === "downloads") {
-          document.getElementById("downloadsPage").classList.add("active");
-          document.getElementById("tab-downloads").classList.add("active");
-          renderDownloadsPage();
-        } else if (pageName === "me") {
-          document.getElementById("mePage").classList.add("active");
-          document.getElementById("tab-me").classList.add("active");
-          renderMePage();
-        } else {
-          document.getElementById("homePage").classList.add("active");
-          document.getElementById("tab-home").classList.add("active");
-          renderHomeCatalog();
+      function switchNav(name) {
+        document.getElementById("detailView").classList.remove("active");
+        if (!vid.paused && currentItem) {
+          document.getElementById("miniPlayer").classList.add("active");
+          document.getElementById("miniTitle").textContent = currentItem.title;
         }
+        document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-nav") === name));
+        document.getElementById("page-" + name).classList.add("active");
+
+        if (name === "home") renderHome();
+        if (name === "movies") renderPagedSection("Movie", "movies");
+        if (name === "series") renderPagedSection("Series", "series");
+        if (name === "drama") renderPagedSection("Drama", "drama");
+        if (name === "categories") renderCategoriesPage();
+        if (name === "library") renderLibrary("downloads");
       }
 
-      function renderHomeCatalog() {
-        const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
-        const filtered = catalog.filter(item => {
-          const matchQuick = activeQuickFilter === "All" || item.type === activeQuickFilter || item.lang === activeQuickFilter || item.genre === activeQuickFilter;
-          const matchQuery = !q || (item.title || "").toLowerCase().includes(q);
-          return matchQuick && matchQuery;
-        });
-
-        const featured = filtered[0] || catalog[0];
-        if (featured) {
-          document.getElementById("heroImg").src = featured.backdrop || featured.poster;
-          document.getElementById("heroTitle").textContent = featured.title;
-          document.getElementById("heroMeta").textContent = `${featured.metaText || featured.year || ""} • ${featured.type}`;
-          document.getElementById("heroPlayBtn").onclick = () => openDetailScreen(featured.id, true);
-          document.getElementById("heroDlBtn").onclick = () => { openDetailScreen(featured.id, false); openDownloadSheet(false); };
-        }
-
-        const movies = filtered.filter(x => x.type === "Movie" && !x.comingSoon);
-        const series = filtered.filter(x => x.type === "Web Series" && !x.comingSoon);
-        const coming = filtered.filter(x => Boolean(x.comingSoon));
-
-        document.getElementById("moviesCount").textContent = `${movies.length} Movies`;
-        document.getElementById("seriesCount").textContent = `${series.length} Web Series`;
-        document.getElementById("comingCount").textContent = `${coming.length} Titles`;
-
-        document.getElementById("moviesGrid").innerHTML = renderCardsHtml(movies, false);
-        document.getElementById("seriesGrid").innerHTML = renderCardsHtml(series, false);
-        document.getElementById("comingGrid").innerHTML = renderCardsHtml(coming, true);
-
-        document.querySelectorAll("#homePage .movie-card").forEach(card => {
-          card.addEventListener("click", e => {
-            if (e.target.classList.contains("book-btn")) return;
-            openDetailScreen(card.getAttribute("data-id"), false);
-          });
-        });
-
-        document.querySelectorAll("#homePage .book-btn").forEach(btn => {
-          btn.addEventListener("click", e => {
-            e.stopPropagation();
-            const id = btn.getAttribute("data-id");
-            const idx = bookedIds.indexOf(id);
-            if (idx > -1) bookedIds.splice(idx, 1);
-            else bookedIds.push(id);
-            persist();
-            renderHomeCatalog();
-          });
+      function filteredList(baseList) {
+        const q = (document.getElementById("globalSearchInp").value || "").trim().toLowerCase();
+        return baseList.filter(it => {
+          const mLang = activeLangFilter === "All" || (it.lang || "").toLowerCase().includes(activeLangFilter.toLowerCase());
+          const mOtt = !activeOttFilter || it.ott === activeOttFilter;
+          const mTag = !activeTagFilter || (it.genre || "").toLowerCase().includes(activeTagFilter.toLowerCase()) || (it.collection || "").toLowerCase().includes(activeTagFilter.toLowerCase());
+          const mQ = !q || (it.title || "").toLowerCase().includes(q) || (it.ott || "").toLowerCase().includes(q);
+          return mLang && mOtt && mTag && mQ;
         });
       }
 
-      function renderCardsHtml(list, isComing) {
-        if (!list.length) return `<div style="grid-column:span 3; font-size:12px; color:var(--muted); padding:8px 0;">No items found.</div>`;
-        return list.map(item => {
-          const isBooked = bookedIds.includes(item.id);
-          const count = (item.bookedCount || 1200) + (isBooked ? 1 : 0);
-          return `
-            <div class="movie-card" data-id="${item.id}">
-              <div class="poster-box">
-                <img src="${item.poster}" alt="${item.title}" />
-                <span class="tag-top-right">${item.lang || "Hindi"}</span>
-                <span class="tag-bottom-left">${item.type === "Web Series" ? "SERIES" : "MOVIE"}</span>
+      function cardHtml(it) {
+        return `
+          <div class="media-card" data-open-id="${it.id}">
+            <div class="poster-wrap">
+              <img src="${it.poster}" alt="${it.title}" />
+              ${it.pinned ? `<span class="badge-pin">PINNED</span>` : ""}
+              <span class="badge-qual">${it.qualityTag || "WEB-DL"}</span>
+              <span class="badge-kind">${it.type.toUpperCase()}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${it.title}</div>
+              <div class="card-stats">
+                <span>👁 ${it.views || "12.4K"}</span>
+                <span>★ ${it.rating || "8.0"} • ${it.updated || "New"}</span>
               </div>
-              <div class="card-name">${item.title}</div>
-              ${isComing ? `<button type="button" class="book-btn ${isBooked ? "booked" : ""}" data-id="${item.id}">${isBooked ? "✓ Booked" : "+ Book"} (${count})</button>` : ""}
+              <div class="card-lang">${it.lang} • ${it.ott || "OTT"}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindCardClicks(container) {
+        container.querySelectorAll("[data-open-id]").forEach(el => {
+          el.addEventListener("click", () => openDetail(el.getAttribute("data-open-id")));
+        });
+      }
+
+      function renderHome() {
+        const langBox = document.getElementById("homeLangGrid");
+        langBox.innerHTML = LANG_BUTTONS.map(b => `
+          <button type="button" class="lang-chip ${activeLangFilter === b.filter ? "active" : ""}" data-lfilter="${b.filter}">
+            <span>${b.flag}</span><span>${b.label}</span>
+          </button>
+        `).join("");
+        langBox.querySelectorAll("[data-lfilter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeLangFilter = btn.getAttribute("data-lfilter");
+            activeOttFilter = "";
+            renderHome();
+          });
+        });
+
+        const catBox = document.getElementById("homeBigCatGrid");
+        catBox.innerHTML = BIG_CATEGORIES.map((c, idx) => `
+          <div class="big-cat-card" style="background:${c.bg}; color:${c.fg};" data-bc="${idx}">
+            <div class="big-cat-title">${c.title}</div>
+            <div class="big-cat-sub">${c.sub}</div>
+          </div>
+        `).join("");
+        catBox.querySelectorAll("[data-bc]").forEach(el => {
+          el.addEventListener("click", () => {
+            const c = BIG_CATEGORIES[Number(el.getAttribute("data-bc"))];
+            if (c.nav) switchNav(c.nav);
+            else if (c.filter) { activeLangFilter = c.filter; renderHome(); }
+            else if (c.tag) { activeTagFilter = c.tag; renderHome(); }
+          });
+        });
+
+        const ottBox = document.getElementById("homeOttStrip");
+        ottBox.innerHTML = OTT_PLATFORMS.map((name, i) => {
+          const cnt = items.filter(x => x.ott === name).length;
+          return `
+            <div class="ott-item ${activeOttFilter === name ? "active" : ""}" data-ott="${name}">
+              ${i < 6 ? `<span class="ott-new">NEW</span>` : ""}
+              <div class="ott-circle">${name.slice(0, 2).toUpperCase()}</div>
+              <div class="ott-name">${name}</div>
+              <div class="ott-cnt">${cnt} titles</div>
             </div>
           `;
         }).join("");
+        ottBox.querySelectorAll("[data-ott]").forEach(el => {
+          el.addEventListener("click", () => {
+            const val = el.getAttribute("data-ott");
+            activeOttFilter = activeOttFilter === val ? "" : val;
+            renderHome();
+          });
+        });
+
+        const list = filteredList(items);
+        document.getElementById("homeFeedTitle").textContent = activeOttFilter
+          ? `📺 ${activeOttFilter}`
+          : activeTagFilter
+            ? `🔥 ${activeTagFilter}`
+            : "🔥 Recently Updated";
+
+        const grid = document.getElementById("homeRecentGrid");
+        grid.innerHTML = list.length ? list.map(cardHtml).join("") : `<div style="grid-column:span 2; color:var(--muted); font-size:12px;">No matching items.</div>`;
+        bindCardClicks(grid);
       }
 
-      function loadStreamIntoPlayer(url, autoPlay = false) {
-        vid.src = url || SAMPLE_STREAM;
-        vid.poster = (currentItem && (currentItem.backdrop || currentItem.poster)) || "";
-        document.getElementById("pSeekBar").value = 0;
-        if (autoPlay) {
-          vid.play().then(() => { document.getElementById("pPlayPauseBtn").textContent = "❚❚"; }).catch(() => {});
-        } else {
-          document.getElementById("pPlayPauseBtn").textContent = "▶";
-        }
-      }
+      function renderPagedSection(typeName, key) {
+        const allOfType = filteredList(items.filter(x => x.type === typeName));
+        const totalPages = Math.max(1, Math.ceil(allOfType.length / PAGE_SIZE));
+        if (pageState[key] > totalPages) pageState[key] = 1;
+        const cur = pageState[key];
+        const slice = allOfType.slice((cur - 1) * PAGE_SIZE, cur * PAGE_SIZE);
 
-      function openDetailScreen(id, autoPlay = false) {
-        currentItem = catalog.find(x => x.id === id);
-        if (!currentItem) return;
-
-        if (!watchHistory.includes(currentItem.id)) {
-          watchHistory.unshift(currentItem.id);
-          persist();
-        }
-
-        ["homePage", "downloadsPage", "mePage"].forEach(p => document.getElementById(p).classList.remove("active"));
-        document.getElementById("topHeader").style.display = "none";
-        document.getElementById("detailScreen").classList.add("active");
-
-        document.getElementById("detailName").textContent = currentItem.title;
-        document.getElementById("detailPlot").textContent = currentItem.plot || "";
-        document.getElementById("detailPlot").style.display = "none";
-        document.getElementById("uploaderLabel").textContent = `Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ`;
-
-        const isSeries = currentItem.type === "Web Series";
-        const seasonNames = isSeries && currentItem.seasons ? Object.keys(currentItem.seasons) : [];
-        const seasonInfo = isSeries ? ` | ${seasonNames.length || 1} seasons` : "";
-
-        document.getElementById("detailMetaLine").innerHTML = `
-          <span>🎬</span>
-          <span class="rating-star">★ ${currentItem.rating || "8.2"}</span>
-          <span>| ${currentItem.metaText || currentItem.year || "2026"}${seasonInfo}</span>
+        document.getElementById(key + "Meta").textContent = `${allOfType.length} items`;
+        const pager = document.getElementById(key + "Pager");
+        pager.innerHTML = `
+          <button type="button" class="pager-btn" id="pgPrev_${key}">&lt;</button>
+          <span>${cur} / ${totalPages}</span>
+          <div style="display:flex; gap:5px; align-items:center;">
+            <input type="number" min="1" max="${totalPages}" value="${cur}" class="pager-go-input" id="pgInp_${key}" />
+            <button type="button" class="pager-btn" id="pgGo_${key}">Go</button>
+          </div>
+          <button type="button" class="pager-btn" id="pgNext_${key}">&gt;</button>
         `;
 
-        const listBtn = document.getElementById("addListBtn");
-        const saved = myList.includes(currentItem.id);
-        listBtn.classList.toggle("active", saved);
-        listBtn.textContent = saved ? "✓ Added to list" : "➕ Add to list";
+        document.getElementById("pgPrev_" + key).addEventListener("click", () => {
+          if (pageState[key] > 1) { pageState[key]--; renderPagedSection(typeName, key); }
+        });
+        document.getElementById("pgNext_" + key).addEventListener("click", () => {
+          if (pageState[key] < totalPages) { pageState[key]++; renderPagedSection(typeName, key); }
+        });
+        document.getElementById("pgGo_" + key).addEventListener("click", () => {
+          const val = parseInt(document.getElementById("pgInp_" + key).value, 10);
+          if (val >= 1 && val <= totalPages) { pageState[key] = val; renderPagedSection(typeName, key); }
+        });
 
-        const floatBtn = document.getElementById("floatDlBtn");
-        floatBtn.style.display = "block";
-        document.getElementById("pNextEpBtn").style.display = isSeries ? "inline-block" : "none";
-
-        if (isSeries) {
-          floatBtn.className = "float-dl-pill series";
-          floatBtn.textContent = "⬇ Download";
-          currentSeason = seasonNames[0] || "Season 01";
-          currentQuality = (currentItem.qualities && currentItem.qualities[0]) || "480P";
-          selectedEpIdx = 0;
-          document.getElementById("pQualBtn").textContent = currentQuality;
-          const firstEp = (currentItem.seasons[currentSeason] || [])[0];
-          loadStreamIntoPlayer(firstEp ? firstEp.url : SAMPLE_STREAM, autoPlay);
-          renderSeriesDetailBlock();
-        } else {
-          floatBtn.className = "float-dl-pill movie";
-          const firstVar = (currentItem.variants && currentItem.variants[0]) || { quality: "1080P", size: "1.1GB", url: SAMPLE_STREAM };
-          currentQuality = firstVar.quality || "1080P";
-          document.getElementById("pQualBtn").textContent = currentQuality;
-          floatBtn.textContent = `⬇ Download · ${firstVar.size}`;
-          loadStreamIntoPlayer(firstVar.url, autoPlay);
-          document.getElementById("dynamicResources").innerHTML = `
-            <div class="controls-row"><select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option><option>Original</option></select></div>
-            <div class="movie-bar" id="movieResourceBar">${currentItem.title}</div>
-          `;
-          document.getElementById("movieResourceBar").addEventListener("click", () => openDownloadSheet(false));
-        }
-
-        const suggestions = catalog.filter(x => x.id !== currentItem.id);
-        const fyGrid = document.getElementById("forYouGrid");
-        fyGrid.innerHTML = renderCardsHtml(suggestions, false);
-        fyGrid.querySelectorAll(".movie-card").forEach(c => c.addEventListener("click", () => openDetailScreen(c.getAttribute("data-id"), false)));
-
-        switchSubTab("foryou");
-        renderCommentsList();
-        window.scrollTo(0, 0);
+        const grid = document.getElementById(key + "Grid");
+        grid.innerHTML = slice.length ? slice.map(cardHtml).join("") : `<div style="grid-column:span 2; color:var(--muted); font-size:12px;">No items in this section.</div>`;
+        bindCardClicks(grid);
       }
 
-      function renderSeriesDetailBlock() {
-        const seasons = currentItem.seasons || {};
-        const seasonList = Object.keys(seasons);
-        const episodes = seasons[currentSeason] || [];
-        const qualities = currentItem.qualities || ["480P", "1080P"];
-
-        document.getElementById("dynamicResources").innerHTML = `
-          <div class="controls-row">
-            <select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option><option>Original</option></select>
-            <select class="dd-select" id="seriesSeasonSel">
-              ${seasonList.map(s => `<option value="${s}" ${s === currentSeason ? "selected" : ""}>${s}</option>`).join("")}
-            </select>
-          </div>
-          <div class="controls-row">
-            ${qualities.map(q => `<button type="button" class="qual-btn ${q === currentQuality ? "active" : ""}" data-q="${q}">👑 ${q}</button>`).join("")}
-          </div>
-          <div class="episode-grid">
-            <button type="button" class="ep-cell all-cell" id="epAllCell">All</button>
-            ${episodes.map((ep, idx) => `<button type="button" class="ep-cell ${idx === selectedEpIdx ? "active" : ""}" data-idx="${idx}">${ep.ep}</button>`).join("")}
-          </div>
-        `;
-
-        const container = document.getElementById("dynamicResources");
-        document.getElementById("seriesSeasonSel").addEventListener("change", e => {
-          currentSeason = e.target.value;
-          selectedEpIdx = 0;
-          const ep = (seasons[currentSeason] || [])[0];
-          loadStreamIntoPlayer(ep ? ep.url : SAMPLE_STREAM, true);
-          renderSeriesDetailBlock();
-        });
-
-        container.querySelectorAll(".qual-btn").forEach(btn => {
-          btn.addEventListener("click", () => {
-            currentQuality = btn.getAttribute("data-q");
-            document.getElementById("pQualBtn").textContent = currentQuality;
-            renderSeriesDetailBlock();
-          });
-        });
-
-        container.querySelectorAll(".ep-cell[data-idx]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            selectedEpIdx = Number(btn.getAttribute("data-idx"));
-            const ep = episodes[selectedEpIdx];
-            loadStreamIntoPlayer(ep ? ep.url : SAMPLE_STREAM, true);
-            renderSeriesDetailBlock();
-          });
-        });
-
-        const allCell = document.getElementById("epAllCell");
-        if (allCell) allCell.addEventListener("click", () => openDownloadSheet(true));
-      }
-
-      document.getElementById("pPlayPauseBtn").addEventListener("click", () => {
-        if (vid.paused) { vid.play(); document.getElementById("pPlayPauseBtn").textContent = "❚❚"; }
-        else { vid.pause(); document.getElementById("pPlayPauseBtn").textContent = "▶"; }
-      });
-      document.getElementById("pRewBtn").addEventListener("click", () => { vid.currentTime = Math.max(0, vid.currentTime - 10); });
-      document.getElementById("pFwdBtn").addEventListener("click", () => { vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + 10); });
-      vid.addEventListener("timeupdate", () => {
-        document.getElementById("pSeekBar").value = vid.duration ? (vid.currentTime / vid.duration) * 100 : 0;
-        document.getElementById("pTimeText").textContent = `${formatTime(vid.currentTime)} / ${formatTime(vid.duration)}`;
-      });
-      document.getElementById("pSeekBar").addEventListener("input", e => {
-        if (vid.duration) vid.currentTime = (Number(e.target.value) / 100) * vid.duration;
-      });
-      document.getElementById("pSpeedBtn").addEventListener("click", () => {
-        speedIdx = (speedIdx + 1) % speeds.length;
-        vid.playbackRate = speeds[speedIdx];
-        document.getElementById("pSpeedBtn").textContent = `${speeds[speedIdx]}x`;
-      });
-      document.getElementById("pQualBtn").addEventListener("click", () => {
-        const order = ["480P", "1080P", "2160P"];
-        currentQuality = order[(order.indexOf(currentQuality) + 1) % order.length];
-        document.getElementById("pQualBtn").textContent = currentQuality;
-        if (currentItem && currentItem.type === "Web Series") renderSeriesDetailBlock();
-      });
-      document.getElementById("pSubBtn").addEventListener("click", () => {
-        subEnabled = !subEnabled;
-        document.getElementById("pSubBtn").textContent = subEnabled ? "CC: On" : "CC: Off";
-        document.getElementById("subOverlay").style.display = subEnabled ? "block" : "none";
-      });
-      document.getElementById("pNextEpBtn").addEventListener("click", () => {
-        if (!currentItem || currentItem.type !== "Web Series") return;
-        const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
-        if (selectedEpIdx + 1 < eps.length) {
-          selectedEpIdx++;
-          loadStreamIntoPlayer(eps[selectedEpIdx].url, true);
-          renderSeriesDetailBlock();
-        }
-      });
-      document.getElementById("pFullBtn").addEventListener("click", () => {
-        const stage = document.getElementById("playerStage");
-        if (!document.fullscreenElement) { if (stage.requestFullscreen) stage.requestFullscreen(); }
-        else { if (document.exitFullscreen) document.exitFullscreen(); }
-      });
-
-      function openDownloadSheet(selectAllByDefault = false) {
-        if (!currentItem) return;
-        const isSeries = currentItem.type === "Web Series";
-        const body = document.getElementById("sheetBody");
-        const goBtn = document.getElementById("sheetConfirmBtn");
-        sheetCheckedKeys.clear();
-
-        if (isSeries) {
-          goBtn.className = "sheet-go-btn series";
-          const seasons = currentItem.seasons || {};
-          const seasonList = Object.keys(seasons);
-          const eps = seasons[currentSeason] || [];
-          const qualities = currentItem.qualities || ["480P", "1080P"];
-
-          if (selectAllByDefault) eps.forEach((_, i) => sheetCheckedKeys.add(i));
-          else sheetCheckedKeys.add(selectedEpIdx);
-
-          body.innerHTML = `
-            <div class="sheet-res-box">
-              <div class="res-heading" style="margin-bottom:8px;"><h3>Resources</h3><span>Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ</span></div>
-              <div class="controls-row" style="margin-bottom:8px;">
-                <select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option></select>
-                <select class="dd-select" id="sheetSeasonSel">${seasonList.map(s => `<option value="${s}" ${s === currentSeason ? "selected" : ""}>${s}</option>`).join("")}</select>
-              </div>
-              <div class="controls-row" style="margin-bottom:0;">
-                ${qualities.map(q => `<button type="button" class="qual-btn ${q === currentQuality ? "active" : ""}" data-sq="${q}">👑 ${q}</button>`).join("")}
-              </div>
-            </div>
-            <div id="sheetEpRows"></div>
-          `;
-          renderSheetEpisodeRows(eps);
-          document.getElementById("sheetSeasonSel").addEventListener("change", e => {
-            currentSeason = e.target.value;
-            sheetCheckedKeys.clear();
-            sheetCheckedKeys.add(0);
-            renderSheetEpisodeRows(seasons[currentSeason] || []);
-            updateSheetFooterSummary();
-          });
-          body.querySelectorAll(".qual-btn[data-sq]").forEach(btn => {
+      function renderCategoriesPage() {
+        const fillChips = (id, arr, mode) => {
+          const box = document.getElementById(id);
+          box.innerHTML = arr.map(lbl => `<button type="button" class="cat-chip-btn" data-cval="${lbl}">${lbl}</button>`).join("");
+          box.querySelectorAll("[data-cval]").forEach(btn => {
             btn.addEventListener("click", () => {
-              currentQuality = btn.getAttribute("data-sq");
-              body.querySelectorAll(".qual-btn[data-sq]").forEach(b => b.classList.remove("active"));
-              btn.classList.add("active");
-              updateSheetFooterSummary();
+              const v = btn.getAttribute("data-cval");
+              if (mode === "lang") { activeLangFilter = v; activeTagFilter = ""; }
+              else { activeTagFilter = v; activeLangFilter = "All"; }
+              switchNav("home");
             });
           });
+        };
+        fillChips("collectionsList", COLLECTIONS_14, "tag");
+        fillChips("genresList", GENRES_24, "tag");
+        fillChips("languagesList", LANGUAGES_25, "lang");
+      }
+
+      function getCurrentStreamUrl() {
+        if (!currentItem) return SAMPLE_MP4;
+        if (Array.isArray(currentItem.episodes) && currentItem.episodes.length) {
+          return (currentItem.episodes[selEpIdx] && currentItem.episodes[selEpIdx].url) || currentItem.url || SAMPLE_MP4;
+        }
+        return currentItem.url || SAMPLE_MP4;
+      }
+
+      function loadPlayerSource(autoPlay) {
+        const src = getCurrentStreamUrl();
+        const prevTime = Number(localStorage.getItem("mf_pos_" + (currentItem ? currentItem.id : "x") + "_" + selEpIdx) || 0);
+        setStatus("Buffering...");
+        vid.src = src;
+        vid.playbackRate = prefs.speed || 1.0;
+        vid.style.objectFit = prefs.fitMode === "Fill" ? "cover" : "contain";
+        vid.onloadedmetadata = () => {
+          if (prevTime > 2 && prevTime < vid.duration - 5) vid.currentTime = prevTime;
+          setStatus(vid.paused ? "Paused" : "Playing");
+        };
+        if (autoPlay) {
+          vid.play().then(() => {
+            setStatus("Playing");
+            document.getElementById("hudPlayBtn").textContent = "❚❚";
+          }).catch(() => setStatus("Ready"));
+        }
+        updateHudText();
+      }
+
+      function updateHudText() {
+        const qLabel = selQuality === "Auto" ? "Auto (480p)" : selQuality;
+        document.getElementById("hudQualityAudio").textContent = `${qLabel} • ${selAudio} • ${selServer}`;
+      }
+
+      function openDetail(id) {
+        const found = items.find(x => x.id === id);
+        if (!found) return;
+        currentItem = found;
+        selServer = (found.servers && found.servers[0]) || "Fast";
+        selQuality = (found.qualities && found.qualities[0]) || "Auto";
+        selAudio = (found.audios && found.audios[0]) || found.lang || "Hindi";
+        selEpIdx = 0;
+
+        if (!history.includes(found.id)) {
+          history.unshift(found.id);
+          saveAll();
+        }
+
+        document.getElementById("miniPlayer").classList.remove("active");
+        document.getElementById("detailView").classList.add("active");
+        loadPlayerSource(true);
+        renderDetailBody();
+      }
+
+      function renderDetailBody() {
+        const it = currentItem;
+        const inWl = watchlist.includes(it.id);
+        const vObj = votes[it.id] || { must: 84, good: 12, avg: 4, picked: "" };
+        const totalV = vObj.must + vObj.good + vObj.avg;
+        const pct = n => totalV ? Math.round((n / totalV) * 100) : 0;
+
+        const epsHtml = Array.isArray(it.episodes) && it.episodes.length ? `
+          <div class="sel-group-title">EPISODES (${it.episodes.length})</div>
+          <div class="ep-grid">
+            ${it.episodes.map((ep, idx) => `
+              <button type="button" class="ep-btn ${idx === selEpIdx ? "active" : ""}" data-epidx="${idx}">
+                EP ${ep.num}${idx === it.episodes.length - 1 ? "<br><span style='font-size:8px;opacity:0.8;'>END</span>" : ""}
+              </button>
+            `).join("")}
+          </div>
+        ` : "";
+
+        let subTabContent = "";
+        if (detailTab === "screenshots") {
+          const shots = it.screenshots && it.screenshots.length ? it.screenshots : [it.poster];
+          subTabContent = `<div style="display:flex; gap:8px; overflow-x:auto;">${shots.map(u => `<img src="${u}" style="width:210px; height:120px; object-fit:cover; border-radius:9px; border:1px solid var(--border);" />`).join("")}</div>`;
+        } else if (detailTab === "storyline") {
+          subTabContent = `<p style="font-size:12px; color:var(--muted); line-height:1.55;">${it.plot || "No storyline added yet."}</p>`;
+        } else if (detailTab === "cast") {
+          const cList = it.cast && it.cast.length ? it.cast : ["Featured Cast"];
+          subTabContent = `<div class="chip-row">${cList.map(c => `<span class="opt-chip">${c}</span>`).join("")}</div>`;
+        } else if (detailTab === "comments") {
+          subTabContent = `<div style="padding:14px; text-align:center; color:var(--muted); font-size:12px; background:var(--surface); border-radius:10px; border:1px solid var(--border);">Comments are coming soon</div>`;
         } else {
-          goBtn.className = "sheet-go-btn movie";
-          const variants = currentItem.variants || [{ label: `1080P ${currentItem.title}`, quality: "1080P", size: "1.1GB", duration: "02:15:00", url: SAMPLE_STREAM }];
-          sheetCheckedKeys.add(0);
-          body.innerHTML = `
-            <div class="sheet-res-box">
-              <div class="res-heading" style="margin-bottom:8px;"><h3>Resources</h3><span>Uploaded by ${currentItem.uploader || "MovieFather BD"} ⓘ</span></div>
-              <select class="dd-select"><option>${currentItem.lang || "Hindi"} dub</option></select>
+          const rel = items.filter(x => x.id !== it.id).slice(0, 4);
+          subTabContent = `<div class="media-grid" style="padding:0;">${rel.map(cardHtml).join("")}</div>`;
+        }
+
+        const body = document.getElementById("detailBody");
+        body.innerHTML = `
+          <div style="font-size:17px; font-weight:900;">${it.title}</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:3px;">★ ${it.rating} • ${it.type} • ${it.ott || "OTT"} • 👁 ${it.views}</div>
+
+          <div class="sel-group-title">SERVERS</div>
+          <div class="chip-row">
+            ${(it.servers || ["Fast", "Backup", "Original"]).map(s => `<button type="button" class="opt-chip ${selServer === s ? "active" : ""}" data-srv="${s}">${s}</button>`).join("")}
+          </div>
+
+          <div class="sel-group-title">QUALITY</div>
+          <div class="chip-row">
+            ${(it.qualities || ["Auto", "1080p", "720p", "480p"]).map(q => `<button type="button" class="opt-chip ${selQuality === q ? "active" : ""}" data-qual="${q}">${q}</button>`).join("")}
+          </div>
+
+          <div class="sel-group-title">AUDIO</div>
+          <div class="chip-row">
+            ${(it.audios || [it.lang || "Hindi"]).map(a => `<button type="button" class="opt-chip ${selAudio === a ? "active" : ""}" data-aud="${a}">${a}</button>`).join("")}
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="act-btn" id="detWlBtn">${inWl ? "✓ WatchList" : "+ Add WatchList"}</button>
+            <button type="button" class="act-btn" id="detDlBtn">⬇ Save Download</button>
+            <button type="button" class="act-btn" id="detTrailerBtn">🎬 Watch Trailer</button>
+          </div>
+
+          <div class="vote-card">
+            <div style="font-size:12px; font-weight:900;">👍 Highly Recommended</div>
+            <div class="vote-grid">
+              <button type="button" class="vote-btn ${vObj.picked === "must" ? "active" : ""}" data-vt="must">🔥 Must Watch<br><span style="font-size:10px;">${pct(vObj.must)}% (${vObj.must})</span></button>
+              <button type="button" class="vote-btn ${vObj.picked === "good" ? "active" : ""}" data-vt="good">👍 Good<br><span style="font-size:10px;">${pct(vObj.good)}% (${vObj.good})</span></button>
+              <button type="button" class="vote-btn ${vObj.picked === "avg" ? "active" : ""}" data-vt="avg">😐 Average<br><span style="font-size:10px;">${pct(vObj.avg)}% (${vObj.avg})</span></button>
             </div>
-            ${variants.map((v, i) => `
-              <div class="dl-option-row" data-vidx="${i}">
-                <div><div class="dl-option-title">${v.label}</div><div class="dl-option-sub">${v.size} | ${v.duration || "02:15:00"}</div></div>
-                <span class="check-circle movie ${sheetCheckedKeys.has(i) ? "checked" : ""}" id="vcheck-${i}">${sheetCheckedKeys.has(i) ? "✓" : ""}</span>
+          </div>
+
+          ${epsHtml}
+
+          <div class="tab-line">
+            <button type="button" class="dtab ${detailTab === "screenshots" ? "active" : ""}" data-dtab="screenshots">Screenshots</button>
+            <button type="button" class="dtab ${detailTab === "storyline" ? "active" : ""}" data-dtab="storyline">Storyline</button>
+            <button type="button" class="dtab ${detailTab === "cast" ? "active" : ""}" data-dtab="cast">Cast</button>
+            <button type="button" class="dtab ${detailTab === "comments" ? "active" : ""}" data-dtab="comments">COMMENTS</button>
+            <button type="button" class="dtab ${detailTab === "related" ? "active" : ""}" data-dtab="related">ALSO WATCH &amp; DOWNLOAD</button>
+          </div>
+
+          <div id="detailSubContent">${subTabContent}</div>
+        `;
+
+        body.querySelectorAll("[data-srv]").forEach(b => b.addEventListener("click", () => {
+          selServer = b.getAttribute("data-srv");
+          updateHudText();
+          renderDetailBody();
+        }));
+        body.querySelectorAll("[data-qual]").forEach(b => b.addEventListener("click", () => {
+          selQuality = b.getAttribute("data-qual");
+          updateHudText();
+          renderDetailBody();
+        }));
+        body.querySelectorAll("[data-aud]").forEach(b => b.addEventListener("click", () => {
+          selAudio = b.getAttribute("data-aud");
+          updateHudText();
+          renderDetailBody();
+        }));
+        body.querySelectorAll("[data-epidx]").forEach(b => b.addEventListener("click", () => {
+          selEpIdx = Number(b.getAttribute("data-epidx"));
+          loadPlayerSource(true);
+          renderDetailBody();
+        }));
+        body.querySelectorAll("[data-dtab]").forEach(b => b.addEventListener("click", () => {
+          detailTab = b.getAttribute("data-dtab");
+          renderDetailBody();
+        }));
+        body.querySelectorAll("[data-vt]").forEach(b => b.addEventListener("click", () => {
+          const k = b.getAttribute("data-vt");
+          if (k === "must") vObj.must += 1;
+          if (k === "good") vObj.good += 1;
+          if (k === "avg") vObj.avg += 1;
+          vObj.picked = k;
+          votes[it.id] = vObj;
+          saveAll();
+          renderDetailBody();
+        }));
+
+        document.getElementById("detWlBtn").addEventListener("click", () => {
+          const idx = watchlist.indexOf(it.id);
+          if (idx > -1) watchlist.splice(idx, 1);
+          else watchlist.unshift(it.id);
+          saveAll();
+          renderDetailBody();
+        });
+
+        document.getElementById("detDlBtn").addEventListener("click", () => {
+          const epObj = Array.isArray(it.episodes) && it.episodes[selEpIdx] ? it.episodes[selEpIdx] : null;
+          downloads.unshift({
+            id: Date.now(),
+            title: epObj ? `${it.title} — ${epObj.title} [${selQuality}]` : `${it.title} [${selQuality}]`,
+            size: epObj ? epObj.size : "950MB",
+            url: getCurrentStreamUrl(),
+            progress: 100
+          });
+          saveAll();
+          alert("Saved to Downloads!");
+        });
+
+        document.getElementById("detTrailerBtn").addEventListener("click", () => {
+          vid.src = SAMPLE_MP4;
+          vid.play().catch(() => {});
+          setStatus("Trailer");
+        });
+
+        bindCardClicks(body);
+      }
+
+      function renderLibrary(sub) {
+        document.querySelectorAll(".sub-pill").forEach(p => p.classList.toggle("active", p.getAttribute("data-lib") === sub));
+        const box = document.getElementById("libraryBody");
+
+        if (sub === "downloads") {
+          box.innerHTML = `
+            <div class="box-card">
+              <div class="setting-row">
+                <span>📶 Download on Wi-Fi only</span>
+                <input type="checkbox" id="dlWifiChk" ${prefs.wifiOnly ? "checked" : ""} />
+              </div>
+            </div>
+            ${downloads.length ? downloads.map(d => `
+              <div class="box-card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div style="font-size:12px; font-weight:800;">${d.title}</div>
+                  <div style="font-size:10px; color:var(--green); margin-top:2px;">Completed • ${d.size}</div>
+                </div>
+                <a href="${d.url}" target="_blank" class="btn-sec" style="text-decoration:none;">Open</a>
+              </div>
+            `).join("") : `<div class="box-card" style="color:var(--muted); font-size:12px;">No downloads yet.</div>`}
+          `;
+          const wc = document.getElementById("dlWifiChk");
+          if (wc) wc.addEventListener("change", () => { prefs.wifiOnly = wc.checked; saveAll(); });
+        } else if (sub === "history") {
+          const list = history.map(id => items.find(x => x.id === id)).filter(Boolean);
+          box.innerHTML = `
+            <div class="box-card">
+              <div style="font-size:12px; font-weight:900; margin-bottom:8px;">▶ Continue Watching</div>
+              <div style="display:flex; gap:8px; overflow-x:auto;">
+                ${list.slice(0, 5).map(it => {
+                  const sec = Number(localStorage.getItem("mf_pos_" + it.id + "_0") || 0);
+                  const pct = Math.min(95, Math.max(12, Math.floor((sec % 120) / 1.2)));
+                  return `
+                    <div data-open-id="${it.id}" style="min-width:130px; background:var(--surface-2); border-radius:8px; padding:7px; cursor:pointer;">
+                      <div style="font-size:11px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${it.title}</div>
+                      <div style="font-size:10px; color:var(--amber); margin-top:3px;">Resume - ${pct}% watched</div>
+                    </div>
+                  `;
+                }).join("") || `<span style="font-size:11px; color:var(--muted);">No recent playback.</span>`}
+              </div>
+            </div>
+            ${list.map(it => `
+              <div class="box-card" data-open-id="${it.id}" style="cursor:pointer;">
+                <div style="font-size:12px; font-weight:800;">${it.title}</div>
+                <div style="font-size:10px; color:var(--muted);">${it.type} • ${it.lang}</div>
               </div>
             `).join("")}
           `;
-          body.querySelectorAll(".dl-option-row[data-vidx]").forEach(row => {
-            row.addEventListener("click", () => {
-              const i = Number(row.getAttribute("data-vidx"));
-              if (sheetCheckedKeys.has(i)) sheetCheckedKeys.delete(i); else sheetCheckedKeys.add(i);
-              const ch = document.getElementById(`vcheck-${i}`);
-              ch.classList.toggle("checked", sheetCheckedKeys.has(i));
-              ch.textContent = sheetCheckedKeys.has(i) ? "✓" : "";
-              updateSheetFooterSummary();
-            });
-          });
-        }
-        updateSheetFooterSummary();
-        document.getElementById("downloadSheet").classList.add("active");
-      }
-
-      function renderSheetEpisodeRows(eps) {
-        const container = document.getElementById("sheetEpRows");
-        if (!container) return;
-        container.innerHTML = eps.map((ep, i) => `
-          <div class="dl-option-row" data-eidx="${i}">
-            <div><div class="dl-option-title">${ep.code || `Episode ${ep.ep}`} [${currentQuality}]</div><div class="dl-option-sub">${ep.size} | ${ep.duration || "30:00"}</div></div>
-            <span class="check-circle series ${sheetCheckedKeys.has(i) ? "checked" : ""}" id="echeck-${i}">${sheetCheckedKeys.has(i) ? "✓" : ""}</span>
-          </div>
-        `).join("");
-        container.querySelectorAll(".dl-option-row[data-eidx]").forEach(row => {
-          row.addEventListener("click", () => {
-            const i = Number(row.getAttribute("data-eidx"));
-            if (sheetCheckedKeys.has(i)) sheetCheckedKeys.delete(i); else sheetCheckedKeys.add(i);
-            const ch = document.getElementById(`echeck-${i}`);
-            ch.classList.toggle("checked", sheetCheckedKeys.has(i));
-            ch.textContent = sheetCheckedKeys.has(i) ? "✓" : "";
-            updateSheetFooterSummary();
-          });
-        });
-      }
-
-      function updateSheetFooterSummary() {
-        const isSeries = currentItem && currentItem.type === "Web Series";
-        const goBtn = document.getElementById("sheetConfirmBtn");
-        const allCircle = document.getElementById("selectAllCircle");
-        allCircle.className = `check-circle ${isSeries ? "series" : "movie"}`;
-
-        if (isSeries) {
-          const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
-          let totalMb = 0;
-          sheetCheckedKeys.forEach(idx => { if (eps[idx]) totalMb += parseFloat(eps[idx].size) || 0; });
-          allCircle.classList.toggle("checked", eps.length > 0 && sheetCheckedKeys.size === eps.length);
-          allCircle.textContent = eps.length > 0 && sheetCheckedKeys.size === eps.length ? "✓" : "";
-          goBtn.textContent = `Download · ${totalMb.toFixed(1)}MB (${sheetCheckedKeys.size})`;
+          bindCardClicks(box);
+        } else if (sub === "watchlist") {
+          const list = watchlist.map(id => items.find(x => x.id === id)).filter(Boolean);
+          box.innerHTML = list.length ? list.map(it => `
+            <div class="box-card" data-open-id="${it.id}" style="cursor:pointer;">
+              <div style="font-size:12px; font-weight:800;">${it.title}</div>
+              <div style="font-size:10px; color:var(--muted);">★ ${it.rating} • ${it.ott}</div>
+            </div>
+          `).join("") : `<div class="box-card" style="color:var(--muted); font-size:12px;">WatchList is empty.</div>`;
+          bindCardClicks(box);
         } else {
-          const variants = currentItem.variants || [];
-          let labelSize = "";
-          sheetCheckedKeys.forEach(idx => { if (variants[idx]) labelSize = variants[idx].size; });
-          allCircle.classList.toggle("checked", variants.length > 0 && sheetCheckedKeys.size === variants.length);
-          allCircle.textContent = variants.length > 0 && sheetCheckedKeys.size === variants.length ? "✓" : "";
-          goBtn.textContent = sheetCheckedKeys.size === 1 && labelSize ? `Download · ${labelSize}` : `Download (${sheetCheckedKeys.size})`;
+          box.innerHTML = `
+            <div class="box-card">
+              <div style="font-size:13px; font-weight:900;">🪪 Fan Card ID: ${fanId}</div>
+              <div style="font-size:11px; color:var(--muted); margin-top:4px;">Watched: ${history.length} • Downloads: ${downloads.length} • WatchList: ${watchlist.length}</div>
+            </div>
+            <div class="box-card">
+              <div style="font-size:12px; font-weight:900; margin-bottom:4px;">PLAYBACK &amp; SUBTITLES</div>
+              <div class="setting-row"><span>Autoplay next episode</span><input type="checkbox" id="stAuto" ${prefs.autoplayNext ? "checked" : ""} /></div>
+              <div class="setting-row"><span>Picture-in-Picture</span><input type="checkbox" id="stPip" ${prefs.pipMode ? "checked" : ""} /></div>
+              <div class="setting-row">
+                <span>Playback speed</span>
+                <select id="stSpd" class="fld-sel" style="width:auto; margin:0;">
+                  ${[0.75, 1, 1.25, 1.5, 2].map(v => `<option value="${v}" ${Number(prefs.speed) === v ? "selected" : ""}>${v}x</option>`).join("")}
+                </select>
+              </div>
+              <div class="setting-row">
+                <span>Subtitle size</span>
+                <select id="stSubSz" class="fld-sel" style="width:auto; margin:0;">
+                  ${["Small", "Medium", "Large"].map(v => `<option value="${v}" ${prefs.subSize === v ? "selected" : ""}>${v}</option>`).join("")}
+                </select>
+              </div>
+              <div class="setting-row">
+                <span>Clear watch history</span>
+                <button type="button" class="btn-sec" id="stClearHist">Clear</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("stAuto").addEventListener("change", e => { prefs.autoplayNext = e.target.checked; saveAll(); });
+          document.getElementById("stPip").addEventListener("change", e => { prefs.pipMode = e.target.checked; saveAll(); });
+          document.getElementById("stSpd").addEventListener("change", e => { prefs.speed = Number(e.target.value); vid.playbackRate = prefs.speed; saveAll(); });
+          document.getElementById("stSubSz").addEventListener("change", e => {
+            prefs.subSize = e.target.value;
+            document.getElementById("subCaption").style.fontSize = e.target.value === "Large" ? "15px" : e.target.value === "Small" ? "10px" : "12px";
+            saveAll();
+          });
+          document.getElementById("stClearHist").addEventListener("click", () => { history = []; saveAll(); renderLibrary("settings"); });
         }
       }
 
-      function confirmSheetDownloads() {
-        if (!currentItem || sheetCheckedKeys.size === 0) return alert("Select at least one item.");
-        const isSeries = currentItem.type === "Web Series";
-        if (isSeries) {
-          const eps = (currentItem.seasons && currentItem.seasons[currentSeason]) || [];
-          sheetCheckedKeys.forEach(idx => {
-            const ep = eps[idx];
-            if (ep) downloads.unshift({ id: Date.now() + Math.random(), title: `${currentItem.title} — ${currentSeason} ${ep.code || "Ep " + ep.ep} [${currentQuality}]`, size: ep.size, status: "Completed", url: ep.url || SAMPLE_STREAM });
-          });
+      // Player Controls
+      document.getElementById("hudPlayBtn").addEventListener("click", () => {
+        if (vid.paused) { vid.play().catch(() => {}); document.getElementById("hudPlayBtn").textContent = "❚❚"; setStatus("Playing"); }
+        else { vid.pause(); document.getElementById("hudPlayBtn").textContent = "▶"; setStatus("Paused"); }
+      });
+      document.getElementById("hudPrevBtn").addEventListener("click", () => {
+        if (currentItem && Array.isArray(currentItem.episodes) && selEpIdx > 0) {
+          selEpIdx--; loadPlayerSource(true); renderDetailBody();
+        }
+      });
+      document.getElementById("hudNextBtn").addEventListener("click", () => {
+        if (currentItem && Array.isArray(currentItem.episodes) && selEpIdx + 1 < currentItem.episodes.length) {
+          selEpIdx++; loadPlayerSource(true); renderDetailBody();
+        }
+      });
+      vid.addEventListener("timeupdate", () => {
+        if (vid.duration) {
+          document.getElementById("hudSeek").value = (vid.currentTime / vid.duration) * 100;
+          if (currentItem) localStorage.setItem("mf_pos_" + currentItem.id + "_" + selEpIdx, String(Math.floor(vid.currentTime)));
+        }
+        document.getElementById("hudTime").textContent = `${fmtTime(vid.currentTime)} / ${fmtTime(vid.duration)}`;
+      });
+      vid.addEventListener("ended", () => {
+        if (prefs.autoplayNext && currentItem && Array.isArray(currentItem.episodes) && selEpIdx + 1 < currentItem.episodes.length) {
+          selEpIdx++; loadPlayerSource(true); renderDetailBody();
         } else {
-          const variants = currentItem.variants || [];
-          sheetCheckedKeys.forEach(idx => {
-            const v = variants[idx];
-            if (v) downloads.unshift({ id: Date.now() + Math.random(), title: v.label, size: v.size, status: "Completed", url: v.url || SAMPLE_STREAM });
-          });
+          setStatus("Ended");
+          document.getElementById("hudPlayBtn").textContent = "▶";
         }
-        persist();
-        document.getElementById("downloadSheet").classList.remove("active");
-        alert(`Added ${sheetCheckedKeys.size} item(s) to Downloads!`);
-      }
-
-      function renderDownloadsPage() {
-        const box = document.getElementById("downloadsContainer");
-        if (!downloads.length) { box.innerHTML = `<div class="card-box" style="color:var(--muted);">No downloads yet.</div>`; return; }
-        box.innerHTML = downloads.map(d => `
-          <div class="card-box" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <div style="flex:1;"><div style="font-size:13px; font-weight:700;">${d.title}</div><div style="font-size:11px; color:var(--emerald-mint); margin-top:3px;">✓ ${d.status} • ${d.size}</div></div>
-            <a href="${d.url}" target="_blank" class="btn-dark" style="text-decoration:none;">Open</a>
-          </div>
-        `).join("");
-      }
-
-      function renderMePage() {
-        const box = document.getElementById("myListItems");
-        const savedItems = catalog.filter(c => myList.includes(c.id));
-        box.innerHTML = savedItems.length ? savedItems.map(i => `<div class="saved-row" data-id="${i.id}" style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer; color:var(--text);">▶ ${i.title} (${i.type})</div>`).join("") : "No saved items yet.";
-        box.querySelectorAll(".saved-row").forEach(r => r.addEventListener("click", () => openDetailScreen(r.getAttribute("data-id"), false)));
-
-        const hBox = document.getElementById("histItems");
-        const histList = watchHistory.map(id => catalog.find(c => c.id === id)).filter(Boolean);
-        hBox.innerHTML = histList.length ? histList.map(i => `<div class="hist-row" data-id="${i.id}" style="padding:7px 0; border-bottom:1px solid var(--border); cursor:pointer; color:var(--text);">🕒 ${i.title}</div>`).join("") : "No watch history yet.";
-        hBox.querySelectorAll(".hist-row").forEach(r => r.addEventListener("click", () => openDetailScreen(r.getAttribute("data-id"), false)));
-      }
-
-      function switchSubTab(sub) {
-        const fy = sub === "foryou";
-        document.getElementById("forYouBox").style.display = fy ? "block" : "none";
-        document.getElementById("commentsBox").style.display = fy ? "none" : "block";
-        document.getElementById("subForYou").classList.toggle("active", fy);
-        document.getElementById("subComments").classList.toggle("active", !fy);
-      }
-
-      function renderCommentsList() {
-        const list = (currentItem && currentItem.comments) || [];
-        document.getElementById("cmtNum").textContent = list.length;
-        document.getElementById("cmtList").innerHTML = list.length
-          ? list.map(c => `<div class="card-box" style="padding:10px;"><div style="font-size:12px; font-weight:700; color:var(--emerald);">${c.user}</div><div style="font-size:12px; margin-top:3px;">${c.text}</div></div>`).join("")
-          : `<div style="font-size:12px; color:var(--muted);">No comments yet.</div>`;
-      }
-
-      function refreshAdminDropdowns() {
-        const seriesSel = document.getElementById("admTargetSeriesSel");
-        const existingSeries = catalog.filter(x => x.type === "Web Series");
-        seriesSel.innerHTML = `<option value="__new__">+ Create New Web Series</option>` + existingSeries.map(s => `<option value="${s.id}">📺 Add to: ${s.title}</option>`).join("");
-
-        const listBox = document.getElementById("adminCatalogList");
-        listBox.innerHTML = catalog.map((item, idx) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); gap:8px;">
-            <div><div style="font-size:12px; font-weight:700;">${item.title}</div><div style="font-size:10px; color:var(--muted);">${item.type} • ${item.lang} • ${item.year}</div></div>
-            <button type="button" class="btn-danger" data-del-idx="${idx}">Delete</button>
-          </div>
-        `).join("");
-        listBox.querySelectorAll("[data-del-idx]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.getAttribute("data-del-idx"));
-            if (confirm(`Delete "${catalog[idx].title}"?`)) {
-              catalog.splice(idx, 1);
-              persist();
-              renderHomeCatalog();
-              refreshAdminDropdowns();
-            }
-          });
-        });
-      }
-
-      function renderStagedEpisodes() {
-        const box = document.getElementById("stagedEpList");
-        if (!stagedEpisodes.length) { box.textContent = "No episodes queued yet."; return; }
-        box.innerHTML = stagedEpisodes.map((e, i) => `
-          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface); padding:6px 8px; border-radius:6px; margin-bottom:4px;">
-            <span>${e.season} • Ep ${e.ep} (${e.size} | ${e.duration})</span>
-            <button type="button" class="btn-danger" data-rm-ep="${i}">✕</button>
-          </div>
-        `).join("");
-        box.querySelectorAll("[data-rm-ep]").forEach(btn => {
-          btn.addEventListener("click", () => { stagedEpisodes.splice(Number(btn.getAttribute("data-rm-ep")), 1); renderStagedEpisodes(); });
-        });
-      }
-
-      document.querySelectorAll("#bottomBar .tab-btn").forEach(btn => btn.addEventListener("click", () => switchPage(btn.getAttribute("data-page"))));
-      document.querySelectorAll("#catBar .cat-pill").forEach(pill => {
-        pill.addEventListener("click", () => {
-          activeQuickFilter = pill.getAttribute("data-filter");
-          document.querySelectorAll("#catBar .cat-pill").forEach(p => p.classList.remove("active"));
-          pill.classList.add("active");
-          renderHomeCatalog();
-        });
+      });
+      document.getElementById("hudSeek").addEventListener("input", e => {
+        if (vid.duration) vid.currentTime = (Number(e.target.value) / 100) * vid.duration;
+      });
+      document.getElementById("hudCcBtn").addEventListener("click", () => {
+        ccOn = !ccOn;
+        document.getElementById("subCaption").style.display = ccOn ? "block" : "none";
+      });
+      document.getElementById("hudFullBtn").addEventListener("click", () => {
+        if (vid.requestFullscreen) vid.requestFullscreen().catch(() => {});
       });
 
-      document.getElementById("searchBox").addEventListener("input", renderHomeCatalog);
-      document.getElementById("detailBackBtn").addEventListener("click", () => switchPage("home"));
-      document.getElementById("infoToggleBtn").addEventListener("click", () => {
-        const el = document.getElementById("detailPlot");
-        el.style.display = el.style.display === "none" ? "block" : "none";
-      });
-      document.getElementById("addListBtn").addEventListener("click", () => {
-        if (!currentItem) return;
-        const idx = myList.indexOf(currentItem.id);
-        if (idx > -1) myList.splice(idx, 1); else myList.push(currentItem.id);
-        persist();
-        openDetailScreen(currentItem.id, false);
-      });
-      document.getElementById("shareBtn").addEventListener("click", () => {
-        if (!currentItem) return;
-        if (navigator.share) navigator.share({ title: currentItem.title, url: window.location.href });
-        else { navigator.clipboard.writeText(window.location.href); alert("Link copied!"); }
-      });
-      document.getElementById("topDlBtn").addEventListener("click", () => openDownloadSheet(false));
-      document.getElementById("floatDlBtn").addEventListener("click", () => openDownloadSheet(false));
-      document.getElementById("viewDlBtn").addEventListener("click", () => switchPage("downloads"));
-      document.getElementById("closeSheetBtn").addEventListener("click", () => document.getElementById("downloadSheet").classList.remove("active"));
-      document.getElementById("sheetConfirmBtn").addEventListener("click", confirmSheetDownloads);
-
-      document.getElementById("selectAllBtn").addEventListener("click", () => {
-        if (!currentItem) return;
-        const isSeries = currentItem.type === "Web Series";
-        const total = isSeries ? ((currentItem.seasons && currentItem.seasons[currentSeason]) || []).length : (currentItem.variants || []).length;
-        if (sheetCheckedKeys.size === total) sheetCheckedKeys.clear();
-        else { sheetCheckedKeys.clear(); for (let i = 0; i < total; i++) sheetCheckedKeys.add(i); }
-        if (isSeries) renderSheetEpisodeRows((currentItem.seasons && currentItem.seasons[currentSeason]) || []);
-        else {
-          for (let i = 0; i < total; i++) {
-            const ch = document.getElementById(`vcheck-${i}`);
-            if (ch) { ch.classList.toggle("checked", sheetCheckedKeys.has(i)); ch.textContent = sheetCheckedKeys.has(i) ? "✓" : ""; }
-          }
+      document.getElementById("detailBackBtn").addEventListener("click", () => {
+        document.getElementById("detailView").classList.remove("active");
+        if (!vid.paused && currentItem) {
+          document.getElementById("miniPlayer").classList.add("active");
+          document.getElementById("miniTitle").textContent = currentItem.title;
         }
-        updateSheetFooterSummary();
+      });
+      document.getElementById("miniExpandArea").addEventListener("click", () => {
+        document.getElementById("miniPlayer").classList.remove("active");
+        document.getElementById("detailView").classList.add("active");
+      });
+      document.getElementById("miniToggleBtn").addEventListener("click", () => {
+        if (vid.paused) { vid.play().catch(() => {}); document.getElementById("miniToggleBtn").textContent = "❚❚"; }
+        else { vid.pause(); document.getElementById("miniToggleBtn").textContent = "▶"; }
+      });
+      document.getElementById("miniCloseBtn").addEventListener("click", () => {
+        vid.pause();
+        document.getElementById("miniPlayer").classList.remove("active");
       });
 
-      document.getElementById("clearAllDlBtn").addEventListener("click", () => { downloads = []; persist(); renderDownloadsPage(); });
-      document.getElementById("subForYou").addEventListener("click", () => switchSubTab("foryou"));
-      document.getElementById("subComments").addEventListener("click", () => switchSubTab("comments"));
-      document.getElementById("postCmtBtn").addEventListener("click", () => {
-        const val = document.getElementById("cmtInput").value.trim();
-        if (!val || !currentItem) return;
-        currentItem.comments = currentItem.comments || [];
-        currentItem.comments.unshift({ user: "User", text: val });
-        document.getElementById("cmtInput").value = "";
-        persist();
-        renderCommentsList();
+      // Top Bar & Admin
+      document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchNav(b.getAttribute("data-nav"))));
+      document.querySelectorAll(".sub-pill").forEach(p => p.addEventListener("click", () => renderLibrary(p.getAttribute("data-lib"))));
+      document.getElementById("hdrHistoryBtn").addEventListener("click", () => { switchNav("library"); renderLibrary("history"); });
+      document.getElementById("hdrSearchBtn").addEventListener("click", () => document.getElementById("searchBarWrap").classList.toggle("active"));
+      document.getElementById("clearSearchBtn").addEventListener("click", () => { document.getElementById("globalSearchInp").value = ""; renderHome(); });
+      document.getElementById("globalSearchInp").addEventListener("input", () => renderHome());
+      document.getElementById("homeShowAllBtn").addEventListener("click", () => { activeLangFilter = "All"; activeOttFilter = ""; activeTagFilter = ""; renderHome(); });
+
+      document.getElementById("hdrAdminBtn").addEventListener("click", () => {
+        document.getElementById("admNoticeInp").value = noticeText;
+        document.getElementById("admOttSel").innerHTML = OTT_PLATFORMS.map(o => `<option value="${o}">${o}</option>`).join("");
+        document.getElementById("adminModal").classList.add("active");
+      });
+      document.getElementById("closeAdminModal").addEventListener("click", () => document.getElementById("adminModal").classList.remove("active"));
+      document.getElementById("admUnlockBtn").addEventListener("click", () => {
+        if (document.getElementById("admPassInp").value === ADMIN_PASS) {
+          document.getElementById("admAuthStep").style.display = "none";
+          document.getElementById("admMainStep").style.display = "block";
+        } else alert("Wrong password");
       });
 
-      document.getElementById("openAdminBtn").addEventListener("click", () => { refreshAdminDropdowns(); document.getElementById("adminModal").classList.add("active"); });
-      document.getElementById("closeAdminBtn").addEventListener("click", () => document.getElementById("adminModal").classList.remove("active"));
-      document.getElementById("adminLoginBtn").addEventListener("click", () => {
-        if (document.getElementById("adminPassInput").value === ADMIN_PASS) {
-          document.getElementById("adminAuthBox").style.display = "none";
-          document.getElementById("adminPanelBody").style.display = "block";
-          refreshAdminDropdowns();
-        } else alert("Wrong password!");
-      });
-      document.getElementById("admContentType").addEventListener("change", () => {
-        const isSeries = document.getElementById("admContentType").value === "Web Series";
-        document.getElementById("admMovieBox").style.display = isSeries ? "none" : "block";
-        document.getElementById("admSeriesBox").style.display = isSeries ? "block" : "none";
-        document.getElementById("admExistingSeriesWrap").style.display = isSeries ? "block" : "none";
-        if (!isSeries) document.getElementById("admNewMetaWrap").style.display = "block";
-      });
-      document.getElementById("admTargetSeriesSel").addEventListener("change", e => {
-        document.getElementById("admNewMetaWrap").style.display = e.target.value === "__new__" ? "block" : "none";
-      });
-      document.getElementById("admPosterPresetSel").addEventListener("change", e => {
-        document.getElementById("admContentPoster").style.display = e.target.value === "custom" ? "block" : "none";
-      });
-      document.getElementById("stageEpBtn").addEventListener("click", () => {
-        const season = document.getElementById("admSeasonSel").value;
-        const ep = document.getElementById("admEpNumSel").value;
-        const size = document.getElementById("admEpSizeSel").value;
-        const duration = document.getElementById("admEpDurSel").value;
-        const url = document.getElementById("admEpUrlInp").value.trim() || SAMPLE_STREAM;
-        const sNum = season.replace(/\D/g, "").padStart(2, "0") || "01";
-        stagedEpisodes.push({ season, ep, code: `S${sNum} E${ep}`, size, duration, url });
-        const epSel = document.getElementById("admEpNumSel");
-        if (epSel.selectedIndex + 1 < epSel.options.length) epSel.selectedIndex += 1;
-        document.getElementById("admEpUrlInp").value = "";
-        renderStagedEpisodes();
-      });
-
-      document.getElementById("addContentBtn").addEventListener("click", () => {
-        const type = document.getElementById("admContentType").value;
-        const comingSoon = document.getElementById("admComingFlag").value === "yes";
+      document.getElementById("admSaveItemBtn").addEventListener("click", () => {
+        noticeText = document.getElementById("admNoticeInp").value.trim() || noticeText;
+        const title = document.getElementById("admTitleInp").value.trim();
+        const type = document.getElementById("admTypeSel").value;
         const lang = document.getElementById("admLangSel").value;
-        const genre = document.getElementById("admGenreSel").value;
-        const year = document.getElementById("admYearSel").value;
-        const rating = document.getElementById("admRatingSel").value;
-        const presetVal = document.getElementById("admPosterPresetSel").value;
-        const poster = presetVal === "custom"
-          ? (document.getElementById("admContentPoster").value.trim() || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80")
-          : presetVal;
+        const ott = document.getElementById("admOttSel").value;
+        const qualityTag = document.getElementById("admQualTagSel").value;
+        const poster = document.getElementById("admPosterInp").value.trim() || "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80";
+        const url = document.getElementById("admUrlInp").value.trim() || SAMPLE_MP4;
+        const pinned = document.getElementById("admPinChk").checked;
 
-        if (type === "Web Series") {
-          if (!stagedEpisodes.length) document.getElementById("stageEpBtn").click();
-          const targetId = document.getElementById("admTargetSeriesSel").value;
-          if (targetId !== "__new__") {
-            const existing = catalog.find(x => x.id === targetId);
-            if (existing) {
-              existing.seasons = existing.seasons || {};
-              stagedEpisodes.forEach(item => {
-                existing.seasons[item.season] = existing.seasons[item.season] || [];
-                existing.seasons[item.season].push({ ep: item.ep, code: item.code, size: item.size, duration: item.duration, url: item.url });
-              });
-            }
-          } else {
-            const title = document.getElementById("admContentTitle").value.trim();
-            if (!title) return alert("Enter Web Series Title!");
-            const seasonsMap = {};
-            stagedEpisodes.forEach(item => {
-              seasonsMap[item.season] = seasonsMap[item.season] || [];
-              seasonsMap[item.season].push({ ep: item.ep, code: item.code, size: item.size, duration: item.duration, url: item.url });
-            });
-            catalog.unshift({
-              id: "ws-" + Date.now(), title, type: "Web Series", genre, lang, year,
-              metaText: `${year} | ${lang} | ${genre}`, rating, comingSoon, uploader: "MovieFather BD",
-              poster, backdrop: poster, qualities: ["480P", "1080P"], seasons: seasonsMap, comments: []
-            });
+        if (title) {
+          const newObj = {
+            id: "it-" + Date.now(), title, type, lang, ott, qualityTag, pinned,
+            views: "1.0K", rating: "8.2", updated: "Just now", collection: "Top IMDb", genre: "Action",
+            poster, plot: "Added via MovieFather Admin.", cast: ["Main Cast"], screenshots: [poster],
+            servers: ["Fast", "Backup", "Original"], qualities: ["Auto", "1080p", "720p", "480p"],
+            audios: [lang, "English"], url
+          };
+          if (type !== "Movie") {
+            newObj.episodes = [{ num: 1, title: "Episode 1", size: "300MB", url }];
           }
-          stagedEpisodes = [];
-          renderStagedEpisodes();
-        } else {
-          const title = document.getElementById("admContentTitle").value.trim();
-          if (!title) return alert("Enter Movie Title!");
-          const q1 = document.getElementById("admMQual1").value, s1 = document.getElementById("admMSize1").value;
-          const u1 = document.getElementById("adm480Url").value.trim() || SAMPLE_STREAM;
-          const q2 = document.getElementById("admMQual2").value, s2 = document.getElementById("admMSize2").value;
-          const u2 = document.getElementById("adm1080Url").value.trim() || SAMPLE_STREAM;
-          catalog.unshift({
-            id: "mv-" + Date.now(), title, type: "Movie", genre, lang, year,
-            metaText: `${year} | ${lang} | ${genre}`, rating, comingSoon, uploader: "MovieFather BD",
-            poster, backdrop: poster,
-            variants: [
-              { label: `${q1} ${title}`, quality: q1, size: s1, duration: "02:15:00", url: u1 },
-              { label: `${q2} ${title}`, quality: q2, size: s2, duration: "02:15:00", url: u2 }
-            ],
-            comments: []
-          });
+          items.unshift(newObj);
+          document.getElementById("admTitleInp").value = "";
+          document.getElementById("admUrlInp").value = "";
         }
 
-        document.getElementById("admContentTitle").value = "";
-        persist();
-        renderHomeCatalog();
-        refreshAdminDropdowns();
-        alert("Saved & Published!");
+        saveAll();
+        renderHome();
+        alert("Published!");
       });
 
-      document.getElementById("fbPushBtn").addEventListener("click", async () => {
+      const syncFromCloud = async () => {
         try {
-          await fetch(`${FIREBASE_DB_URL}/catalog.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(catalog) });
-          alert("Pushed to Firebase!");
-        } catch (e) { alert("Push failed: " + e.message); }
-      });
-
-      document.getElementById("fbSyncBtn").addEventListener("click", async () => {
-        try {
-          const res = await fetch(`${FIREBASE_DB_URL}/catalog.json`);
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            catalog = data;
-            persist();
-            renderHomeCatalog();
-            refreshAdminDropdowns();
+          const r = await fetch(`${DB_URL}/mf_pro_items.json`);
+          const d = await r.json();
+          if (Array.isArray(d) && d.length) {
+            items = d;
+            saveAll();
+            renderHome();
             alert("Synced from Firebase!");
           }
-        } catch (e) { alert("Sync failed!"); }
+        } catch (e) { alert("Sync failed"); }
+      };
+
+      document.getElementById("hdrSyncBtn").addEventListener("click", syncFromCloud);
+      document.getElementById("cloudSyncBtn").addEventListener("click", syncFromCloud);
+      document.getElementById("cloudPushBtn").addEventListener("click", async () => {
+        try {
+          await fetch(`${DB_URL}/mf_pro_items.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(items)
+          });
+          alert("Pushed to Firebase!");
+        } catch (e) { alert("Push failed"); }
       });
 
-      updateBadge();
-      renderHomeCatalog();
+      saveAll();
+      renderHome();
     })();
   </script>
   <script>
